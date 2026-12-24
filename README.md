@@ -27,7 +27,9 @@ Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 | Morpion | 3 manches | 2 indices, 1 coup à reprendre |
 | Points et carrés | 1 partie | 3 carrés d'avance, indices, coups à reprendre |
 | Dames | 1 partie | 3 pions de moins pour l'adulte, indices, coups à reprendre |
+| Échecs | 1 partie | L'adulte joue sans sa dame, pièces en danger signalées, indices, coups à reprendre |
 | Reversi | 1 partie | 2 coins offerts, indices, coups à reprendre |
+| Murs | 2 manches | 3 murs de plus, chemin montré, indices, coups à reprendre |
 | Calcul rapide | 2 manches de 8 réponses | Petites additions et soustractions |
 
 ## Technique

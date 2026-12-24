@@ -8,6 +8,7 @@ const BW = 130, BH = 50;
  * o.G : règles (voir search.js)       o.init(manche, premier) : état de départ
  * o.half : demi-hauteur du plateau    o.pick(état, point, ui) : coup choisi, ou null
  * o.draw(g, état, ui) : le plateau    o.info(état, p) : petit texte à côté du tour
+ * o.pause : secondes pour regarder la position finale (1 par défaut)
  * o.hints, o.undos, o.depth : aides du niveau Enfant
  */
 export function boardGame(m, o) {
@@ -55,7 +56,7 @@ export function boardGame(m, o) {
       rest = 0.2; // un double appui ne joue pas à la place de l'autre
       ui = { hint: null, selected: null, last: mv };
       m.sfx('drop'); m.buzz(15);
-      if (G.winner(s) !== undefined) { endT = 1; m.sfx('clear'); }
+      if (G.winner(s) !== undefined) { endT = o.pause ?? 1; m.sfx('clear'); }
     },
     update(dt) {
       rest -= dt;
