@@ -37,12 +37,12 @@ export default {
           if (!q) return;
           const k = s.rect(i);
           rounded(g, k.x + 1.5, k.y + 1.5, s.bw - 3, s.bh - 3, 4, (i + Math.floor(i / COLS)) % 2 ? COLORS.deep : COLORS.accent);
-          if (q === 2) disc(g, k.x + s.bw / 2, k.y + s.bh / 2, 4.5, COLORS.hint);
+          if (q === 2) disc(g, k.x + s.bw / 2, k.y + s.bh / 2, 4.5, COLORS.bg[0]);
         });
         for (const k of s.gifts) {
           rounded(g, k.x - 17, k.y - 11, 34, 22, 11, COLORS.accent);
-          if (k.kind === 'wide') rounded(g, k.x - 11, k.y - 2.5, 22, 5, 2.5, COLORS.hint);
-          else for (const d of [-5, 5]) disc(g, k.x + d, k.y, 4, COLORS.hint);
+          if (k.kind === 'wide') rounded(g, k.x - 11, k.y - 2.5, 22, 5, 2.5, COLORS.bg[0]);
+          else for (const d of [-5, 5]) disc(g, k.x + d, k.y, 4, COLORS.bg[0]);
         }
         for (const p of [0, 1]) {
           const a = s.half(p), y = s.padY(p);

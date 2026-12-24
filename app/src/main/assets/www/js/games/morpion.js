@@ -1,5 +1,5 @@
 import { W, COLORS, rounded } from '../engine.js';
-import { boardGame, HINT } from './board.js';
+import { boardGame } from './board.js';
 import { G } from './morpion-logic.js';
 
 const CELL = 92;
@@ -26,7 +26,7 @@ export default {
         const line = G.line(s), fading = line ? -1 : G.fading(s);
         for (let i = 0; i < 9; i++) {
           const x = x0 + (i % 3) * CELL, y = y0 + Math.floor(i / 3) * CELL, q = G.cell(s, i);
-          rounded(g, x + 4, y + 4, CELL - 8, CELL - 8, 10, i === ui.hint || line?.includes(i) ? HINT : COLORS.board2);
+          rounded(g, x + 4, y + 4, CELL - 8, CELL - 8, 10, i === ui.hint || line?.includes(i) ? COLORS.hint : COLORS.board2);
           if (q < 0) continue;
           g.save();
           g.translate(x + CELL / 2, y + CELL / 2);

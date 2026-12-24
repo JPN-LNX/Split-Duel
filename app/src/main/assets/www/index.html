@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#f6f7fa">
 <title>Split Duel</title>
-<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : dix-huit jeux, dont ping-pong, air hockey, sumo, tanks, serpents, labyrinthe avec souris et chats, casse-briques, dames et morpion. Chaque joueur choisit son niveau, adulte ou enfant. Le style est blanc et doux : des cases blanches en léger relief avec une icône colorée par jeu, un joueur violet et un joueur vert.">
+<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : dix-huit jeux, dont ping-pong, air hockey, sumo, tanks, serpents, labyrinthe avec souris et chats, casse-briques, dames et morpion. Chaque joueur choisit son niveau, adulte ou enfant. Le style est blanc et doux : des cases blanches en léger relief avec une icône colorée par jeu, un joueur violet et un joueur vert. Une version Nuit bleu foncé suit le réglage sombre du téléphone, avec un bouton pour changer.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +15,7 @@
 
   <main id="menu" class="screen">
     <nav id="games" aria-label="Choisir un jeu"></nav>
+    <button id="mode" class="round mode"><svg viewBox="0 0 24 24"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><path class="sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1.500h2v3.500h-2zM11 19h2v3.500h-2zM1.500 11H5v2H1.500zM19 11h3.500v2H19zM4 5.400 5.400 4l2.500 2.500-1.400 1.400zM16.100 17.500l1.400-1.400L20 18.600 18.600 20zM4 18.600l2.500-2.500 1.400 1.400L5.400 20zM16.100 6.500 18.600 4 20 5.400l-2.500 2.500z"/></svg></button>
   </main>
 
   <section id="setup" class="screen duo" hidden></section>
@@ -26,6 +27,7 @@
       <button id="resume" class="big">Reprendre</button>
       <button id="restart">Recommencer</button>
       <button id="quit">Menu</button>
+      <button id="night"></button>
       <button id="sound"></button>
     </div>
   </section>

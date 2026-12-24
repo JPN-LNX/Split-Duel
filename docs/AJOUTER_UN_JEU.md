@@ -20,6 +20,7 @@ L'écran fait 400 unités de large et `m.h` de haut (640 à 900). Le joueur 0 es
 
 Style « Neige » (`theme.js`) : fond blanc, joueur 0 violet et joueur 1 vert (`COLORS.fg[p]`), plateaux blancs
 (`COLORS.board`, `COLORS.board2`). Le corail (`COLORS.accent`) sert à ce qui est commun : balle, cercle, pièges.
+La version « Nuit » change ces couleurs en cours de route : toujours lire `COLORS` dans `draw()`, sans couleur écrite en dur.
 
 - `m.isChild(p)` : niveau du joueur `p`. Chaque jeu doit en tenir compte.
 - `m.win(p, texte)` : `p` gagne la manche ; `m.win(null)` pour une égalité.

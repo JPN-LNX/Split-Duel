@@ -1,5 +1,7 @@
 @font-face{font-family:"Fredoka";font-weight:600;src:url(fonts/fredoka-600.woff2) format("woff2")}
-:root{color-scheme:light;--f0:#5a43b0;--f1:#128a63;--paper:#f6f7fa;--card:#fff;--line:#e9ecf2;--accent:#ff7d5c;--lift:0 5px 10px #46506e40}
+:root{color-scheme:light;--f0:#5a43b0;--f1:#128a63;--paper:#f6f7fa;--card:#fff;--line:#e9ecf2;--accent:#ff7d5c;--on:#fff;--shade:#46506e;--lift:0 5px 10px color-mix(in srgb,var(--shade) 25%,transparent)}
+:root[data-mode=nuit]{color-scheme:dark;--on:#171a36;--shade:#04050f}
+@media(prefers-color-scheme:dark){:root:not([data-mode]){--paper:#171a36}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -7,7 +9,7 @@ body{background:var(--paper);color:var(--f0);font:600 17px/1.35 var(--font,Fredo
 /* Proportions d'un téléphone tenu droit, même sur une tablette ou un ordinateur. */
 #app{position:relative;overflow:hidden;width:min(100vw,62.5vh);height:min(100vh,225vw)}
 /* dvh : hauteur vraiment visible, barre d'adresse du navigateur déduite. */
-@supports(height:100dvh){#app{width:min(100vw,62.5dvh);height:min(100dvh,225vw)}#games{--h:min(100dvh,225vw)}}
+@supports(height:100dvh){#app{width:min(100vw,62.5dvh);height:min(100dvh,225vw)}#menu{--h:min(100dvh,225vw)}}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .screen{position:absolute;inset:0;transform-origin:0 0;display:flex;flex-direction:column}
 h2{margin:0;line-height:1.05}
@@ -17,9 +19,12 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:-4px}
 /* Page d'accueil : seulement des cases. La quatrième rangée dépasse, pour montrer que ça défile. */
 #menu{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 #games{flex:none;display:grid;gap:14px;padding:14px;grid-template-columns:1fr 1fr;grid-auto-rows:calc(var(--h,min(100vh,225vw))*.29)}
-#games button{background:var(--card);color:var(--k);border-radius:28px;box-shadow:0 8px 18px #5a688c2b,0 1px 3px #5a688c26,inset 0 -3px 0 #edf0f5;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6vh,24px);touch-action:pan-y}
+#games button{background:var(--card);color:var(--k);border-radius:28px;box-shadow:0 8px 18px color-mix(in srgb,var(--shade) 18%,transparent),0 1px 3px color-mix(in srgb,var(--shade) 16%,transparent),inset 0 -3px 0 var(--line);padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6vh,24px);touch-action:pan-y}
 #games button:active svg{transform:scale(.93)}
-#games svg{width:min(70%,18vh);display:block;filter:drop-shadow(0 4px 3px #46506e47);transition:transform .1s}
+/* Neige ou Nuit : au croisement des quatre premières cases. */
+#mode{top:calc(14px + var(--h,min(100vh,225vw))*.29 + 7px - 24px);left:calc(50% - 24px);touch-action:pan-y}
+:root:not([data-mode=nuit]) .sun,[data-mode=nuit] .moon{display:none}
+#games svg{width:min(70%,18vh);display:block;filter:drop-shadow(0 4px 3px color-mix(in srgb,var(--shade) 28%,transparent));transition:transform .1s}
 #games b{font-size:clamp(17px,2.7vh,22px);line-height:1.1}
 
 /* Écrans face à face : bas violet, haut vert et retourné. */
@@ -31,12 +36,12 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:-4px}
 .half .tally{min-height:0}
 .levels{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--line);background:var(--card);border-radius:17px;padding:4px;width:min(100%,290px)}
 .levels button{background:none;font-size:18px;border-radius:10px}
-.levels button[aria-pressed=true]{background:var(--f);color:#fff;box-shadow:var(--lift)}
-.big{background:var(--f,var(--f0));color:#fff;box-shadow:var(--lift);font-size:24px;min-height:58px;padding:0 34px}
+.levels button[aria-pressed=true]{background:var(--f);color:var(--on);box-shadow:var(--lift)}
+.big{background:var(--f,var(--f0));color:var(--on);box-shadow:var(--lift);font-size:24px;min-height:58px;padding:0 34px}
 .big[aria-pressed=true]{background:var(--line);color:var(--f);box-shadow:none}
 button:active{opacity:.75}
 .round{position:absolute;width:48px;height:48px;border-radius:50%;background:var(--accent);box-shadow:var(--lift);padding:11px}
-.round svg{display:block;fill:#fff}
+.round svg{display:block;fill:var(--on)}
 #pause{left:4px;top:calc(50% - 16px);width:32px;height:32px;min-height:0;padding:7px;z-index:1}
 #pause::after{content:"";position:absolute;inset:-6px}
 .duo>.round{z-index:1;left:12px;top:calc(50% - 24px)}
@@ -45,8 +50,8 @@ button:active{opacity:.75}
 .actions button{flex:1}
 .actions .big{flex:1 0 100%}
 .actions button:not(.big){background:var(--card);box-shadow:var(--lift)}
-.veil{background:#f6f7fadd;align-items:center;justify-content:center}
-.panel{background:var(--card);box-shadow:0 12px 40px #46506e40;border-radius:26px;padding:26px;display:grid;gap:12px;width:min(82%,300px);text-align:center}
+.veil{background:color-mix(in srgb,var(--paper) 87%,transparent);align-items:center;justify-content:center}
+.panel{background:var(--card);box-shadow:0 12px 40px color-mix(in srgb,var(--shade) 40%,transparent);border-radius:26px;padding:26px;display:grid;gap:12px;width:min(82%,300px);text-align:center}
 .panel h2{font-size:36px;margin-bottom:4px}
 .panel button:not(.big){background:var(--line)}
 .panel #sound{background:none}

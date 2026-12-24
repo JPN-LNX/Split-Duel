@@ -247,7 +247,7 @@ export class Match {
 /** Forme légèrement en relief : deux ombres décalées, bien moins coûteuses qu'un flou. */
 function raised(g, shape, size, color) {
   if (size >= 9) {
-    g.fillStyle = 'rgba(70,80,110,.1)';
+    g.fillStyle = COLORS.shade;
     for (const dy of [2, 4]) { g.translate(0, dy); g.fill(shape); g.translate(0, -dy); }
   }
   g.fillStyle = color;

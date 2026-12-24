@@ -1,5 +1,5 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
-import { boardGame, HINT } from './board.js';
+import { boardGame } from './board.js';
 import { G } from './reversi-logic.js';
 
 const CELL = 40, SIZE = 8 * CELL;
@@ -27,7 +27,7 @@ export default {
         const list = G.moves(s);
         for (let i = 0; i < 64; i++) {
           const x = x0 + (i & 7) * CELL, y = y0 + (i >> 3) * CELL, q = s.b[i];
-          g.fillStyle = i === ui.hint ? HINT : COLORS.board;
+          g.fillStyle = i === ui.hint ? COLORS.hint : COLORS.board;
           g.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
           if (q >= 0) disc(g, x + CELL / 2, y + CELL / 2, 16, COLORS.fg[q]);
           else if (list.includes(i)) disc(g, x + CELL / 2, y + CELL / 2, 5, COLORS.fg[s.turn]);

@@ -102,7 +102,7 @@ export default {
           g.globalAlpha = c.wait > 0 ? 0.45 : 1;
           g.save();
           g.translate(x, y);
-          cat(g, scared ? COLORS.hint : COLORS.dark, scared ? COLORS.dark : COLORS.hint, scared);
+          cat(g, ...(scared ? [COLORS.hint, COLORS.cat[0]] : COLORS.cat), scared);
           g.restore();
           g.globalAlpha = 1;
         }

@@ -1,14 +1,28 @@
-// Style « Neige » : le blanc domine, la couleur est réservée aux pièces et aux dessins.
+// Deux versions du même style : « Neige », où le blanc domine, et « Nuit », pour le soir.
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
 /** Mélange de deux couleurs : t = 0 donne a, t = 1 donne b. */
 export const mix = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 
-export const COLORS = {
-  fg: ['#5a43b0', '#128a63'], bg: ['#f6f7fa', '#f6f7fa'], // le joueur 0 (bas) est violet, le joueur 1 (haut) est vert
-  accent: '#ff7d5c', deep: '#e8623f',                     // à tout le monde : balles, pièges, boutons ronds
-  board: '#ffffff', board2: '#e9ecf2',                    // plateaux et leurs cases ou bordures
-  hint: '#ffb199', wall: '#8f97ab', grey: '#949bb0', dark: '#3f4458',
+const MODES = {
+  neige: {
+    fg: ['#5a43b0', '#128a63'], bg: ['#f6f7fa', '#f6f7fa'], // le joueur 0 (bas) est violet, le joueur 1 (haut) est vert
+    accent: '#ff7d5c', deep: '#e8623f',                     // à tout le monde : balles, pièges, boutons ronds
+    board: '#ffffff', board2: '#e9ecf2',                    // plateaux et leurs cases ou bordures
+    hint: '#ffb199', wall: '#8f97ab', grey: '#949bb0', shade: 'rgba(70,80,110,.1)',
+    dark: '#3f4458',                                        // dessins posés sur l'accent
+    cat: ['#3f4458', '#ffb199'],                            // chat : corps, traits
+    // Dessins du menu : couleur principale, touche de couleur.
+    tiles: [['#5a43b0', '#ff7d5c'], ['#128a63', '#ff7d5c'], ['#e0577f', '#f5b43c'], ['#2f7fc4', '#ff7d5c']],
+  },
+  nuit: {
+    fg: ['#ab97fa', '#45cf9d'], bg: ['#171a36', '#171a36'],
+    accent: '#ff8a6b', deep: '#d9603f', board: '#232849', board2: '#363d6b',
+    hint: '#a85d57', wall: '#7079ad', grey: '#8b93c2', shade: 'rgba(5,6,20,.24)',
+    dark: '#2a2440', cat: ['#eceafb', '#3a3157'],
+    tiles: [['#ab97fa', '#ff8a6b'], ['#45cf9d', '#ff8a6b'], ['#ff8db0', '#f5b43c'], ['#6db5f7', '#ff8a6b']],
+  },
 };
+/** Couleurs du moment. L'objet change sur place : ne pas en garder de copie. */
+export const COLORS = { ...MODES.neige };
 export const FONT = 'Fredoka, system-ui, sans-serif';
-/** Dessins du menu : [couleur principale, touche de couleur]. */
-export const TILES = [['#5a43b0', '#ff7d5c'], ['#128a63', '#ff7d5c'], ['#e0577f', '#f5b43c'], ['#2f7fc4', '#ff7d5c']];
+export const useNight = night => { Object.assign(COLORS, MODES[night ? 'nuit' : 'neige']); };

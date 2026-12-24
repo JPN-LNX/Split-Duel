@@ -83,5 +83,3 @@ export function boardGame(m, o) {
     },
   };
 }
-
-export const HINT = COLORS.hint;

@@ -3,9 +3,8 @@ import { mix } from '../theme.js';
 import { Board, COLS, ROWS, GARBAGE } from './blocks-logic.js';
 
 // Teintes d'une pièce : couleur du joueur, accent, ou couleur du joueur en clair.
-const TINT = [0, 1].map(p => [COLORS.fg[p], COLORS.accent, mix(COLORS.fg[p], '#ffffff', 0.5)]);
 const KIND = [1, 0, 2, 0, 1, 2, 0, 1];
-const tint = (p, c) => (c === GARBAGE ? mix(COLORS.fg[p], '#ffffff', 0.72) : TINT[p][KIND[c]]);
+const tint = (p, c) => (c === GARBAGE ? mix(COLORS.fg[p], COLORS.board, 0.72) : [COLORS.fg[p], COLORS.accent, mix(COLORS.fg[p], COLORS.board, 0.5)][KIND[c]]);
 const REPEAT = 0.2, RATE = 0.065;
 
 const square = (x, y, c) => `<rect x="${x + 1}" y="${y + 1}" width="18" height="18" rx="2.5" fill="${c}"/>`;

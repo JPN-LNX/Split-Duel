@@ -1,5 +1,5 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
-import { boardGame, HINT } from './board.js';
+import { boardGame } from './board.js';
 import { G, N, EDGES, horizontal, origin } from './carres-logic.js';
 
 const CELL = 58, SIZE = N * CELL, BONUS = 3;
@@ -34,7 +34,7 @@ export default {
         g.lineWidth = 8; g.lineCap = 'butt';
         for (let e = 0; e < EDGES; e++) {
           const [c, r] = origin(e), h = horizontal(e), q = s.lines[e];
-          g.strokeStyle = q >= 0 ? COLORS.fg[q] : e === ui.hint ? HINT : COLORS.board2;
+          g.strokeStyle = q >= 0 ? COLORS.fg[q] : e === ui.hint ? COLORS.hint : COLORS.board2;
           g.lineWidth = q >= 0 || e === ui.hint ? 9 : 4;
           g.beginPath();
           g.moveTo(x0 + c * CELL, y0 + r * CELL);

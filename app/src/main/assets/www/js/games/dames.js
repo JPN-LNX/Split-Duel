@@ -1,5 +1,5 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
-import { boardGame, HINT } from './board.js';
+import { boardGame } from './board.js';
 import { G, isKing, owner } from './dames-logic.js';
 
 const CELL = 40, SIZE = 8 * CELL, FEWER = 3;
@@ -33,12 +33,12 @@ export default {
         for (let i = 0; i < 64; i++) {
           const x = x0 + (i & 7) * CELL, y = y0 + (i >> 3) * CELL;
           if (((i >> 3) + i) % 2 === 0) { g.fillStyle = COLORS.board; g.fillRect(x, y, CELL, CELL); }
-          if (ui.hint && (i === ui.hint.from || i === ui.hint.to)) { g.fillStyle = HINT; g.fillRect(x, y, CELL, CELL); }
+          if (ui.hint && (i === ui.hint.from || i === ui.hint.to)) { g.fillStyle = COLORS.hint; g.fillRect(x, y, CELL, CELL); }
         }
         for (const q of list) {
-          if (q.from === from) disc(g, ...xy(q.to), 8, HINT);
+          if (q.from === from) disc(g, ...xy(q.to), 8, COLORS.hint);
           // Quand une prise est obligatoire, on montre les pions concernés.
-          if (q.from === from || q.cap >= 0) disc(g, ...xy(q.from), 18.5, HINT);
+          if (q.from === from || q.cap >= 0) disc(g, ...xy(q.from), 18.5, COLORS.hint);
         }
         s.b.forEach((q, i) => {
           if (!q) return;

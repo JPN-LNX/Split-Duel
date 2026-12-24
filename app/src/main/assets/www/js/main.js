@@ -1,11 +1,8 @@
 import { Match } from './engine.js';
 import { audio } from './audio.js';
 import { onTap } from './tap.js';
-import { COLORS, TILES, FONT } from './theme.js';
+import { COLORS, FONT, useNight } from './theme.js';
 import { GAMES } from './games/index.js';
-
-const root = document.documentElement;
-for (const [k, v] of Object.entries({ f0: COLORS.fg[0], f1: COLORS.fg[1], paper: COLORS.bg[0], accent: COLORS.accent, line: COLORS.board2, card: COLORS.board, font: FONT })) root.style.setProperty('--' + k, v);
 
 const $ = id => document.getElementById(id);
 const NAMES = ['Joueur violet', 'Joueur vert'];
@@ -106,11 +103,44 @@ function resume() { match.paused = false; show(null); }
 
 function soundLabel() { $('sound').textContent = audio.muted ? 'Son coupé' : 'Son activé'; }
 
-// Cases du menu : deux voisines n'ont jamais la même couleur.
-$('games').innerHTML = GAMES.map((g, i) => {
-  const [ink, spot] = TILES[i % TILES.length];
-  return `<button data-i="${i}" style="--k:${ink}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(ink, COLORS.board, spot)}</svg><b>${g.name}</b></button>`;
-}).join('');
+const NIGHT = matchMedia('(prefers-color-scheme: dark)');
+const root = document.documentElement;
+let phone = new URLSearchParams(location.search).get('nuit'); // l'appli Android le précise, le navigateur non
+/** Réglage clair ou sombre du téléphone, ou de la page qui affiche le jeu. */
+const phoneNight = () => (phone !== null ? phone === '1' : root.dataset.theme ? root.dataset.theme === 'dark' : NIGHT.matches);
+let picked = store.get('nuit', null); // choix fait à la main, null pour suivre le téléphone
+let night = null;
+
+function drawMode() {
+  const now = typeof picked === 'boolean' ? picked : phoneNight();
+  if (now === night) return;
+  night = now;
+  useNight(night);
+  root.dataset.mode = night ? 'nuit' : 'neige';
+  const vars = { f0: COLORS.fg[0], f1: COLORS.fg[1], paper: COLORS.bg[0], accent: COLORS.accent, line: COLORS.board2, card: COLORS.board, font: FONT };
+  for (const [k, v] of Object.entries(vars)) root.style.setProperty('--' + k, v);
+  document.querySelector('meta[name=theme-color]').content = COLORS.bg[0];
+  for (const b of document.querySelectorAll('.mode')) b.setAttribute('aria-label', night ? 'Passer en Neige' : 'Passer en Nuit');
+  $('night').textContent = night ? 'Passer en Neige' : 'Passer en Nuit';
+  // Cases du menu : deux voisines n'ont jamais la même couleur.
+  $('games').innerHTML = GAMES.map((g, i) => {
+    const [ink, spot] = COLORS.tiles[i % COLORS.tiles.length];
+    return `<button data-i="${i}" style="--k:${ink}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(ink, COLORS.board, spot)}</svg><b>${g.name}</b></button>`;
+  }).join('');
+  window.SplitDuelApp?.night(night); // l'appli Android colore le tour de l'écran
+}
+/** Change à la main. Revenir au réglage du téléphone, c'est de nouveau le suivre. */
+function switchMode() {
+  picked = !night === phoneNight() ? null : !night;
+  store.set('nuit', picked);
+  drawMode();
+}
+NIGHT.addEventListener('change', drawMode);
+new MutationObserver(drawMode).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+window.splitDuelNight = on => { phone = on ? '1' : '0'; drawMode(); };
+drawMode();
+onTap($('mode'), switchMode);
+
 onTap($('games'), b => setup(GAMES[b.dataset.i]));
 onTap($('setup'), b => {
   if (b.dataset.act === 'menu') return menu();
@@ -131,11 +161,13 @@ onTap($('result'), b => {
   if (act === 'setup') setup();
   if (act === 'menu') menu();
 });
+// Les écrans de menu ont leurs propres boutons ; ici, ceux de la pause.
 onTap($('app'), b => {
   if (b.id === 'pause') pause();
   if (b.id === 'resume') resume();
   if (b.id === 'restart') play();
   if (b.id === 'quit') menu();
+  if (b.id === 'night') switchMode();
   if (b.id === 'sound') { audio.muted = !audio.muted; store.set('muted', audio.muted); soundLabel(); }
 });
 /** Écran très petit ou tenu couché : les textes rétrécissent au lieu de déborder. */
