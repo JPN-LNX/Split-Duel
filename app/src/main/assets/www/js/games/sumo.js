@@ -82,7 +82,7 @@ export default {
             const j = ((1 + 0.9) * rel) / (1 / mass[0] + 1 / mass[1]);
             a.vx -= (j / mass[0]) * dx; a.vy -= (j / mass[0]) * dy;
             b.vx += (j / mass[1]) * dx; b.vy += (j / mass[1]) * dy;
-            if (rel > 70) { m.sfx('bump'); m.buzz(25); m.burst(a.x + dx * RADIUS, a.y + dy * RADIUS, '#fff', 8, 160); }
+            if (rel > 70) { m.sfx('bump'); m.buzz(25); m.burst(a.x + dx * RADIUS, a.y + dy * RADIUS, COLORS.fg[1], 8, 160); }
           }
         }
         const out = s.map(o => Math.hypot(o.x - cx, o.y - cy) - ring);

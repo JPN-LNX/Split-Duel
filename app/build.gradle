@@ -8,8 +8,8 @@ android {
         applicationId 'com.jpnlnx.splitduel'
         minSdk 26
         targetSdk 36
-        versionCode 4
-        versionName '0.3.1'
+        versionCode 5
+        versionName '0.4.0'
     }
     signingConfigs {
         // Clé de test partagée, sans valeur secrète : elle permet d'installer une nouvelle

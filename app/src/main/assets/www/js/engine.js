@@ -1,10 +1,12 @@
 // Moteur commun : boucle à pas fixe, tactile multipoint, manches, score et effets.
 // Un jeu ne s'occupe que de ses règles (voir docs/AJOUTER_UN_JEU.md).
 
+import { COLORS, FONT } from './theme.js';
+import { backdrop, shade } from './matter.js';
+
 export const W = 400;
-// Le joueur 0 a les pièces noires sur fond blanc, le joueur 1 l'inverse. L'orange est à tout le monde.
-export const COLORS = { fg: ['#111', '#fff'], bg: ['#fff', '#111'], accent: '#ff4a24', deep: '#d13511', grey: '#8c8c8c' };
-export const FONT = '"Rethink Sans", system-ui, sans-serif';
+// Le joueur 0 est en bas, foncé sur clair ; le joueur 1 en haut, l'inverse. L'accent est à tout le monde.
+export { COLORS, FONT };
 const STEP = 1 / 120;
 const BANNER = 1.3;
 
@@ -202,6 +204,7 @@ export class Match {
     const { g, h } = this;
     g.fillStyle = COLORS.bg[1]; g.fillRect(0, 0, W, h / 2);
     g.fillStyle = COLORS.bg[0]; g.fillRect(0, h / 2, W, h / 2);
+    backdrop(g, W, h);
   }
 
   draw() {
@@ -246,8 +249,10 @@ export class Match {
 export function rounded(g, x, y, w, h, r, color) {
   g.fillStyle = color;
   g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
+  shade(g, x, y, w, h);
 }
 export function disc(g, x, y, r, color) {
   g.fillStyle = color;
   g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  shade(g, x - r, y - r, r * 2, r * 2);
 }

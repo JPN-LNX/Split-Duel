@@ -1,6 +1,7 @@
 // Petits sons synthétisés : aucun fichier audio à embarquer.
 const SOUNDS = {
   tick: [440, 440, 0.09, 'square', 0.1], go: [660, 880, 0.2, 'square', 0.12],
+  crumb: [520, 700, 0.045, 'triangle', 0.22],
   hit: [320, 240, 0.06, 'triangle', 0.4], wall: [200, 160, 0.05, 'triangle', 0.3],
   bump: [140, 60, 0.14, 'sine', 0.6], dash: [200, 520, 0.12, 'sawtooth', 0.1],
   drop: [260, 110, 0.1, 'triangle', 0.4], flip: [300, 620, 0.1, 'sine', 0.25],

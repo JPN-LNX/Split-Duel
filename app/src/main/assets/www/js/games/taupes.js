@@ -64,7 +64,7 @@ export default {
               g.beginPath();
               for (let i = 0; i <= 18; i++) { const a = Math.PI + (i / 18) * Math.PI, d = i % 2 ? 41 : 30; g.lineTo(Math.cos(a) * d, Math.sin(a) * d); }
               g.lineTo(30, 50); g.lineTo(-30, 50); g.fill();
-              g.strokeStyle = '#111'; g.lineWidth = 6; g.lineCap = 'round';
+              g.strokeStyle = COLORS.fg[0]; g.lineWidth = 6; g.lineCap = 'round';
               g.beginPath(); g.moveTo(-17, -3); g.lineTo(-7, 7); g.moveTo(-7, -3); g.lineTo(-17, 7); g.moveTo(7, -3); g.lineTo(17, 7); g.moveTo(17, -3); g.lineTo(7, 7); g.stroke();
             } else {
               rounded(g, -28, -34, 56, 100, 28, ink);

@@ -1,7 +1,12 @@
 import { Match } from './engine.js';
 import { audio } from './audio.js';
 import { onTap } from './tap.js';
+import { style, matter, FONT } from './theme.js';
 import { GAMES } from './games/index.js';
+
+const root = document.documentElement;
+for (const [k, v] of Object.entries({ f0: style.fg[0], b0: style.bg[0], f1: style.fg[1], b1: style.bg[1], accent: style.accent, font: FONT })) root.style.setProperty('--' + k, v);
+root.dataset.matter = matter ?? '';
 
 const $ = id => document.getElementById(id);
 const NAMES = ['Joueur noir', 'Joueur blanc'];
@@ -102,10 +107,11 @@ function resume() { match.paused = false; show(null); }
 
 function soundLabel() { $('sound').textContent = audio.muted ? 'Son coupé' : 'Son activé'; }
 
-// Damier : une case sur deux est noire, sur deux colonnes.
+// Cases du menu : deux voisines n'ont jamais le même fond.
 $('games').innerHTML = GAMES.map((g, i) => {
-  const white = (i + (i >> 1)) % 2, [f, b] = white ? ['#111', '#fff'] : ['#fff', '#111'];
-  return `<button data-i="${i}" class="${white ? 'white' : ''}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(f, b, '#ff4a24')}</svg><b>${g.name}</b></button>`;
+  const n = style.tiles.length, row = i >> 1;
+  const [bg, ink, spot, wash = bg] = style.tiles[(n === 2 ? i + row : i) % n];
+  return `<button data-i="${i}" style="--t:${bg};--k:${ink};--w:${wash}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(ink, bg, spot)}</svg><b>${g.name}</b></button>`;
 }).join('');
 onTap($('games'), b => setup(GAMES[b.dataset.i]));
 onTap($('setup'), b => {

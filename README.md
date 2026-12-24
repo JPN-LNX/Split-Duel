@@ -16,6 +16,8 @@ Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 | Duel de canons | 3 touches | Point de chute affiché, impact plus large |
 | Bataille de tanks | 3 manches | Résiste au premier tir, ses tirs ne le blessent pas |
 | Serpents | 3 manches | Traverse son propre corps |
+| Souris gourmandes | 2 manches | Les chats le chassent moins, et il ne perd rien s'ils l'attrapent |
+| Casse-briques | 2 manches | Grande raquette, balles plus lentes, 5 points d'avance |
 | Morpion | 3 manches | 2 indices, 1 coup à reprendre |
 | Points et carrés | 1 partie | 3 carrés d'avance, indices, coups à reprendre |
 | Dames | 1 partie | 3 pions de moins pour l'adulte, indices, coups à reprendre |

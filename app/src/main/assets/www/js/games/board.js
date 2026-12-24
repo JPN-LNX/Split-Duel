@@ -84,4 +84,4 @@ export function boardGame(m, o) {
   };
 }
 
-export const HINT = '#ffb8a6';
+export const HINT = COLORS.hint;

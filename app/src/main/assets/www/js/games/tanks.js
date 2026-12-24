@@ -96,7 +96,7 @@ export default {
       },
       draw(g) {
         rounded(g, X - WALL, top - WALL, AW + 2 * WALL, ah + 2 * WALL, 6, COLORS.accent);
-        g.fillStyle = '#7d1d08';
+        g.fillStyle = COLORS.wall;
         for (const k of maze) g.fillRect(k.x, k.y, k.w, k.h);
         for (const s of shots) disc(g, s.x, s.y, BR + 1, COLORS.fg[s.p]);
         for (const p of [0, 1]) {

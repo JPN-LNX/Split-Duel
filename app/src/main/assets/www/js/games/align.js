@@ -71,7 +71,7 @@ export default {
         for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
           const falling = fall && fall.c === c && fall.r === r;
           const q = falling ? undefined : board[c][r];
-          disc(g, ...at(c, r), R, q === undefined ? (c === hint ? '#ffb8a6' : COLORS.deep) : COLORS.fg[q]);
+          disc(g, ...at(c, r), R, q === undefined ? (c === hint ? COLORS.hint : COLORS.deep) : COLORS.fg[q]);
         }
         if (fall) disc(g, at(fall.c, 0)[0], fall.y, R, COLORS.fg[turn]);
         if (line) for (const [c, r] of line) disc(g, ...at(c, r), R * 0.45, COLORS.accent);

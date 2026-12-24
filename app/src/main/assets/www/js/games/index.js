@@ -10,6 +10,8 @@ import couteaux from './couteaux.js';
 import canons from './canons.js';
 import tanks from './tanks.js';
 import serpents from './serpents.js';
+import souris from './souris.js';
+import briques from './briques.js';
 import morpion from './morpion.js';
 import carres from './carres.js';
 import dames from './dames.js';
@@ -18,5 +20,5 @@ import calcul from './calcul.js';
 
 export const GAMES = [
   pong, hockey, sumo, align, race, blocks, taupes, couteaux,
-  canons, tanks, serpents, morpion, carres, dames, reversi, calcul,
+  canons, tanks, serpents, souris, briques, morpion, carres, dames, reversi, calcul,
 ];
