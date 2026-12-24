@@ -17,6 +17,7 @@ export default {
       x: clamp(pt.x, mr[p], W - mr[p]),
       y: p ? clamp(pt.y, mr[p], h / 2 - mr[p]) : clamp(pt.y, h / 2 + mr[p], h - mr[p]),
     });
+    const finger = [null, null];
     const follow = (p, pt) => { mallets[p].goal = bound(p, pt); };
 
     function hit(p) {
@@ -59,7 +60,9 @@ export default {
         puck = { x: cx, y: h / 2 + (serve === null ? 0 : serve ? -70 : 70), vx: 0, vy: 0 };
         still = 0;
       },
-      down: follow, move: follow,
+      // Le dernier doigt posé dirige ; une paume qui traîne ne gêne pas.
+      down(p, pt) { finger[p] = pt.id; follow(p, pt); },
+      move(p, pt) { if (finger[p] === pt.id) follow(p, pt); },
       update(dt) {
         for (const p of [0, 1]) {
           const k = mallets[p], t = k.goal ?? k;

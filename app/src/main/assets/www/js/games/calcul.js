@@ -18,18 +18,18 @@ export default {
     return {
       get players() { return s; }, // lu par les tests
       start() {
-        s = [0, 1].map(p => ({ p, n: 0, wait: 0 }));
+        s = [0, 1].map(p => ({ p, n: 0, wait: 0, rest: 0 }));
         s.forEach(next);
       },
       down(p, pt) {
         const q = s[p], k = m.toSide(p, pt);
-        if (q.wait > 0) return;
+        if (q.wait > 0 || q.rest > 0) return;
         const i = [0, 1, 2, 3].find(j => { const b = box(j); return k.x >= b.x && k.x <= b.x + bw && k.y >= b.y && k.y <= b.y + bh; });
         if (i === undefined) return;
         if (q.q.choices[i] === q.q.answer) {
           q.n++;
           m.sfx('clear'); m.buzz(15);
-          if (q.n >= GOAL) m.win(p, 'Bravo !'); else next(q);
+          if (q.n >= GOAL) m.win(p, 'Bravo !'); else { next(q); q.rest = 0.2; } // un double appui ne répond pas à la question suivante
         } else {
           q.wrong = i;
           q.wait = m.isChild(p) ? 0.7 : 1.5;
@@ -37,7 +37,10 @@ export default {
         }
       },
       update(dt) {
-        for (const q of s) if (q.wait > 0 && (q.wait -= dt) <= 0) next(q);
+        for (const q of s) {
+          q.rest -= dt;
+          if (q.wait > 0 && (q.wait -= dt) <= 0) next(q);
+        }
       },
       draw(g) {
         for (const q of s) m.side(q.p, () => {

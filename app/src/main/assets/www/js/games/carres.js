@@ -17,14 +17,14 @@ export default {
       init: (_, turn) => G.initial(turn, bonus),
       info: (s, p) => `${G.count(s, p)} carré${G.count(s, p) > 1 ? 's' : ''}`,
       pick(s, pt) {
-        let near = null, dist = CELL * 0.45;
+        // Le trait le plus proche, même touché près d'un point ; rien s'il est déjà tracé.
+        let near = null, dist = CELL * 0.51;
         for (let e = 0; e < EDGES; e++) {
-          if (s.lines[e] >= 0) continue;
           const [c, r] = origin(e), h = horizontal(e);
           const d = Math.hypot(pt.x - x0 - (c + (h ? 0.5 : 0)) * CELL, pt.y - y0 - (r + (h ? 0 : 0.5)) * CELL);
           if (d < dist) { dist = d; near = e; }
         }
-        return near;
+        return near !== null && s.lines[near] < 0 ? near : null;
       },
       draw(g, s, ui) {
         rounded(g, x0 - 14, y0 - 14, SIZE + 28, SIZE + 28, 20, COLORS.accent);

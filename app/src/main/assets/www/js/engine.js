@@ -89,7 +89,11 @@ export class Match {
   }
   onMove(e) {
     const old = this.pointers.get(e.pointerId);
-    if (!old) return;
+    if (!old) {
+      // Doigt resté posé pendant une pause : il reprend la main.
+      if (this.def.holdOnStart && e.buttons && !this.paused) this.onDown(e);
+      return;
+    }
     const pt = { ...this.point2d(e), player: old.player };
     this.pointers.set(pt.id, pt);
     if (!this.paused) this.game.move?.(pt.player, pt);

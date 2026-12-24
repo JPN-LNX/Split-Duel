@@ -1,4 +1,5 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
+import { stick, drag } from './stick.js';
 import { COLS, makeMaze, touches, walls } from './tanks-logic.js';
 
 const X = 40, AW = W - 2 * X, WALL = 8, R = 15, SPEED = 98, SHOT = 215, BR = 5, MAX = 3;
@@ -42,19 +43,18 @@ export default {
       down(p, pt) {
         // Un deuxième doigt tire pendant que le premier conduit.
         if (sticks[p]) return fire(p);
-        sticks[p] = { id: pt.id, x0: pt.x, y0: pt.y, x: pt.x, y: pt.y, t: time, far: 0 };
+        sticks[p] = stick(pt, time);
       },
       move(p, pt) {
         const k = sticks[p];
         if (k?.id !== pt.id) return;
-        k.x = pt.x; k.y = pt.y;
-        k.far = Math.max(k.far, Math.hypot(k.x - k.x0, k.y - k.y0));
+        drag(k, pt, 40);
       },
       up(p, pt) {
         const k = sticks[p];
         if (k?.id !== pt.id) return;
         sticks[p] = null;
-        if (m.phase === 'play' && k.far < 14 && time - k.t < 0.3) fire(p);
+        if (m.phase === 'play' && !m.paused && k.far < 14 && time - k.t < 0.3) fire(p);
       },
       update(dt) {
         time += dt;

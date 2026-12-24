@@ -1,4 +1,5 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
+import { stick, drag } from './stick.js';
 
 const RADIUS = 31, FORCE = 760, DAMP = 2.6, DASH = 340, COOLDOWN = 1.4;
 
@@ -29,18 +30,21 @@ export default {
         ring = 155; time = 0; fallen = null; sticks = [null, null];
         s = [0, 1].map(p => ({ x: cx, y: cy + (p ? -85 : 85), vx: 0, vy: 0, cool: 0, look: p ? Math.PI / 2 : -Math.PI / 2, size: 1 }));
       },
-      down(p, pt) { sticks[p] = { id: pt.id, x0: pt.x, y0: pt.y, x: pt.x, y: pt.y, t: time, far: 0 }; },
+      down(p, pt) {
+        // Un deuxième doigt charge pendant que le premier dirige.
+        if (!sticks[p]) sticks[p] = stick(pt, time);
+        else if (fallen === null) dash(p);
+      },
       move(p, pt) {
         const k = sticks[p];
         if (k?.id !== pt.id) return;
-        k.x = pt.x; k.y = pt.y;
-        k.far = Math.max(k.far, Math.hypot(k.x - k.x0, k.y - k.y0));
+        drag(k, pt, 45);
       },
       up(p, pt) {
         const k = sticks[p];
         if (k?.id !== pt.id) return;
         sticks[p] = null;
-        if (m.phase === 'play' && fallen === null && k.far < 14 && time - k.t < 0.25) dash(p);
+        if (m.phase === 'play' && !m.paused && fallen === null && k.far < 14 && time - k.t < 0.25) dash(p);
       },
       update(dt) {
         time += dt;

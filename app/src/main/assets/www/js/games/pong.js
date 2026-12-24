@@ -11,6 +11,7 @@ export default {
     const half = [0, 1].map(p => (m.isChild(p) ? 68 : 42));
     const py = [m.h - EDGE, EDGE];
     let x, ball, speed, wait, toward = Math.random() < 0.5 ? 0 : 1;
+    const finger = [null, null];
     const follow = (p, pt) => { x[p] = clamp(pt.x, half[p], W - half[p]); };
     return {
       start() {
@@ -19,7 +20,9 @@ export default {
         const a = (Math.random() - 0.5) * 0.9;
         ball = { x: W / 2, y: m.h / 2, dx: Math.sin(a), dy: Math.cos(a) * (toward ? -1 : 1) };
       },
-      down: follow, move: follow,
+      // Le dernier doigt posé dirige ; une paume qui traîne ne gêne pas.
+      down(p, pt) { finger[p] = pt.id; follow(p, pt); },
+      move(p, pt) { if (finger[p] === pt.id) follow(p, pt); },
       update(dt) {
         if ((wait -= dt) > 0) return;
         const p = ball.dy > 0 ? 0 : 1;

@@ -1,5 +1,6 @@
 import { Match } from './engine.js';
 import { audio } from './audio.js';
+import { onTap } from './tap.js';
 import { GAMES } from './games/index.js';
 
 const $ = id => document.getElementById(id);
@@ -34,21 +35,33 @@ function setup(g = game) {
   stop();
   game = g;
   ready = [false, false];
+  $('setup').innerHTML = setupHtml();
   drawSetup();
   show('setup');
 }
-function drawSetup() {
-  $('setup').innerHTML = BACK + [1, 0].map(p => `
+function setupHtml() {
+  return BACK + [1, 0].map(p => `
     <div class="half p${p}" data-p="${p}">
       <h2>${game.name}</h2>
       <p>${game.rules}</p>
       <div class="levels" role="group" aria-label="Niveau du ${NAMES[p].toLowerCase()}">
-        <button data-level="adult" aria-pressed="${levels[p] === 'adult'}">Adulte</button>
-        <button data-level="child" aria-pressed="${levels[p] === 'child'}">Enfant</button>
+        <button data-level="adult">Adulte</button>
+        <button data-level="child">Enfant</button>
       </div>
-      <p>${levels[p] === 'child' ? game.childHelp : 'Règles normales, sans aide.'}</p>
-      <button class="big" data-act="ready" aria-pressed="${ready[p]}">${ready[p] ? 'J’attends…' : 'Prêt !'}</button>
+      <p class="help"></p>
+      <button class="big" data-act="ready"></button>
     </div>`).join('');
+}
+/** Met à jour les boutons sans les recréer : l'autre joueur a peut-être le doigt dessus. */
+function drawSetup() {
+  for (const half of $('setup').querySelectorAll('.half')) {
+    const p = +half.dataset.p;
+    for (const b of half.querySelectorAll('[data-level]')) b.setAttribute('aria-pressed', b.dataset.level === levels[p]);
+    half.querySelector('.help').textContent = levels[p] === 'child' ? game.childHelp : 'Règles normales, sans aide.';
+    const b = half.querySelector('[data-act=ready]');
+    b.setAttribute('aria-pressed', ready[p]);
+    b.textContent = ready[p] ? 'J’attends…' : 'Prêt !';
+  }
 }
 
 function play() {
@@ -59,6 +72,7 @@ function play() {
   show(null);
 }
 
+let resultAt = 0;
 function finish(winner, scores) {
   wins[winner]++;
   audio.play('win');
@@ -75,6 +89,7 @@ function finish(winner, scores) {
     </div>`).join('');
   stop();
   show('result');
+  resultAt = performance.now();
 }
 
 function pause() {
@@ -92,14 +107,8 @@ $('games').innerHTML = GAMES.map((g, i) => {
   const white = (i + (i >> 1)) % 2, [f, b] = white ? ['#111', '#fff'] : ['#fff', '#111'];
   return `<button data-i="${i}" class="${white ? 'white' : ''}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(f, b, '#ff4a24')}</svg><b>${g.name}</b></button>`;
 }).join('');
-$('games').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (b) setup(GAMES[b.dataset.i]);
-});
-$('sound').addEventListener('click', () => { audio.muted = !audio.muted; store.set('muted', audio.muted); soundLabel(); });
-$('setup').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b) return;
+onTap($('games'), b => setup(GAMES[b.dataset.i]));
+onTap($('setup'), b => {
   if (b.dataset.act === 'menu') return menu();
   const p = +b.closest('.half').dataset.p;
   if (b.dataset.level) {
@@ -110,16 +119,30 @@ $('setup').addEventListener('click', e => {
   audio.play('tick');
   if (ready[0] && ready[1]) play(); else drawSetup();
 });
-$('result').addEventListener('click', e => {
-  const act = e.target.closest('button')?.dataset.act;
+onTap($('result'), b => {
+  // Les derniers appuis de la partie ne doivent pas valider un bouton.
+  if (performance.now() - resultAt < 800) return;
+  const act = b.dataset.act;
   if (act === 'again') play();
   if (act === 'setup') setup();
   if (act === 'menu') menu();
 });
-$('pause').addEventListener('click', pause);
-$('resume').addEventListener('click', resume);
-$('restart').addEventListener('click', play);
-$('quit').addEventListener('click', menu);
+onTap($('app'), b => {
+  if (b.id === 'pause') pause();
+  if (b.id === 'resume') resume();
+  if (b.id === 'restart') play();
+  if (b.id === 'quit') menu();
+  if (b.id === 'sound') { audio.muted = !audio.muted; store.set('muted', audio.muted); soundLabel(); }
+});
+/** Écran très petit ou tenu couché : les textes rétrécissent au lieu de déborder. */
+function fit() {
+  const { clientWidth: w, clientHeight: h } = $('app'), k = Math.min(1, w / 360, h / 640);
+  for (const id of ['setup', 'result', 'paused']) {
+    Object.assign($(id).style, k < 1 ? { width: `${w / k}px`, height: `${h / k}px`, transform: `scale(${k})` } : { width: '', height: '', transform: '' });
+  }
+}
+addEventListener('resize', fit);
+fit();
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 document.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('pointerup', () => audio.unlock(), true);

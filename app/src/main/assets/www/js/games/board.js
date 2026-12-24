@@ -15,7 +15,7 @@ export function boardGame(m, o) {
   const btnX = i => W / 2 + (i ? 8 : -8 - BW);
   // En duel inégal, l'enfant commence ; ensuite on alterne.
   const first = m.isChild(1) && !m.isChild(0) ? 1 : 0;
-  let s, past, aids, endT, ui;
+  let s, past, aids, endT, ui, rest = 0;
 
   function aid(i) {
     const p = s.turn, a = aids[p];
@@ -37,12 +37,12 @@ export function boardGame(m, o) {
     get state() { return s; }, // lu par les tests
     start(round) {
       s = o.init(round, (first + round) % 2);
-      past = []; endT = 0;
+      past = []; endT = rest = 0;
       aids = [0, 1].map(() => ({ hints: o.hints, undos: o.undos }));
       ui = { hint: null, selected: null, last: null };
     },
     down(_, pt) {
-      if (endT) return;
+      if (endT || rest > 0) return;
       if (m.isChild(s.turn)) {
         const q = m.toSide(s.turn, pt);
         const i = [0, 1].find(n => q.x >= btnX(n) && q.x <= btnX(n) + BW && q.y >= y && q.y <= y + BH);
@@ -52,11 +52,13 @@ export function boardGame(m, o) {
       if (mv === null || mv === undefined) return;
       past.push(s);
       s = G.play(s, mv);
+      rest = 0.2; // un double appui ne joue pas à la place de l'autre
       ui = { hint: null, selected: null, last: mv };
       m.sfx('drop'); m.buzz(15);
       if (G.winner(s) !== undefined) { endT = 1; m.sfx('clear'); }
     },
     update(dt) {
+      rest -= dt;
       if (endT && (endT -= dt) <= 0) {
         endT = 0.01;
         const w = G.winner(s);
