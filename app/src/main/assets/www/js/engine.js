@@ -1,11 +1,9 @@
 // Moteur commun : boucle à pas fixe, tactile multipoint, manches, score et effets.
 // Un jeu ne s'occupe que de ses règles (voir docs/AJOUTER_UN_JEU.md).
 
-import { COLORS, FONT, light } from './theme.js';
-import { backdrop, shade } from './matter.js';
+import { COLORS, FONT } from './theme.js';
 
 export const W = 400;
-// Le joueur 0 est en bas, foncé sur clair ; le joueur 1 en haut, l'inverse. L'accent est à tout le monde.
 export { COLORS, FONT };
 const STEP = 1 / 120;
 const BANNER = 1.3;
@@ -204,14 +202,13 @@ export class Match {
     const { g, h } = this;
     g.fillStyle = COLORS.bg[1]; g.fillRect(0, 0, W, h / 2);
     g.fillStyle = COLORS.bg[0]; g.fillRect(0, h / 2, W, h / 2);
-    backdrop(g, W, h);
-    if (light) { g.fillStyle = COLORS.board2; g.fillRect(0, h / 2 - 1.5, W, 3); }
+    g.fillStyle = COLORS.board2; g.fillRect(0, h / 2 - 1.5, W, 3);
   }
 
   draw() {
     const { g, scale, dpr } = this;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = light ? COLORS.bg[0] : COLORS.fg[0];
+    g.fillStyle = COLORS.bg[0];
     g.fillRect(0, 0, this.canvas.width, this.canvas.height);
     g.setTransform(scale * dpr, 0, 0, scale * dpr, this.ox * dpr, this.oy * dpr);
     g.save();
@@ -242,18 +239,27 @@ export class Match {
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = COLORS.bg[p];
     g.strokeText(s, W / 2, y);
-    g.fillStyle = light ? COLORS.fg[p] : COLORS.accent;
+    g.fillStyle = COLORS.fg[p];
     g.fillText(s, W / 2, y);
   }
 }
 
-export function rounded(g, x, y, w, h, r, color) {
+/** Forme légèrement en relief : deux ombres décalées, bien moins coûteuses qu'un flou. */
+function raised(g, shape, size, color) {
+  if (size >= 9) {
+    g.fillStyle = 'rgba(70,80,110,.1)';
+    for (const dy of [2, 4]) { g.translate(0, dy); g.fill(shape); g.translate(0, -dy); }
+  }
   g.fillStyle = color;
-  g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
-  shade(g, x, y, w, h);
+  g.fill(shape);
+}
+export function rounded(g, x, y, w, h, r, color) {
+  const shape = new Path2D();
+  shape.roundRect(x, y, w, h, r);
+  raised(g, shape, Math.min(w, h), color);
 }
 export function disc(g, x, y, r, color) {
-  g.fillStyle = color;
-  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-  shade(g, x - r, y - r, r * 2, r * 2);
+  const shape = new Path2D();
+  shape.arc(x, y, r, 0, Math.PI * 2);
+  raised(g, shape, r * 2, color);
 }

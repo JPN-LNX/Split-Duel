@@ -34,7 +34,7 @@ public class MainActivity extends ComponentActivity {
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
         web = new WebView(this);
-        web.setBackgroundColor(getColor(R.color.ink));
+        web.setBackgroundColor(getColor(R.color.paper));
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);

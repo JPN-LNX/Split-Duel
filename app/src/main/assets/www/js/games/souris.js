@@ -25,9 +25,9 @@ function cat(g, body, line, scared) {
   g.stroke();
 }
 const wedge = (g, x, y) => {
-  g.fillStyle = COLORS.hint;
+  g.fillStyle = COLORS.accent;
   g.beginPath(); g.moveTo(x - 11, y + 7); g.lineTo(x + 11, y + 7); g.lineTo(x + 11, y - 1); g.lineTo(x - 3, y - 9); g.closePath(); g.fill();
-  disc(g, x + 5, y + 2, 2.2, COLORS.accent); disc(g, x - 3, y + 2.5, 1.7, COLORS.accent);
+  disc(g, x + 5, y + 2, 2.2, COLORS.board); disc(g, x - 3, y + 2.5, 1.7, COLORS.board);
 };
 
 export default {
@@ -84,7 +84,7 @@ export default {
         g.stroke();
         s.food.forEach((f, i) => {
           const [x, y] = xy(i % COLS, Math.floor(i / COLS));
-          if (f === 1) disc(g, x, y, 3.6, COLORS.hint);
+          if (f === 1) disc(g, x, y, 3.4, COLORS.accent);
           if (f === 2) wedge(g, x, y);
         });
         const power = Math.max(...s.mice.map(o => o.power));
@@ -102,7 +102,7 @@ export default {
           g.globalAlpha = c.wait > 0 ? 0.45 : 1;
           g.save();
           g.translate(x, y);
-          cat(g, scared ? COLORS.hint : COLORS.wall, scared ? COLORS.wall : COLORS.hint, scared);
+          cat(g, scared ? COLORS.hint : COLORS.dark, scared ? COLORS.dark : COLORS.hint, scared);
           g.restore();
           g.globalAlpha = 1;
         }

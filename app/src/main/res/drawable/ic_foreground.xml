@@ -1,5 +1,8 @@
-<!-- Damier du menu et balle orange. -->
+<!-- Les deux raquettes, une par joueur, et la balle au milieu. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FF4A24" android:pathData="M36,54a18,18 0,1 1,36 0a18,18 0,1 1,-36 0z" />
+    <path android:fillColor="#E9ECF2" android:pathData="M27,53h54v2h-54z" />
+    <path android:fillColor="#128A63" android:pathData="M42,29h32a4,4 0,0 1,0 8h-32a4,4 0,0 1,0 -8z" />
+    <path android:fillColor="#5A43B0" android:pathData="M34,71h32a4,4 0,0 1,0 8h-32a4,4 0,0 1,0 -8z" />
+    <path android:fillColor="#FF7D5C" android:pathData="M43,54a11,11 0,1 1,22 0a11,11 0,1 1,-22 0z" />
 </vector>

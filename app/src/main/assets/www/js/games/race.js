@@ -1,5 +1,4 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
-import { light } from '../theme.js';
 import { makeCourse, makeRunner, press, stepRunner, BODY, SPIKE } from './race-logic.js';
 
 const RX = 92, TALL = 62;
@@ -63,9 +62,9 @@ export default {
       draw(g) {
         for (const p of [0, 1]) m.side(p, () => {
           const r = run[p], ink = COLORS.fg[p], paper = COLORS.bg[p];
-          g.fillStyle = light ? COLORS.board : ink;
+          g.fillStyle = COLORS.board2;
           g.fillRect(0, 0, W, top); g.fillRect(0, floor, W, lane - floor);
-          if (light) { g.fillStyle = ink; g.fillRect(0, top - 5, W, 5); g.fillRect(0, floor, W, 5); }
+          g.fillStyle = ink; g.fillRect(0, top - 5, W, 5); g.fillRect(0, floor, W, 5);
           for (const o of course.ensure(r.d + 700)) {
             const x = o.x - r.d + RX;
             if (x > W) break;

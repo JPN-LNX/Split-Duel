@@ -52,7 +52,7 @@ export default {
             const b = box(i);
             const good = q.wait > 0 && v === q.q.answer;
             rounded(g, b.x, b.y, bw, bh, 16, good ? COLORS.accent : q.wait > 0 ? COLORS.grey : ink);
-            m.text(String(v), b.x + bw / 2, b.y + bh / 2 + 1, 38, good ? COLORS.fg[0] : paper);
+            m.text(String(v), b.x + bw / 2, b.y + bh / 2 + 1, 38, good ? COLORS.dark : paper);
           });
         });
       },

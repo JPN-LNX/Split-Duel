@@ -1,16 +1,14 @@
 import { Match } from './engine.js';
 import { audio } from './audio.js';
 import { onTap } from './tap.js';
-import { style, matter, light, FONT } from './theme.js';
+import { COLORS, TILES, FONT } from './theme.js';
 import { GAMES } from './games/index.js';
 
 const root = document.documentElement;
-for (const [k, v] of Object.entries({ f0: style.fg[0], b0: style.bg[0], f1: style.fg[1], b1: style.bg[1], accent: style.accent, loud: light ? 'var(--f)' : style.accent, line: style.board2, soft: style.board, font: FONT })) root.style.setProperty('--' + k, v);
-root.dataset.matter = matter ?? '';
-root.classList.toggle('light', light);
+for (const [k, v] of Object.entries({ f0: COLORS.fg[0], f1: COLORS.fg[1], paper: COLORS.bg[0], accent: COLORS.accent, line: COLORS.board2, card: COLORS.board, font: FONT })) root.style.setProperty('--' + k, v);
 
 const $ = id => document.getElementById(id);
-const NAMES = ['Joueur noir', 'Joueur blanc'];
+const NAMES = ['Joueur violet', 'Joueur vert'];
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('splitduel.' + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('splitduel.' + k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
@@ -108,11 +106,10 @@ function resume() { match.paused = false; show(null); }
 
 function soundLabel() { $('sound').textContent = audio.muted ? 'Son coupé' : 'Son activé'; }
 
-// Cases du menu : deux voisines n'ont jamais le même fond.
+// Cases du menu : deux voisines n'ont jamais la même couleur.
 $('games').innerHTML = GAMES.map((g, i) => {
-  const n = style.tiles.length, row = i >> 1;
-  const [bg, ink, spot, wash = bg] = style.tiles[(n === 2 ? i + row : i) % n];
-  return `<button data-i="${i}" style="--t:${bg};--k:${ink};--w:${wash}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(ink, bg, spot)}</svg><b>${g.name}</b></button>`;
+  const [ink, spot] = TILES[i % TILES.length];
+  return `<button data-i="${i}" style="--k:${ink}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(ink, COLORS.board, spot)}</svg><b>${g.name}</b></button>`;
 }).join('');
 onTap($('games'), b => setup(GAMES[b.dataset.i]));
 onTap($('setup'), b => {

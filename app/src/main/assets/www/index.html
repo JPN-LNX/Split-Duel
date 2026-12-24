@@ -3,16 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f6f7fa">
 <title>Split Duel</title>
-<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : dix-huit jeux, dont ping-pong, air hockey, sumo, tanks, serpents, labyrinthe avec souris et chats, casse-briques, dames et morpion. Chaque joueur choisit son niveau, adulte ou enfant. Le menu est un damier noir et blanc avec une icône par jeu, et l'orange pour seul accent.">
+<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : dix-huit jeux, dont ping-pong, air hockey, sumo, tanks, serpents, labyrinthe avec souris et chats, casse-briques, dames et morpion. Chaque joueur choisit son niveau, adulte ou enfant. Le style est blanc et doux : des cases blanches en léger relief avec une icône colorée par jeu, un joueur violet et un joueur vert.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="clay" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="s"/><feSpecularLighting in="s" surfaceScale="5" specularConstant=".55" specularExponent="16" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="l"/><feOffset in="SourceAlpha" dx="-2.5" dy="-3.5" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out" result="e"/><feGaussianBlur in="e" stdDeviation="1.6" result="e"/><feComposite in="e" in2="SourceAlpha" operator="in" result="e"/><feComponentTransfer in="e" result="e"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feDropShadow in="SourceGraphic" dx="1.5" dy="4" stdDeviation="2" flood-opacity=".32" result="d"/><feMerge><feMergeNode in="d"/><feMergeNode in="e"/><feMergeNode in="l"/></feMerge></filter>
-  <filter id="wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".016" numOctaves="4" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="44" result="d"/><feColorMatrix in="n" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.7 0 0 0 -.55" result="m"/><feComposite in="m" in2="d" operator="in" result="m"/><feMerge><feMergeNode in="d"/><feMergeNode in="m"/></feMerge></filter>
-  <filter id="hand"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
-</svg>
 <div id="app">
   <canvas id="game" hidden></canvas>
   <button id="pause" class="round" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>

@@ -40,4 +40,4 @@ une clé publique : il faudra une clé privée, hors du dépôt, pour le Play St
 
 Pour ajouter un jeu : [docs/AJOUTER_UN_JEU.md](docs/AJOUTER_UN_JEU.md). Idées : [docs/IDEES.md](docs/IDEES.md).
 
-Police Rethink Sans, sous licence SIL Open Font (voir `www/fonts`).
+Police Fredoka, sous licence SIL Open Font (voir `www/fonts`).
