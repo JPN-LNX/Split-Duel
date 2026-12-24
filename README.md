@@ -18,6 +18,12 @@ Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 | Serpents | 3 manches | Traverse son propre corps |
 | Souris gourmandes | 2 manches | Les chats le chassent moins, et il ne perd rien s'ils l'attrapent |
 | Casse-briques | 2 manches | Grande raquette, balles plus lentes, 5 points d'avance |
+| Astéroïdes | 3 manches | 4 chocs au lieu de 3, protégé plus longtemps après un rocher |
+| Bombes | 3 manches | Ses bombes ne le blessent pas, il résiste à une explosion |
+| Envahisseurs | 2 manches | 4 vies au lieu de 3, aliens plus lents |
+| Bulles | 2 manches | 4 couleurs au lieu de 5, visée plus longue, deux fois moins de bulles reçues |
+| Flipper | 5 points | Longues battes, bille plus lente, un filet par point |
+| Chevaliers volants | 5 points | Tombe moins vite, gagne le choc à hauteur égale |
 | Morpion | 3 manches | 2 indices, 1 coup à reprendre |
 | Points et carrés | 1 partie | 3 carrés d'avance, indices, coups à reprendre |
 | Dames | 1 partie | 3 pions de moins pour l'adulte, indices, coups à reprendre |

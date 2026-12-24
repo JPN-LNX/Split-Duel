@@ -12,6 +12,7 @@ const MODES = {
     dark: '#3f4458',                                        // dessins posés sur l'accent
     cat: ['#3f4458', '#ffb199'],                            // chat : corps, traits
     // Dessins du menu : couleur principale, touche de couleur.
+    tones: ['#5a43b0', '#128a63', '#f0a31c', '#e0577f', '#2f7fc4'], // bulles
     tiles: [['#5a43b0', '#ff7d5c'], ['#128a63', '#ff7d5c'], ['#e0577f', '#f5b43c'], ['#2f7fc4', '#ff7d5c']],
   },
   nuit: {
@@ -19,6 +20,7 @@ const MODES = {
     accent: '#ff8a6b', deep: '#d9603f', board: '#232849', board2: '#363d6b',
     hint: '#a85d57', wall: '#7079ad', grey: '#8b93c2', shade: 'rgba(5,6,20,.24)',
     dark: '#2a2440', cat: ['#eceafb', '#3a3157'],
+    tones: ['#ab97fa', '#45cf9d', '#f5b43c', '#ff7fa6', '#5aa9f5'],
     tiles: [['#ab97fa', '#ff8a6b'], ['#45cf9d', '#ff8a6b'], ['#ff8db0', '#f5b43c'], ['#6db5f7', '#ff8a6b']],
   },
 };
