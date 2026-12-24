@@ -27,14 +27,14 @@ export default {
         return near !== null && s.lines[near] < 0 ? near : null;
       },
       draw(g, s, ui) {
-        rounded(g, x0 - 14, y0 - 14, SIZE + 28, SIZE + 28, 20, COLORS.accent);
+        rounded(g, x0 - 14, y0 - 14, SIZE + 28, SIZE + 28, 20, COLORS.board);
         s.boxes.forEach((q, i) => {
           if (q >= 0) rounded(g, x0 + (i % N) * CELL + 9, y0 + Math.floor(i / N) * CELL + 9, CELL - 18, CELL - 18, 6, COLORS.fg[q]);
         });
         g.lineWidth = 8; g.lineCap = 'butt';
         for (let e = 0; e < EDGES; e++) {
           const [c, r] = origin(e), h = horizontal(e), q = s.lines[e];
-          g.strokeStyle = q >= 0 ? COLORS.fg[q] : e === ui.hint ? HINT : COLORS.deep;
+          g.strokeStyle = q >= 0 ? COLORS.fg[q] : e === ui.hint ? HINT : COLORS.board2;
           g.lineWidth = q >= 0 || e === ui.hint ? 9 : 4;
           g.beginPath();
           g.moveTo(x0 + c * CELL, y0 + r * CELL);
@@ -42,7 +42,7 @@ export default {
           g.stroke();
         }
         for (let r = 0; r <= N; r++) for (let c = 0; c <= N; c++) {
-          disc(g, x0 + c * CELL, y0 + r * CELL, 8, COLORS.accent);
+          disc(g, x0 + c * CELL, y0 + r * CELL, 8, COLORS.board);
           disc(g, x0 + c * CELL, y0 + r * CELL, 6.5, COLORS.grey);
         }
       },

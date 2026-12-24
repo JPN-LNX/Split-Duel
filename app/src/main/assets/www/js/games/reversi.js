@@ -23,11 +23,11 @@ export default {
         return c >= 0 && c < 8 && r >= 0 && r < 8 && G.moves(s).includes(i) ? i : null;
       },
       draw(g, s, ui) {
-        rounded(g, x0 - 4, y0 - 4, SIZE + 8, SIZE + 8, 10, COLORS.deep);
+        rounded(g, x0 - 4, y0 - 4, SIZE + 8, SIZE + 8, 10, COLORS.board2);
         const list = G.moves(s);
         for (let i = 0; i < 64; i++) {
           const x = x0 + (i & 7) * CELL, y = y0 + (i >> 3) * CELL, q = s.b[i];
-          g.fillStyle = i === ui.hint ? HINT : COLORS.accent;
+          g.fillStyle = i === ui.hint ? HINT : COLORS.board;
           g.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
           if (q >= 0) disc(g, x + CELL / 2, y + CELL / 2, 16, COLORS.fg[q]);
           else if (list.includes(i)) disc(g, x + CELL / 2, y + CELL / 2, 5, COLORS.fg[s.turn]);

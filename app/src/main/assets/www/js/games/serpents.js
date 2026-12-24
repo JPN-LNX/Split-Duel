@@ -44,8 +44,8 @@ export default {
         m.win(dead.length > 1 ? null : 1 - dead[0], 'Gagné !');
       },
       draw(g) {
-        rounded(g, X - 6, y0 - 6, COLS * CELL + 12, rows * CELL + 12, 10, COLORS.deep);
-        g.fillStyle = COLORS.accent; g.fillRect(X, y0, COLS * CELL, rows * CELL);
+        rounded(g, X - 6, y0 - 6, COLS * CELL + 12, rows * CELL + 12, 10, COLORS.board2);
+        g.fillStyle = COLORS.board; g.fillRect(X, y0, COLS * CELL, rows * CELL);
         const at = ([x, y]) => [X + (x + 0.5) * CELL, y0 + (y + 0.5) * CELL];
         g.lineCap = g.lineJoin = 'round';
         for (const p of [0, 1]) {

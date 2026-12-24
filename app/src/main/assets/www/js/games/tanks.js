@@ -95,7 +95,7 @@ export default {
         if (dead.size) m.win(dead.size > 1 ? null : 1 - [...dead][0], 'Touché !');
       },
       draw(g) {
-        rounded(g, X - WALL, top - WALL, AW + 2 * WALL, ah + 2 * WALL, 6, COLORS.accent);
+        rounded(g, X - WALL, top - WALL, AW + 2 * WALL, ah + 2 * WALL, 6, COLORS.board);
         g.fillStyle = COLORS.wall;
         for (const k of maze) g.fillRect(k.x, k.y, k.w, k.h);
         for (const s of shots) disc(g, s.x, s.y, BR + 1, COLORS.fg[s.p]);

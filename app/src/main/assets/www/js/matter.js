@@ -16,6 +16,14 @@ function paint(w, h) {
       g.globalAlpha = top ? rnd(0.15, 0.6) : 0.12;
       g.beginPath(); g.arc(rnd(0, w), top ? rnd(0, h / 2) : rnd(h / 2, h), top ? rnd(0.6, 1.8) : rnd(1, 3), 0, 7); g.fill();
     }
+  } else if (matter === 'dots') {
+    // Quelques gommettes, seulement sur les bords.
+    const tones = [...style.fg, style.accent];
+    for (let i = 0; i < 26; i++) {
+      g.globalAlpha = 0.13; g.fillStyle = tones[i % 3];
+      const edge = i % 2 ? rnd(-4, 26) : rnd(w - 26, w + 4);
+      g.beginPath(); g.arc(edge, (i / 26) * h + rnd(-9, 9), rnd(5, 12), 0, 7); g.fill();
+    }
   } else {
     // Lavis d'aquarelle : des taches irrégulières superposées, chacune dans sa moitié.
     for (const p of [0, 1]) {
@@ -40,13 +48,20 @@ function paint(w, h) {
   return { c, w, h };
 }
 export function backdrop(g, w, h) {
-  if (matter !== 'stars' && matter !== 'wash') return;
+  if (!['stars', 'wash', 'dots'].includes(matter)) return;
   if (sky?.h !== h) sky = paint(w, h);
   g.drawImage(sky.c, 0, 0, w, h);
 }
 
 /** Ombre et lumière sur la forme qui vient d'être tracée. */
 export function shade(g, x, y, w, h) {
+  if (matter === 'snow' && Math.min(w, h) >= 9) {
+    // Ombre douce sous la forme, repeinte par-dessus.
+    g.save();
+    g.shadowColor = 'rgba(70,80,110,.38)'; g.shadowBlur = 9; g.shadowOffsetY = 5;
+    g.fill();
+    g.restore();
+  }
   if (matter !== 'clay' || Math.min(w, h) < 9) return;
   const e = Math.min(w, h, 40) * 0.28, q = g.createLinearGradient(0, y, 0, y + h), s = Math.min(0.5, e / h);
   q.addColorStop(0, 'rgba(255,255,255,.38)'); q.addColorStop(s, 'rgba(255,255,255,0)');

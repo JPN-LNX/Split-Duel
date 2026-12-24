@@ -1,12 +1,13 @@
 import { Match } from './engine.js';
 import { audio } from './audio.js';
 import { onTap } from './tap.js';
-import { style, matter, FONT } from './theme.js';
+import { style, matter, light, FONT } from './theme.js';
 import { GAMES } from './games/index.js';
 
 const root = document.documentElement;
-for (const [k, v] of Object.entries({ f0: style.fg[0], b0: style.bg[0], f1: style.fg[1], b1: style.bg[1], accent: style.accent, font: FONT })) root.style.setProperty('--' + k, v);
+for (const [k, v] of Object.entries({ f0: style.fg[0], b0: style.bg[0], f1: style.fg[1], b1: style.bg[1], accent: style.accent, loud: light ? 'var(--f)' : style.accent, line: style.board2, soft: style.board, font: FONT })) root.style.setProperty('--' + k, v);
 root.dataset.matter = matter ?? '';
+root.classList.toggle('light', light);
 
 const $ = id => document.getElementById(id);
 const NAMES = ['Joueur noir', 'Joueur blanc'];

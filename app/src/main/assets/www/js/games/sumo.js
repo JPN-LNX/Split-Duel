@@ -89,8 +89,8 @@ export default {
         if (Math.max(...out) > 0) { fallen = out[0] > out[1] ? 0 : 1; m.sfx('hurt'); }
       },
       draw(g) {
-        disc(g, cx, cy, ring, COLORS.accent);
-        rounded(g, cx - 26, cy - 24, 52, 5, 2, COLORS.deep); rounded(g, cx - 26, cy + 19, 52, 5, 2, COLORS.deep);
+        disc(g, cx, cy, ring, COLORS.board);
+        rounded(g, cx - 26, cy - 24, 52, 5, 2, COLORS.board2); rounded(g, cx - 26, cy + 19, 52, 5, 2, COLORS.board2);
         for (const p of [0, 1]) {
           const o = s[p], ink = COLORS.fg[p], paper = COLORS.bg[p];
           if (o.size > 0) {

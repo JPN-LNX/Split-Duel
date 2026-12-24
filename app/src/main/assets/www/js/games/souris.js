@@ -73,7 +73,7 @@ export default {
       draw(g) {
         const right = X + COLS * CELL, bottom = y0 + rows * CELL;
         rounded(g, X - 7, y0 - 7, COLS * CELL + 14, rows * CELL + 14, 16, COLORS.wall);
-        rounded(g, X, y0, COLS * CELL, rows * CELL, 9, COLORS.accent);
+        rounded(g, X, y0, COLS * CELL, rows * CELL, 9, COLORS.board);
         g.strokeStyle = COLORS.wall; g.lineWidth = 6; g.lineCap = 'round';
         g.beginPath();
         s.maze.open.forEach((o, i) => {

@@ -1,11 +1,11 @@
 import { W, COLORS, rounded, disc } from '../engine.js';
-import { mix } from '../theme.js';
+import { mix, light } from '../theme.js';
 import { Board, COLS, ROWS, GARBAGE } from './blocks-logic.js';
 
 // Teintes d'une pièce selon le joueur : claires sur la grille foncée, foncées sur la claire.
-const TINT = [1, 0].map((q, p) => [COLORS.fg[q], COLORS.accent, mix(COLORS.fg[p], COLORS.fg[q], 0.6)]);
+const TINT = light ? [0, 1].map(p => [COLORS.fg[p], COLORS.accent, mix(COLORS.fg[p], '#ffffff', 0.5)]) : [1, 0].map((q, p) => [COLORS.fg[q], COLORS.accent, mix(COLORS.fg[p], COLORS.fg[q], 0.6)]);
 const KIND = [1, 0, 2, 0, 1, 2, 0, 1];
-const tint = (p, c) => (c === GARBAGE ? mix(COLORS.fg[p], COLORS.fg[1 - p], 0.23) : TINT[p][KIND[c]]);
+const tint = (p, c) => (c === GARBAGE ? mix(COLORS.fg[p], light ? '#ffffff' : COLORS.fg[1 - p], light ? 0.72 : 0.23) : TINT[p][KIND[c]]);
 const REPEAT = 0.2, RATE = 0.065;
 
 const square = (x, y, c) => `<rect x="${x + 1}" y="${y + 1}" width="18" height="18" rx="2.5" fill="${c}"/>`;
@@ -100,10 +100,10 @@ export default {
       draw(g) {
         for (const p of [0, 1]) m.side(p, () => {
           const b = boards[p];
-          rounded(g, bx - 6, top - 6, bw + 12, bh + 12, 12, COLORS.fg[p]);
+          rounded(g, bx - 6, top - 6, bw + 12, bh + 12, 12, light ? COLORS.board : COLORS.fg[p]);
           // Couloir sous la pièce, pour voir où elle va tomber.
           const xs = b.piece.cells.map(c => c[0]), x1 = b.piece.x + Math.min(...xs), x2 = b.piece.x + Math.max(...xs) + 1;
-          if (!b.over) { g.fillStyle = COLORS.fg[1 - p] + '26'; g.fillRect(bx + x1 * cell, top, (x2 - x1) * cell, bh); }
+          if (!b.over) { g.fillStyle = light ? COLORS.board2 : COLORS.fg[1 - p] + '26'; g.fillRect(bx + x1 * cell, top, (x2 - x1) * cell, bh); }
           b.grid.forEach((r, y) => r.forEach((c, x) => {
             if (c) block(g, p, bx + x * cell, top + y * cell, cell, c - 1);
             else disc(g, bx + (x + 0.5) * cell, top + (y + 0.5) * cell, 1.6, COLORS.grey);
@@ -114,7 +114,7 @@ export default {
           // Pièce suivante
           const n = b.next.cells, s = 15, nw = Math.max(...n.map(c => c[0])) + 1, nh = Math.max(...n.map(c => c[1])) + 1;
           const nx = W - 10 - sw / 2, ny = top + 28;
-          rounded(g, nx - 30, ny - 24, 60, 48, 12, COLORS.fg[p]);
+          rounded(g, nx - 30, ny - 24, 60, 48, 12, light ? COLORS.board : COLORS.fg[p]);
           for (const [x, y] of n) block(g, p, nx + (x - nw / 2) * s, ny + (y - nh / 2) * s, s, b.next.kind);
           const on = new Set([...held[p].values()].map(k => k.a));
           for (const o of PADS) {

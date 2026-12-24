@@ -22,11 +22,11 @@ export default {
         return c >= 0 && c < 3 && r >= 0 && r < 3 && G.cell(s, i) < 0 ? i : null;
       },
       draw(g, s, ui) {
-        rounded(g, x0 - 8, y0 - 8, 3 * CELL + 16, 3 * CELL + 16, 20, COLORS.accent);
+        rounded(g, x0 - 8, y0 - 8, 3 * CELL + 16, 3 * CELL + 16, 20, COLORS.board);
         const line = G.line(s), fading = line ? -1 : G.fading(s);
         for (let i = 0; i < 9; i++) {
           const x = x0 + (i % 3) * CELL, y = y0 + Math.floor(i / 3) * CELL, q = G.cell(s, i);
-          rounded(g, x + 4, y + 4, CELL - 8, CELL - 8, 10, i === ui.hint || line?.includes(i) ? HINT : COLORS.deep);
+          rounded(g, x + 4, y + 4, CELL - 8, CELL - 8, 10, i === ui.hint || line?.includes(i) ? HINT : COLORS.board2);
           if (q < 0) continue;
           g.save();
           g.translate(x + CELL / 2, y + CELL / 2);

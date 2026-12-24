@@ -40,7 +40,7 @@ button:active{opacity:.75}
 #pause::after{content:"";position:absolute;inset:-6px}
 .duo>.round{z-index:1;left:12px;top:calc(50% - 24px)}
 .score{font-size:clamp(76px,15vh,130px);line-height:.9;letter-spacing:-.04em}
-.half.won .score{color:var(--accent)}
+.half.won .score{color:var(--loud,var(--accent))}
 .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:min(100%,280px)}
 .actions button{flex:1}
 .actions .big{flex:1 0 100%}
@@ -70,3 +70,29 @@ button:active{opacity:.75}
 [data-matter=wash] #games button::before{content:"";position:absolute;z-index:-1;inset:7% 6%;background:radial-gradient(60% 60% at 35% 30%,#fff9,#0000),var(--w);border-radius:46% 54% 52% 48%/52% 46% 54% 48%;filter:url(#wash);opacity:.72}
 [data-matter=wash] #games button:nth-child(3n)::before{transform:rotate(180deg)}
 [data-matter=wash] #games svg{filter:url(#hand)}
+
+/* Styles blancs */
+.light body{background:var(--paper)}
+.light .half.p1{box-shadow:0 1.5px 0 var(--line)}
+.light .half.p0{border-top:3px solid var(--line)}
+.light .levels{border-color:var(--line);background:var(--soft)}
+.light .big{color:#fff;background:var(--f,var(--ink))}
+.light .big[aria-pressed=true]{background:var(--line);color:var(--f)}
+.light .panel{color:#333}
+.light .veil{background:#fffc}
+.light .panel{box-shadow:0 12px 40px #0003}
+[data-matter=dots] #menu{background:#fff}
+[data-matter=dots] #games button{position:relative;isolation:isolate}
+[data-matter=dots] #games button::before{content:"";position:absolute;z-index:-1;width:min(74%,19vh);aspect-ratio:1;border-radius:50%;background:var(--k);opacity:.1;translate:0 -14%}
+[data-matter=dots] #games button::after{content:"";position:absolute;z-index:-1;width:20px;aspect-ratio:1;border-radius:50%;background:var(--k);opacity:.55;right:14%;top:12%}
+[data-matter=plate] #games button{gap:12px}
+[data-matter=plate] #games svg{width:min(82%,19vh);aspect-ratio:1;padding:min(17%,4vh);border-radius:50%;border:3px solid #1f3f9f;outline:5px dotted #1f3f9f;outline-offset:-15px;background:radial-gradient(circle at 40% 35%,#fff 50%,#eef2fb);box-shadow:0 6px 14px #1f3f9f33}
+[data-matter=snow] #menu{background:#f6f7fa}
+[data-matter=snow] #games{gap:14px;padding:14px}
+[data-matter=snow] #games button{border-radius:28px;background:#fff;box-shadow:0 8px 18px #5a688c2b,0 1px 3px #5a688c26,inset 0 -3px 0 #edf0f5}
+[data-matter=snow] #games svg{filter:drop-shadow(0 4px 3px #46506e47)}
+[data-matter=snow] .big,[data-matter=snow] .round,[data-matter=snow] .levels button[aria-pressed=true]{box-shadow:0 5px 10px #46506e40}
+[data-matter=felt] #games button{position:relative;isolation:isolate}
+[data-matter=felt] #games button::before{content:"";position:absolute;z-index:-1;inset:13% 16% 30%;background:repeating-linear-gradient(-32deg,var(--w) 0 9px,#0000 9px 11px);border-radius:40% 60% 55% 45%/55% 45% 60% 40%;filter:url(#hand);rotate:-4deg}
+[data-matter=felt] #games button:nth-child(3n)::before{rotate:176deg}
+[data-matter=felt] #games svg{filter:url(#hand)}

@@ -1,7 +1,7 @@
 // Moteur commun : boucle à pas fixe, tactile multipoint, manches, score et effets.
 // Un jeu ne s'occupe que de ses règles (voir docs/AJOUTER_UN_JEU.md).
 
-import { COLORS, FONT } from './theme.js';
+import { COLORS, FONT, light } from './theme.js';
 import { backdrop, shade } from './matter.js';
 
 export const W = 400;
@@ -205,12 +205,13 @@ export class Match {
     g.fillStyle = COLORS.bg[1]; g.fillRect(0, 0, W, h / 2);
     g.fillStyle = COLORS.bg[0]; g.fillRect(0, h / 2, W, h / 2);
     backdrop(g, W, h);
+    if (light) { g.fillStyle = COLORS.board2; g.fillRect(0, h / 2 - 1.5, W, 3); }
   }
 
   draw() {
     const { g, scale, dpr } = this;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = COLORS.fg[0];
+    g.fillStyle = light ? COLORS.bg[0] : COLORS.fg[0];
     g.fillRect(0, 0, this.canvas.width, this.canvas.height);
     g.setTransform(scale * dpr, 0, 0, scale * dpr, this.ox * dpr, this.oy * dpr);
     g.save();
@@ -241,7 +242,7 @@ export class Match {
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = COLORS.bg[p];
     g.strokeText(s, W / 2, y);
-    g.fillStyle = COLORS.accent;
+    g.fillStyle = light ? COLORS.fg[p] : COLORS.accent;
     g.fillText(s, W / 2, y);
   }
 }

@@ -27,12 +27,12 @@ export default {
         return null;
       },
       draw(g, s, ui) {
-        rounded(g, x0 - 4, y0 - 4, SIZE + 8, SIZE + 8, 8, COLORS.deep);
+        rounded(g, x0 - 4, y0 - 4, SIZE + 8, SIZE + 8, 8, COLORS.board2);
         const list = G.winner(s) === undefined ? G.moves(s) : [];
         const from = s.chain >= 0 ? s.chain : ui.selected;
         for (let i = 0; i < 64; i++) {
           const x = x0 + (i & 7) * CELL, y = y0 + (i >> 3) * CELL;
-          if (((i >> 3) + i) % 2 === 0) { g.fillStyle = COLORS.accent; g.fillRect(x, y, CELL, CELL); }
+          if (((i >> 3) + i) % 2 === 0) { g.fillStyle = COLORS.board; g.fillRect(x, y, CELL, CELL); }
           if (ui.hint && (i === ui.hint.from || i === ui.hint.to)) { g.fillStyle = HINT; g.fillRect(x, y, CELL, CELL); }
         }
         for (const q of list) {
