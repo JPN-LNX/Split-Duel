@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Split Duel</title>
+<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : ping-pong, air hockey, sumo, quatre en ligne, course renversée et duel de blocs. Chaque joueur choisit son niveau, adulte ou enfant. Écran partagé en deux moitiés, bleue et corail.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" hidden></canvas>
+  <button id="pause" class="round" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+
+  <main id="menu" class="screen">
+    <header>
+      <h1><span>Split</span><span>Duel</span></h1>
+      <p>Deux joueurs, un seul téléphone</p>
+    </header>
+    <nav id="games" aria-label="Choisir un jeu"></nav>
+    <button id="sound"></button>
+  </main>
+
+  <section id="setup" class="screen duo" hidden></section>
+  <section id="result" class="screen duo" hidden></section>
+
+  <section id="paused" class="screen veil" hidden>
+    <div class="panel">
+      <h2>Pause</h2>
+      <button id="resume" class="big">Reprendre</button>
+      <button id="restart">Recommencer</button>
+      <button id="quit">Menu</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

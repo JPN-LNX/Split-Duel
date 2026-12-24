@@ -1,0 +1,7 @@
+<resources>
+    <color name="ink">#1D1740</color>
+    <style name="Theme.SplitDuel" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink</item>
+        <item name="android:colorBackground">@color/ink</item>
+    </style>
+</resources>

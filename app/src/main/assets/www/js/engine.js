@@ -1,0 +1,248 @@
+// Moteur commun : boucle à pas fixe, tactile multipoint, manches, score et effets.
+// Un jeu ne s'occupe que de ses règles (voir docs/AJOUTER_UN_JEU.md).
+
+export const W = 400;
+export const COLORS = { p: ['#ff5a52', '#2f73ff'], dark: ['#c9302f', '#1a4ec4'], yellow: '#ffd23f', ink: '#1d1740', cream: '#fff4dc' };
+export const FONT = '"Lilita One", Nunito, sans-serif';
+const STEP = 1 / 120;
+const BANNER = 1.3;
+
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+/** Générateur pseudo-aléatoire : même graine, même suite pour les deux joueurs. */
+export function seeded(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export class Match {
+  /** @param {{canvas:HTMLCanvasElement, game:object, levels:string[], audio:object, onEnd:Function}} o */
+  constructor({ canvas, game, levels, audio, onEnd }) {
+    Object.assign(this, { canvas, def: game, levels, audio, onEnd });
+    this.g = canvas.getContext('2d');
+    this.scores = [0, 0];
+    this.round = 0;
+    this.pointers = new Map();
+    this.particles = [];
+    this.paused = false;
+    this.w = W;
+    this.measure();
+    this.h = clamp((W * this.cssH) / this.cssW, 640, 900);
+    this.measure();
+    this.game = game.create(this);
+    this.beginRound(3);
+
+    this.listeners = [
+      ['pointerdown', e => this.onDown(e)],
+      ['pointermove', e => this.onMove(e)],
+      ['pointerup', e => this.onUp(e)],
+      ['pointercancel', e => this.onUp(e)],
+    ];
+    for (const [t, f] of this.listeners) canvas.addEventListener(t, f);
+    this.onResize = () => this.measure();
+    addEventListener('resize', this.onResize);
+    this.frame = this.frame.bind(this);
+    this.raf = requestAnimationFrame(this.frame);
+  }
+
+  isChild(p) { return this.levels[p] === 'child'; }
+
+  measure() {
+    const r = this.canvas.getBoundingClientRect();
+    this.cssW = r.width || 400;
+    this.cssH = r.height || 800;
+    const dpr = Math.min(devicePixelRatio || 1, 2.5);
+    this.canvas.width = Math.round(this.cssW * dpr);
+    this.canvas.height = Math.round(this.cssH * dpr);
+    if (this.h) {
+      this.scale = Math.min(this.cssW / W, this.cssH / this.h);
+      this.ox = (this.cssW - W * this.scale) / 2;
+      this.oy = (this.cssH - this.h * this.scale) / 2;
+      this.dpr = dpr;
+    }
+  }
+
+  destroy() {
+    cancelAnimationFrame(this.raf);
+    for (const [t, f] of this.listeners) this.canvas.removeEventListener(t, f);
+    removeEventListener('resize', this.onResize);
+  }
+
+  // --- Tactile : un doigt appartient au joueur dans la moitié duquel il s'est posé.
+  point2d(e) {
+    const r = this.canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left - this.ox) / this.scale, y: (e.clientY - r.top - this.oy) / this.scale, id: e.pointerId };
+  }
+  onDown(e) {
+    e.preventDefault();
+    try { this.canvas.setPointerCapture(e.pointerId); } catch { /* doigt déjà levé */ }
+    const pt = this.point2d(e);
+    pt.player = pt.y > this.h / 2 ? 0 : 1;
+    this.pointers.set(pt.id, pt);
+    if (this.phase === 'play' && !this.paused) this.game.down?.(pt.player, pt);
+  }
+  onMove(e) {
+    const old = this.pointers.get(e.pointerId);
+    if (!old) return;
+    const pt = { ...this.point2d(e), player: old.player };
+    this.pointers.set(pt.id, pt);
+    if (!this.paused) this.game.move?.(pt.player, pt);
+  }
+  onUp(e) {
+    const pt = this.pointers.get(e.pointerId);
+    if (!pt) return;
+    this.pointers.delete(e.pointerId);
+    this.game.up?.(pt.player, pt);
+  }
+  releaseAll() {
+    for (const pt of this.pointers.values()) this.game.up?.(pt.player, pt);
+    this.pointers.clear();
+  }
+
+  // --- Manches
+  beginRound(seconds) {
+    this.game.start(this.round);
+    this.phase = 'countdown';
+    this.timer = seconds;
+    this.lastBeep = null;
+  }
+
+  /** Le joueur p gagne la manche. p = null : égalité, on rejoue. */
+  win(p, text = 'Point !') {
+    if (this.phase !== 'play') return;
+    this.phase = 'banner';
+    this.timer = BANNER;
+    this.winner = p;
+    this.bannerText = p === null ? 'Égalité !' : text;
+    if (p !== null) {
+      this.scores[p]++;
+      this.sfx('point');
+      this.buzz(60);
+    }
+  }
+
+  sfx(name) { this.audio.play(name); }
+  buzz(ms) { this.audio.buzz(ms); }
+
+  burst(x, y, color, n = 14, speed = 220) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = speed * (0.3 + Math.random() * 0.7);
+      this.particles.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0.5, color, r: 3 + Math.random() * 4 });
+    }
+  }
+
+  step(dt) {
+    for (const q of this.particles) { q.x += q.vx * dt; q.y += q.vy * dt; q.t -= dt; }
+    this.particles = this.particles.filter(q => q.t > 0);
+    if (this.phase === 'play') return this.game.update(dt);
+    this.timer -= dt;
+    if (this.phase === 'countdown') {
+      const n = Math.ceil(this.timer);
+      if (n !== this.lastBeep) { this.lastBeep = n; this.sfx(n > 0 ? 'tick' : 'go'); }
+      if (this.timer <= 0) {
+        this.phase = 'play';
+        if (this.def.holdOnStart) for (const pt of this.pointers.values()) this.game.down?.(pt.player, pt);
+      }
+    } else if (this.phase === 'banner' && this.timer <= 0) {
+      if (Math.max(...this.scores) >= this.def.target) {
+        this.phase = 'over';
+        this.onEnd(this.scores[0] > this.scores[1] ? 0 : 1, [...this.scores]);
+      } else {
+        this.round++;
+        this.beginRound(1);
+      }
+    }
+  }
+
+  frame(now) {
+    this.raf = requestAnimationFrame(this.frame);
+    const dt = Math.min((now - (this.last ?? now)) / 1000, 0.1);
+    this.last = now;
+    if (!this.paused && this.phase !== 'over') {
+      this.acc = (this.acc ?? 0) + dt;
+      while (this.acc >= STEP) { this.step(STEP); this.acc -= STEP; }
+    }
+    this.draw();
+  }
+
+  // --- Dessin
+  /** Dessine dans le repère du joueur p : x de gauche à droite, y du milieu de l'écran vers lui. */
+  side(p, fn) {
+    const g = this.g;
+    g.save();
+    g.translate(p ? W : 0, this.h / 2);
+    if (p) g.rotate(Math.PI);
+    fn(g);
+    g.restore();
+  }
+  toSide(p, pt) {
+    return p ? { x: W - pt.x, y: this.h / 2 - pt.y } : { x: pt.x, y: pt.y - this.h / 2 };
+  }
+
+  text(s, x, y, size, color, align = 'center') {
+    const g = this.g;
+    g.font = `${size}px ${FONT}`;
+    g.textAlign = align;
+    g.textBaseline = 'middle';
+    g.fillStyle = color;
+    g.fillText(s, x, y);
+  }
+
+  field() {
+    const { g, h } = this;
+    g.fillStyle = COLORS.p[1]; g.fillRect(0, 0, W, h / 2);
+    g.fillStyle = COLORS.p[0]; g.fillRect(0, h / 2, W, h / 2);
+  }
+
+  draw() {
+    const { g, scale, dpr } = this;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = COLORS.ink;
+    g.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    g.setTransform(scale * dpr, 0, 0, scale * dpr, this.ox * dpr, this.oy * dpr);
+    g.save();
+    g.beginPath(); g.rect(0, 0, W, this.h); g.clip();
+    this.field();
+    this.game.draw(g);
+    for (const q of this.particles) {
+      g.globalAlpha = q.t * 2;
+      g.fillStyle = q.color;
+      g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1;
+    for (const p of [0, 1]) this.side(p, () => {
+      this.text(String(this.scores[p]), p ? 20 : W - 20, this.def.scoreY ?? 22, 30, '#fff');
+      if (this.phase === 'countdown') {
+        const s = this.timer > 0 ? String(Math.ceil(this.timer)) : '';
+        this.label(this.round && this.timer <= 1 ? 'Prêt ?' : s, 90);
+      } else if (this.phase === 'banner') {
+        if (this.winner === null || this.winner === p) this.label(this.bannerText, 58);
+      }
+    });
+    g.restore();
+  }
+
+  label(s, size) {
+    const g = this.g, y = this.h / 4;
+    g.font = `${size}px ${FONT}`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = COLORS.ink;
+    g.strokeText(s, W / 2, y);
+    g.fillStyle = COLORS.yellow;
+    g.fillText(s, W / 2, y);
+  }
+}
+
+export function rounded(g, x, y, w, h, r, color) {
+  g.fillStyle = color;
+  g.beginPath(); g.roundRect(x, y, w, h, r); g.fill();
+}
+export function disc(g, x, y, r, color) {
+  g.fillStyle = color;
+  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+}
