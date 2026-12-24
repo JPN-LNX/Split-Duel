@@ -1,0 +1,25 @@
+// Recherche du meilleur coup pour les jeux de plateau (indices du niveau Enfant).
+// Un jeu G fournit : moves(s), play(s, coup) sans modifier s, score(s, p), et
+// winner(s) : undefined en cours, null pour une égalité, sinon 0 ou 1. s.turn est le joueur au trait.
+function value(G, s, depth, alpha, beta) {
+  const w = G.winner(s);
+  if (w !== undefined) return w === null ? 0 : (w === s.turn ? 1 : -1) * (10000 + depth);
+  if (!depth) return G.score(s, s.turn);
+  for (const mv of G.moves(s)) {
+    const n = G.play(s, mv);
+    const v = n.turn === s.turn ? value(G, n, depth - 1, alpha, beta) : -value(G, n, depth - 1, -beta, -alpha);
+    if (v > alpha) alpha = v;
+    if (alpha >= beta) break;
+  }
+  return alpha;
+}
+
+export function best(G, s, depth) {
+  let move = null, top = -Infinity;
+  for (const mv of G.moves(s)) {
+    const n = G.play(s, mv);
+    const v = n.turn === s.turn ? value(G, n, depth - 1, top, Infinity) : -value(G, n, depth - 1, -Infinity, -top);
+    if (move === null || v > top) { top = v; move = mv; }
+  }
+  return move;
+}

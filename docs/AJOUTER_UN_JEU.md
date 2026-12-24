@@ -26,5 +26,8 @@ Style : noir et blanc, plus l'orange. Le joueur 0 a des pièces noires sur fond 
 - `m.side(p, dessin)` et `m.toSide(p, pt)` : repère vu par le joueur `p`, pour lui dessiner sa moitié à l'endroit.
 - `m.sfx(nom)`, `m.buzz(ms)`, `m.burst(x, y, couleur)` : son, vibration, particules.
 
+Pour un jeu de plateau au tour par tour, `boardGame()` de `board.js` gère les tours, les indices et les coups à
+reprendre : il suffit de fournir les règles et le dessin (voir `reversi.js` et `reversi-logic.js`).
+
 Mettre les règles dans un fichier `*-logic.js` sans affichage permet de les tester avec `npm test`.
 Éviter les noms et l'apparence de jeux déposés.

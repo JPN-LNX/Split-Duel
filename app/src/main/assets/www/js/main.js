@@ -24,11 +24,13 @@ function show(id) {
 
 function stop() { match?.destroy(); match = null; }
 
-function menu() { stop(); wins = [0, 0]; show('menu'); }
+let scroll = 0; // position dans le menu, pour y revenir après une partie
+function menu() { stop(); wins = [0, 0]; show('menu'); $('menu').scrollTop = scroll; }
 
 const BACK = '<button class="round" data-act="menu" aria-label="Retour au menu"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8 2-2-6-6 6-6z"/></svg></button>';
 
 function setup(g = game) {
+  if (!$('menu').hidden) scroll = $('menu').scrollTop;
   stop();
   game = g;
   ready = [false, false];

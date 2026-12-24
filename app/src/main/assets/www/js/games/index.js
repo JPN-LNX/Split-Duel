@@ -5,5 +5,18 @@ import sumo from './sumo.js';
 import align from './align.js';
 import race from './race.js';
 import blocks from './blocks.js';
+import taupes from './taupes.js';
+import couteaux from './couteaux.js';
+import canons from './canons.js';
+import tanks from './tanks.js';
+import serpents from './serpents.js';
+import morpion from './morpion.js';
+import carres from './carres.js';
+import dames from './dames.js';
+import reversi from './reversi.js';
+import calcul from './calcul.js';
 
-export const GAMES = [pong, hockey, sumo, align, race, blocks];
+export const GAMES = [
+  pong, hockey, sumo, align, race, blocks, taupes, couteaux,
+  canons, tanks, serpents, morpion, carres, dames, reversi, calcul,
+];

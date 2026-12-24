@@ -11,6 +11,16 @@ Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 | Quatre en ligne | 2 manches | 3 indices et 2 coups à reprendre par manche |
 | Course renversée | 3 manches | Course plus lente, 3 vies |
 | Duel de blocs | 2 manches | Chute plus lente, deux fois moins de lignes reçues |
+| Tape-taupe | 2 manches de 15 taupes | Taupes plus lentes, pas de hérisson |
+| Lancer de couteaux | 3 manches | 6 couteaux au lieu de 8, plus de tolérance |
+| Duel de canons | 3 touches | Point de chute affiché, impact plus large |
+| Bataille de tanks | 3 manches | Résiste au premier tir, ses tirs ne le blessent pas |
+| Serpents | 3 manches | Traverse son propre corps |
+| Morpion | 3 manches | 2 indices, 1 coup à reprendre |
+| Points et carrés | 1 partie | 3 carrés d'avance, indices, coups à reprendre |
+| Dames | 1 partie | 3 pions de moins pour l'adulte, indices, coups à reprendre |
+| Reversi | 1 partie | 2 coins offerts, indices, coups à reprendre |
+| Calcul rapide | 2 manches de 8 réponses | Petites additions et soustractions |
 
 ## Technique
 
