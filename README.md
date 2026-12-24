@@ -30,6 +30,8 @@ Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 | Échecs | 1 partie | L'adulte joue sans sa dame, pièces en danger signalées, indices, coups à reprendre |
 | Reversi | 1 partie | 2 coins offerts, indices, coups à reprendre |
 | Murs | 2 manches | 3 murs de plus, chemin montré, indices, coups à reprendre |
+| Allumettes | 3 manches | Nombre de départ favorable, indices, coups à reprendre |
+| Dominos | 2 manches | 4 dominos au départ au lieu de 7, dominos jouables marqués |
 | Calcul rapide | 2 manches de 8 réponses | Petites additions et soustractions |
 
 ## Technique

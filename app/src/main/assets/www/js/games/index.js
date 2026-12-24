@@ -24,10 +24,12 @@ import dames from './dames.js';
 import echecs from './echecs.js';
 import murs from './murs.js';
 import reversi from './reversi.js';
+import allumettes from './allumettes.js';
+import dominos from './dominos.js';
 import calcul from './calcul.js';
 
 export const GAMES = [
   pong, hockey, sumo, align, race, blocks, taupes, couteaux,
   canons, tanks, serpents, souris, briques,
-  asteroides, bombes, envahisseurs, bulles, flipper, chevaliers, morpion, carres, dames, echecs, reversi, murs, calcul,
+  asteroides, bombes, envahisseurs, bulles, flipper, chevaliers, morpion, carres, dames, echecs, reversi, murs, allumettes, dominos, calcul,
 ];
