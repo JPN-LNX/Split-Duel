@@ -1,17 +1,20 @@
 import { W, COLORS, rounded, disc } from '../engine.js';
 import { Board, COLS, ROWS, GARBAGE } from './blocks-logic.js';
-import { icon } from './icon.js';
 
-const TINT = ['#ffd23f', '#ff9ec4', '#7fe0c3', '#ffffff', '#ff9b3d', '#b79bff', '#8fd3ff', '#c8e85a', '#8a84a8'];
+// Teintes d'une pièce selon le joueur : claires sur la grille noire, sombres sur la blanche.
+const TINT = [['#fff', '#ff4a24', '#a6a6a6'], ['#111', '#ff4a24', '#8c8c8c']];
+const KIND = [1, 0, 2, 0, 1, 2, 0, 1];
+const tint = (p, c) => (c === GARBAGE ? ['#4d4d4d', '#cfcfcf'][p] : TINT[p][KIND[c]]);
 const REPEAT = 0.2, RATE = 0.065;
 
-const tile = (x, y, c) => `<rect x="${x}" y="${y}" width="17" height="17" rx="6" fill="${c}"/>`;
+const square = (x, y, c) => `<rect x="${x + 1}" y="${y + 1}" width="18" height="18" rx="2.5" fill="${c}"/>`;
 
 export default {
   id: 'blocks', name: 'Duel de blocs', target: 2,
   rules: 'Remplis des lignes. Deux lignes d’un coup, ou deux coups de suite, en envoient à l’autre. 2 manches gagnantes.',
   childHelp: 'Enfant : les blocs tombent moins vite et tu reçois deux fois moins de lignes.',
-  icon: icon(`<rect x="8" y="-30" width="68" height="170" fill="#1a4ec4"/><rect x="84" y="-30" width="68" height="170" fill="#c9302f"/>${[[13, 85, 0], [32, 85, 1], [51, 85, 1], [13, 66, 0], [32, 28, 2], [51, 28, 2], [51, 47, 2], [89, 85, 5], [108, 85, 5], [127, 85, 6], [127, 66, 6], [89, 66, 4], [108, 20, 7], [108, 39, 7], [127, 39, 7]].map(([x, y, c]) => tile(x, y, TINT[c])).join('')}`),
+  icon: (f, b, a) => [[-60, 36], [-40, 36], [-20, 36], [-60, 16], [-40, -34], [-20, -34], [-20, -14]].map(([x, y]) => square(x, y, f)).join('')
+    + [[0, 36], [20, 36], [40, 36], [20, 16], [40, 16], [20, -54], [20, -34], [40, -34]].map(([x, y]) => square(x, y, a)).join(''),
   create(m) {
     const lane = m.h / 2, top = 40;
     const cell = Math.floor((lane - top - 14) / ROWS);
@@ -44,10 +47,10 @@ export default {
       if (a === 'drop') settle(p, b.drop());
     }
 
-    function arrow(g, a, x, y) {
+    function arrow(g, a, x, y, color) {
       g.save();
       g.translate(x, y);
-      g.fillStyle = g.strokeStyle = '#fff'; g.lineWidth = 6; g.lineCap = g.lineJoin = 'round';
+      g.fillStyle = g.strokeStyle = color; g.lineWidth = 6; g.lineCap = g.lineJoin = 'round';
       g.beginPath();
       if (a === 'rotate') {
         g.arc(0, 0, 14, -0.4, 4.3); g.stroke();
@@ -60,10 +63,7 @@ export default {
       }
       g.restore();
     }
-    const block = (g, x, y, s, c) => {
-      rounded(g, x + 1, y + 1, s - 2, s - 2, s * 0.34, TINT[c]);
-      if (c !== GARBAGE) disc(g, x + s / 2, y + s / 2, s * 0.14, '#1d174055');
-    };
+    const block = (g, p, x, y, s, c) => rounded(g, x + 1, y + 1, s - 2, s - 2, s * 0.14, tint(p, c));
 
     return {
       start() {
@@ -99,26 +99,26 @@ export default {
       draw(g) {
         for (const p of [0, 1]) m.side(p, () => {
           const b = boards[p];
-          rounded(g, bx - 6, top - 6, bw + 12, bh + 12, 14, COLORS.ink);
+          rounded(g, bx - 6, top - 6, bw + 12, bh + 12, 12, COLORS.fg[p]);
           // Couloir sous la pièce, pour voir où elle va tomber.
           const xs = b.piece.cells.map(c => c[0]), x1 = b.piece.x + Math.min(...xs), x2 = b.piece.x + Math.max(...xs) + 1;
-          if (!b.over) { g.fillStyle = '#ffffff1c'; g.fillRect(bx + x1 * cell, top, (x2 - x1) * cell, bh); }
+          if (!b.over) { g.fillStyle = p ? '#0000001a' : '#ffffff2b'; g.fillRect(bx + x1 * cell, top, (x2 - x1) * cell, bh); }
           b.grid.forEach((r, y) => r.forEach((c, x) => {
-            if (c) block(g, bx + x * cell, top + y * cell, cell, c - 1);
-            else disc(g, bx + (x + 0.5) * cell, top + (y + 0.5) * cell, 1.6, '#ffffff30');
+            if (c) block(g, p, bx + x * cell, top + y * cell, cell, c - 1);
+            else disc(g, bx + (x + 0.5) * cell, top + (y + 0.5) * cell, 1.6, COLORS.grey);
           }));
-          if (!b.over) for (const [x, y] of b.piece.cells) block(g, bx + (b.piece.x + x) * cell, top + (b.piece.y + y) * cell, cell, b.piece.kind);
+          if (!b.over) for (const [x, y] of b.piece.cells) block(g, p, bx + (b.piece.x + x) * cell, top + (b.piece.y + y) * cell, cell, b.piece.kind);
           // Lignes adverses en attente
-          for (let i = 0; i < Math.min(b.pending, ROWS); i++) rounded(g, bx - 5, top + bh - (i + 1) * cell + 2, 5, cell - 4, 2, COLORS.yellow);
+          for (let i = 0; i < Math.min(b.pending, ROWS); i++) rounded(g, bx - 5, top + bh - (i + 1) * cell + 2, 5, cell - 4, 2, COLORS.accent);
           // Pièce suivante
           const n = b.next.cells, s = 15, nw = Math.max(...n.map(c => c[0])) + 1, nh = Math.max(...n.map(c => c[1])) + 1;
           const nx = W - 10 - sw / 2, ny = top + 28;
-          rounded(g, nx - 30, ny - 24, 60, 48, 12, COLORS.dark[p]);
-          for (const [x, y] of n) block(g, nx + (x - nw / 2) * s, ny + (y - nh / 2) * s, s, b.next.kind);
+          rounded(g, nx - 30, ny - 24, 60, 48, 12, COLORS.fg[p]);
+          for (const [x, y] of n) block(g, p, nx + (x - nw / 2) * s, ny + (y - nh / 2) * s, s, b.next.kind);
           const on = new Set([...held[p].values()].map(k => k.a));
           for (const o of PADS) {
-            rounded(g, o.x, o.y, sw, bhBtn, 18, on.has(o.act) ? COLORS.ink : COLORS.dark[p]);
-            arrow(g, o.act, o.x + sw / 2, o.y + bhBtn / 2);
+            rounded(g, o.x, o.y, sw, bhBtn, 18, on.has(o.act) ? COLORS.accent : COLORS.fg[p]);
+            arrow(g, o.act, o.x + sw / 2, o.y + bhBtn / 2, COLORS.bg[p]);
           }
         });
       },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Split Duel</title>
-<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : ping-pong, air hockey, sumo, quatre en ligne, course renversée et duel de blocs. Chaque joueur choisit son niveau, adulte ou enfant. Écran partagé en deux moitiés, bleue et corail.">
+<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : ping-pong, air hockey, sumo, quatre en ligne, course renversée et duel de blocs. Chaque joueur choisit son niveau, adulte ou enfant. Le menu est un damier noir et blanc avec une icône par jeu, et l'orange pour seul accent.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,7 @@
   <button id="pause" class="round" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
 
   <main id="menu" class="screen">
-    <header>
-      <h1><span>Split</span><span>Duel</span></h1>
-      <p>Deux joueurs, un seul téléphone</p>
-    </header>
     <nav id="games" aria-label="Choisir un jeu"></nav>
-    <button id="sound"></button>
   </main>
 
   <section id="setup" class="screen duo" hidden></section>
@@ -30,6 +25,7 @@
       <button id="resume" class="big">Reprendre</button>
       <button id="restart">Recommencer</button>
       <button id="quit">Menu</button>
+      <button id="sound"></button>
     </div>
   </section>
 </div>

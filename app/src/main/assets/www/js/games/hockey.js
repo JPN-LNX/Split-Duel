@@ -1,5 +1,4 @@
 import { W, COLORS, clamp, disc } from '../engine.js';
-import { icon } from './icon.js';
 
 const PR = 17, MAX = 950, REACH = 2400;
 
@@ -7,7 +6,7 @@ export default {
   id: 'hockey', name: 'Air hockey', target: 5, holdOnStart: true,
   rules: 'Pousse le palet dans le but d’en face. 5 buts gagnants.',
   childHelp: 'Enfant : grand maillet, et un but plus petit à défendre.',
-  icon: icon('<circle cx="80" cy="55" r="24" fill="none" stroke="#fff" stroke-width="3"/><path stroke="#fff" stroke-width="3" d="M-50 55h260"/><circle cx="50" cy="28" r="15" fill="#1a4ec4"/><circle cx="50" cy="28" r="7" fill="#fff"/><circle cx="108" cy="84" r="15" fill="#c9302f"/><circle cx="108" cy="84" r="7" fill="#fff"/><circle cx="86" cy="54" r="9" fill="#ffd23f"/>'),
+  icon: (f, b, a) => `<rect x="-36" y="-56" width="72" height="112" rx="16" fill="none" stroke="${f}" stroke-width="6"/><path d="M-36 0H36" stroke="${f}" stroke-width="4"/><circle r="15" fill="${b}" stroke="${f}" stroke-width="4"/><path d="M-15-56H15M-15 56H15" stroke="${b}" stroke-width="8"/><circle cx="-10" cy="-32" r="12" fill="${f}"/><circle cx="-10" cy="-32" r="4.5" fill="${b}"/><circle cx="8" cy="34" r="12" fill="${a}"/><circle cx="8" cy="34" r="4.5" fill="${b}"/><circle r="7" fill="${f}"/>`,
   create(m) {
     const h = m.h, cx = W / 2;
     const mr = [0, 1].map(p => (m.isChild(p) ? 40 : 31));
@@ -88,25 +87,19 @@ export default {
         if (puck.y < -PR) { serve = 1; m.win(0, 'But !'); }
       },
       draw(g) {
-        g.strokeStyle = '#ffffffb0'; g.lineWidth = 4;
-        g.beginPath(); g.moveTo(44, h / 2); g.lineTo(W - 44, h / 2); g.stroke();
-        g.beginPath(); g.arc(cx, h / 2, 62, 0, 7); g.stroke();
-        for (const p of [0, 1]) {
-          const y = p ? 0 : h, w = goal[p];
-          g.beginPath(); g.arc(cx, y, w / 2 + 26, 0, 7); g.stroke();
-          g.fillStyle = COLORS.ink;
-          g.fillRect(cx - w / 2, p ? 0 : h - 10, w, 10);
-          disc(g, cx - w / 2, y, 11, '#fff'); disc(g, cx + w / 2, y, 11, '#fff');
-        }
-        disc(g, puck.x, puck.y + 3, PR, COLORS.ink);
-        disc(g, puck.x, puck.y, PR, COLORS.yellow);
-        for (const p of [0, 1]) {
-          const k = mallets[p];
-          disc(g, k.x, k.y + 4, mr[p], COLORS.ink);
-          disc(g, k.x, k.y, mr[p], COLORS.dark[p]);
-          disc(g, k.x, k.y, mr[p] * 0.72, COLORS.p[p]);
-          disc(g, k.x, k.y, mr[p] * 0.42, '#fff');
-        }
+        g.lineWidth = 4;
+        for (const p of [0, 1]) m.side(p, () => {
+          const y = h / 2, w = goal[p];
+          g.strokeStyle = COLORS.fg[p];
+          g.beginPath(); g.arc(cx, 0, 62, 0, Math.PI); g.stroke();
+          g.beginPath(); g.arc(cx, y, w / 2 + 26, Math.PI, Math.PI * 2); g.stroke();
+          g.fillStyle = COLORS.fg[p]; g.fillRect(0, y - 8, W, 8);
+          g.fillStyle = COLORS.accent; g.fillRect(cx - w / 2, y - 8, w, 8);
+          const k = m.toSide(p, mallets[p]);
+          disc(g, k.x, k.y, mr[p], COLORS.fg[p]);
+          disc(g, k.x, k.y, mr[p] * 0.4, COLORS.bg[p]);
+        });
+        disc(g, puck.x, puck.y, PR, COLORS.accent);
       },
     };
   },

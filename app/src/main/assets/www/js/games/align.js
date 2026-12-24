@@ -1,21 +1,14 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
 import { COLS, ROWS, emptyBoard, canPlay, isFull, lineFrom, bestMove } from './align-logic.js';
-import { icon } from './icon.js';
 
 const CELL = 44, R = 18, HINTS = 3, UNDOS = 2;
 const BTN = { y: 0, w: 130, h: 50 };
-
-const mini = [[0, 2, 1], [1, 2, 0], [2, 2, 0], [1, 1, 1], [2, 1, 1], [3, 2, 1], [2, 0, 0], [3, 1, 0], [3, 0, 1]];
-const holes = Array.from({ length: 12 }, (_, i) => {
-  const c = i % 4, r = Math.floor(i / 4), q = mini.find(o => o[0] === c && o[1] === r);
-  return `<circle cx="${41 + c * 26}" cy="${29 + r * 26}" r="10" fill="${q ? COLORS.p[q[2]] : COLORS.cream}"/>`;
-}).join('');
 
 export default {
   id: 'align', name: 'Quatre en ligne', target: 2,
   rules: 'Touche une colonne pour y lâcher un pion. Aligne quatre pions. 2 manches gagnantes.',
   childHelp: `Enfant : ${HINTS} indices et ${UNDOS} coups à reprendre par manche.`,
-  icon: icon(`<rect x="24" y="12" width="112" height="86" rx="12" fill="#1d1740"/>${holes}`),
+  icon: (f, b, a) => `<rect x="-52" y="-52" width="104" height="104" rx="13" fill="${f}"/>${Array.from({ length: 16 }, (_, i) => `<circle cx="${-37.5 + (i % 4) * 25}" cy="${-37.5 + (i >> 2) * 25}" r="9.5" fill="${(i % 4) + (i >> 2) === 3 ? a : b}"/>`).join('')}`,
   create(m) {
     const x0 = (W - COLS * CELL) / 2, y0 = (m.h - ROWS * CELL) / 2;
     BTN.y = (ROWS * CELL) / 2 + 62;
@@ -74,34 +67,23 @@ export default {
       },
       draw(g) {
         const bw = COLS * CELL, bh = ROWS * CELL;
-        if (hint !== null) rounded(g, x0 + hint * CELL, y0 - 34, CELL, bh + 68, 14, COLORS.yellow);
-        rounded(g, x0 - 6, y0 - 1, bw + 12, bh + 12, 20, '#120e2b');
-        rounded(g, x0 - 6, y0 - 6, bw + 12, bh + 12, 20, COLORS.ink);
+        rounded(g, x0 - 6, y0 - 6, bw + 12, bh + 12, 20, COLORS.accent);
         for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
-          const [x, y] = at(c, r);
           const falling = fall && fall.c === c && fall.r === r;
           const q = falling ? undefined : board[c][r];
-          disc(g, x, y, R, q === undefined ? (c === hint ? '#fff' : COLORS.cream) : COLORS.p[q]);
-          if (q !== undefined) disc(g, x, y, R * 0.55, COLORS.dark[q]);
+          disc(g, ...at(c, r), R, q === undefined ? (c === hint ? '#ffb8a6' : COLORS.deep) : COLORS.fg[q]);
         }
-        if (fall) {
-          disc(g, at(fall.c, 0)[0], fall.y, R, COLORS.p[turn]);
-          disc(g, at(fall.c, 0)[0], fall.y, R * 0.55, COLORS.dark[turn]);
-        }
-        if (line) for (const [c, r] of line) {
-          const [x, y] = at(c, r);
-          g.strokeStyle = COLORS.yellow; g.lineWidth = 5;
-          g.beginPath(); g.arc(x, y, R, 0, 7); g.stroke();
-        }
+        if (fall) disc(g, at(fall.c, 0)[0], fall.y, R, COLORS.fg[turn]);
+        if (line) for (const [c, r] of line) disc(g, ...at(c, r), R * 0.45, COLORS.accent);
         for (const p of [0, 1]) m.side(p, () => {
           const mine = p === turn && !line;
-          if (m.phase === 'play') m.text(mine ? 'À toi !' : 'Patiente…', W / 2, bh / 2 + 34, mine ? 32 : 22, mine ? '#fff' : '#ffffffb0');
+          if (m.phase === 'play') m.text(mine ? 'À toi !' : 'Patiente…', W / 2, bh / 2 + 34, mine ? 32 : 22, mine ? COLORS.fg[p] : COLORS.grey);
           if (!m.isChild(p)) return;
           const a = aids[p];
           [[`Indice ×${a.hints}`, a.hints > 0 && hint === null], [`Reprendre ×${a.undos}`, a.undos > 0 && history.length >= 2]].forEach(([s, ok], i) => {
-            g.globalAlpha = mine && ok ? 1 : 0.4;
-            rounded(g, btnX(i), BTN.y, BTN.w, BTN.h, 16, COLORS.yellow);
-            m.text(s, btnX(i) + BTN.w / 2, BTN.y + BTN.h / 2, 19, COLORS.ink);
+            g.globalAlpha = mine && ok ? 1 : 0.35;
+            rounded(g, btnX(i), BTN.y, BTN.w, BTN.h, 14, COLORS.fg[p]);
+            m.text(s, btnX(i) + BTN.w / 2, BTN.y + BTN.h / 2, 18, COLORS.bg[p]);
             g.globalAlpha = 1;
           });
         });

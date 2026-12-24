@@ -6,16 +6,20 @@
    | --- | --- |
    | `id`, `name`, `rules` | Identifiant, nom et règle affichés |
    | `childHelp` | Ce que change le niveau Enfant |
-   | `icon` | Vignette SVG, avec `icon()` de `icon.js` |
+   | `icon(f, b, a)` | Contenu SVG de l'icône du menu, entre -60 et 60 : `f` couleur du trait, `b` fond de la case, `a` accent |
    | `target` | Manches à gagner |
    | `holdOnStart` | Facultatif : prendre en compte les doigts déjà posés au départ |
    | `scoreY` | Facultatif : distance du score au milieu de l'écran |
+   | `scoreY`, `scoreInverted` | Facultatifs : distance du score au milieu, et score dans la couleur du fond |
    | `create(m)` | Renvoie `{ start(manche), update(dt), draw(g), down?, move?, up? }` |
 
 2. L'ajouter à la liste de `js/games/index.js`. Le menu, le choix du niveau, le décompte,
    le score, la pause et la revanche sont gérés par `engine.js` et `main.js`.
 
 L'écran fait 400 unités de large et `m.h` de haut (640 à 900). Le joueur 0 est en bas, le joueur 1 en haut.
+
+Style : noir et blanc, plus l'orange. Le joueur 0 a des pièces noires sur fond blanc, le joueur 1 l'inverse
+(`COLORS.fg[p]` et `COLORS.bg[p]`). L'orange (`COLORS.accent`) sert à ce qui est commun : balle, cercle, pièges.
 
 - `m.isChild(p)` : niveau du joueur `p`. Chaque jeu doit en tenir compte.
 - `m.win(p, texte)` : `p` gagne la manche ; `m.win(null)` pour une égalité.

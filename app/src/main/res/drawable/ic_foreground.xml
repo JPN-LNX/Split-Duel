@@ -1,6 +1,5 @@
-<!-- Un disque coupé en deux, chaque moitié décalée : « Split Duel ». -->
+<!-- Damier du menu et balle orange. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFD23F" android:pathData="M25,51a23,23 0,0 1,46 0z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M37,57a23,23 0,0 0,46 0z" />
+    <path android:fillColor="#FF4A24" android:pathData="M36,54a18,18 0,1 1,36 0a18,18 0,1 1,-36 0z" />
 </vector>

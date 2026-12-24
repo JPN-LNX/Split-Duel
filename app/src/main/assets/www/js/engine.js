@@ -2,8 +2,9 @@
 // Un jeu ne s'occupe que de ses règles (voir docs/AJOUTER_UN_JEU.md).
 
 export const W = 400;
-export const COLORS = { p: ['#ff5a52', '#2f73ff'], dark: ['#c9302f', '#1a4ec4'], yellow: '#ffd23f', ink: '#1d1740', cream: '#fff4dc' };
-export const FONT = '"Lilita One", Nunito, sans-serif';
+// Le joueur 0 a les pièces noires sur fond blanc, le joueur 1 l'inverse. L'orange est à tout le monde.
+export const COLORS = { fg: ['#111', '#fff'], bg: ['#fff', '#111'], accent: '#ff4a24', deep: '#d13511', grey: '#8c8c8c' };
+export const FONT = '"Rethink Sans", system-ui, sans-serif';
 const STEP = 1 / 120;
 const BANNER = 1.3;
 
@@ -186,7 +187,7 @@ export class Match {
 
   text(s, x, y, size, color, align = 'center') {
     const g = this.g;
-    g.font = `${size}px ${FONT}`;
+    g.font = `800 ${size}px ${FONT}`;
     g.textAlign = align;
     g.textBaseline = 'middle';
     g.fillStyle = color;
@@ -195,14 +196,14 @@ export class Match {
 
   field() {
     const { g, h } = this;
-    g.fillStyle = COLORS.p[1]; g.fillRect(0, 0, W, h / 2);
-    g.fillStyle = COLORS.p[0]; g.fillRect(0, h / 2, W, h / 2);
+    g.fillStyle = COLORS.bg[1]; g.fillRect(0, 0, W, h / 2);
+    g.fillStyle = COLORS.bg[0]; g.fillRect(0, h / 2, W, h / 2);
   }
 
   draw() {
     const { g, scale, dpr } = this;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = COLORS.ink;
+    g.fillStyle = COLORS.fg[0];
     g.fillRect(0, 0, this.canvas.width, this.canvas.height);
     g.setTransform(scale * dpr, 0, 0, scale * dpr, this.ox * dpr, this.oy * dpr);
     g.save();
@@ -216,24 +217,24 @@ export class Match {
     }
     g.globalAlpha = 1;
     for (const p of [0, 1]) this.side(p, () => {
-      this.text(String(this.scores[p]), p ? 20 : W - 20, this.def.scoreY ?? 22, 30, '#fff');
+      this.text(String(this.scores[p]), p ? 22 : W - 22, this.def.scoreY ?? 24, 32, (this.def.scoreInverted ? COLORS.bg : COLORS.fg)[p]);
       if (this.phase === 'countdown') {
         const s = this.timer > 0 ? String(Math.ceil(this.timer)) : '';
-        this.label(this.round && this.timer <= 1 ? 'Prêt ?' : s, 90);
+        this.label(p, this.round && this.timer <= 1 ? 'Prêt ?' : s, 90);
       } else if (this.phase === 'banner') {
-        if (this.winner === null || this.winner === p) this.label(this.bannerText, 58);
+        if (this.winner === null || this.winner === p) this.label(p, this.bannerText, 54);
       }
     });
     g.restore();
   }
 
-  label(s, size) {
+  label(p, s, size) {
     const g = this.g, y = this.h / 4;
-    g.font = `${size}px ${FONT}`;
+    g.font = `800 ${size}px ${FONT}`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = COLORS.ink;
+    g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = COLORS.bg[p];
     g.strokeText(s, W / 2, y);
-    g.fillStyle = COLORS.yellow;
+    g.fillStyle = COLORS.accent;
     g.fillText(s, W / 2, y);
   }
 }

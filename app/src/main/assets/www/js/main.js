@@ -3,7 +3,7 @@ import { audio } from './audio.js';
 import { GAMES } from './games/index.js';
 
 const $ = id => document.getElementById(id);
-const NAMES = ['Joueur corail', 'Joueur bleu'];
+const NAMES = ['Joueur noir', 'Joueur blanc'];
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('splitduel.' + k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem('splitduel.' + k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
@@ -85,7 +85,11 @@ function resume() { match.paused = false; show(null); }
 
 function soundLabel() { $('sound').textContent = audio.muted ? 'Son coupé' : 'Son activé'; }
 
-$('games').innerHTML = GAMES.map((g, i) => `<button data-i="${i}">${g.icon}<b>${g.name}</b></button>`).join('');
+// Damier : une case sur deux est noire, sur deux colonnes.
+$('games').innerHTML = GAMES.map((g, i) => {
+  const white = (i + (i >> 1)) % 2, [f, b] = white ? ['#111', '#fff'] : ['#fff', '#111'];
+  return `<button data-i="${i}" class="${white ? 'white' : ''}"><svg viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(f, b, '#ff4a24')}</svg><b>${g.name}</b></button>`;
+}).join('');
 $('games').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (b) setup(GAMES[b.dataset.i]);

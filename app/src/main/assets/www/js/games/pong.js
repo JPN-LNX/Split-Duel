@@ -1,5 +1,4 @@
 import { W, COLORS, clamp, rounded, disc } from '../engine.js';
-import { icon } from './icon.js';
 
 const R = 11, PH = 16, EDGE = 74, MAX = 780;
 
@@ -7,7 +6,7 @@ export default {
   id: 'pong', name: 'Ping-pong', target: 5, holdOnStart: true,
   rules: 'Glisse le doigt pour renvoyer la balle. 5 points gagnants.',
   childHelp: 'Enfant : grande raquette, et la balle arrive moins vite.',
-  icon: icon('<path stroke="#fff" stroke-width="3" stroke-dasharray="8 7" d="M0 55h160"/><rect x="40" y="16" width="46" height="10" rx="5" fill="#fff"/><rect x="78" y="84" width="46" height="10" rx="5" fill="#fff"/><circle cx="94" cy="50" r="9" fill="#ffd23f"/>'),
+  icon: (f, b, a) => `<g transform="rotate(38) translate(-4 0)"><circle cy="-14" r="35" fill="${a}"/><path d="M-26 9.5A35 35 0 0 0 26 9.5z" fill="${f}"/><rect x="-8" y="10" width="16" height="42" rx="6" fill="${f}"/></g><circle cx="-38" cy="-34" r="10.5" fill="${f}"/>`,
   create(m) {
     const half = [0, 1].map(p => (m.isChild(p) ? 68 : 42));
     const py = [m.h - EDGE, EDGE];
@@ -41,19 +40,13 @@ export default {
           ball.dy = Math.cos(a) * (p ? 1 : -1);
           speed = Math.min(speed * 1.06, MAX);
           m.sfx('hit');
-          m.burst(ball.x, ball.y, '#fff', 6, 120);
+          m.burst(ball.x, ball.y, COLORS.accent, 6, 120);
         }
         if (ball.y > m.h + R || ball.y < -R) { toward = p; m.win(1 - p); }
       },
       draw(g) {
-        g.strokeStyle = '#ffffff99'; g.lineWidth = 4; g.setLineDash([14, 12]);
-        g.beginPath(); g.moveTo(44, m.h / 2); g.lineTo(W - 44, m.h / 2); g.stroke();
-        g.setLineDash([]);
-        for (const p of [0, 1]) {
-          rounded(g, x[p] - half[p], py[p] - PH / 2 + 4, half[p] * 2, PH, 8, COLORS.dark[p]);
-          rounded(g, x[p] - half[p], py[p] - PH / 2, half[p] * 2, PH, 8, '#fff');
-        }
-        disc(g, ball.x, ball.y, R, COLORS.yellow);
+        for (const p of [0, 1]) rounded(g, x[p] - half[p], py[p] - PH / 2, half[p] * 2, PH, 8, COLORS.fg[p]);
+        disc(g, ball.x, ball.y, R, COLORS.accent);
       },
     };
   },

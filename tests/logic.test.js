@@ -9,7 +9,8 @@ const { GAMES } = await import(dir + 'index.js');
 test('chaque jeu du menu est complet', () => {
   assert.equal(new Set(GAMES.map(g => g.id)).size, GAMES.length);
   for (const g of GAMES) {
-    for (const k of ['id', 'name', 'rules', 'childHelp', 'icon']) assert.equal(typeof g[k], 'string', `${g.id}.${k}`);
+    for (const k of ['id', 'name', 'rules', 'childHelp']) assert.equal(typeof g[k], 'string', `${g.id}.${k}`);
+    assert.match(g.icon('#111', '#fff', '#f00'), /^<.*#f00/s, `${g.id}.icon`);
     assert.ok(g.target > 0);
     assert.equal(typeof g.create, 'function');
   }

@@ -1,51 +1,51 @@
-@font-face{font-family:"Lilita One";src:url(fonts/lilita-one.woff2) format("woff2")}
-@font-face{font-family:Nunito;font-weight:800;src:url(fonts/nunito-800.woff2) format("woff2")}
-:root{color-scheme:light;--coral:#ff5a52;--blue:#2f73ff;--yellow:#ffd23f;--ink:#1d1740;--cream:#fff4dc}
+@font-face{font-family:"Rethink Sans";font-weight:800;src:url(fonts/rethink-sans-800.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#111;--paper:#fff;--accent:#ff4a24}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{background:var(--ink);color:var(--ink);font:800 16px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;display:grid;place-items:center}
+body{background:var(--ink);color:var(--ink);font:800 17px/1.35 "Rethink Sans",system-ui,sans-serif;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;display:grid;place-items:center}
 /* Proportions d'un téléphone tenu droit, même sur une tablette ou un ordinateur. */
 #app{position:relative;overflow:hidden;width:min(100vw,62.5vh);height:min(100vh,225vw)}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
-h1,h2,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column}
-.big{background:var(--yellow);color:var(--ink);border-radius:18px;padding:14px 30px;font-size:26px;min-height:58px;box-shadow:0 5px 0 var(--ink)}
-.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-.round{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--ink);padding:9px}
-.round svg{display:block;fill:#fff}
-#pause{left:4px;top:calc(50% - 16px);width:32px;height:32px;padding:6px;opacity:.75}
-#pause::after{content:"";position:absolute;inset:-6px}
+h2{margin:0;line-height:1.05}
+button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:48px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid var(--accent);outline-offset:-4px}
 
-#menu{background:linear-gradient(170deg,var(--blue) 0 49.9%,var(--coral) 50%);padding:clamp(12px,3vh,30px) 16px 12px;gap:clamp(10px,2vh,20px)}
-header{color:#fff;text-align:center}
-h1{font-size:clamp(44px,8.5vh,72px);display:flex;justify-content:center;gap:.22em}
-h1 span:last-child{color:var(--yellow)}
-header p{margin:4px 0 0;font-size:17px}
-#games{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px}
-#games button{background:var(--cream);border:4px solid var(--ink);border-radius:20px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 5px 0 var(--ink)}
-#games button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-#games svg{flex:1;min-height:0;width:100%;display:block}
-#games b{font:400 19px/1.1 "Lilita One",Nunito,sans-serif;padding:9px 6px 11px}
-#sound{align-self:center;background:var(--ink);color:#fff;border-radius:22px;min-height:44px;padding:0 22px}
+/* Page d'accueil : seulement des cases. Au-delà de 6 jeux, elle défile. */
+#menu{overflow-y:auto;touch-action:pan-y}
+#games{flex:1 0 auto;min-height:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(33.333%,1fr)}
+#games button{background:var(--ink);color:var(--paper);border-radius:0;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6vh,24px);touch-action:pan-y}
+#games button.white{background:var(--paper);color:var(--ink)}
+#games button:active svg{transform:scale(.93)}
+#games svg{width:min(74%,20vh);display:block;transition:transform .1s}
+#games b{font-size:clamp(17px,2.7vh,22px);line-height:1.1}
 
-.half{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,16px);padding:26px 20px 14px;text-align:center;color:#fff;background:var(--coral)}
-.half.p1{background:var(--blue);transform:rotate(180deg)}
-.half h2{font-size:clamp(28px,5vh,40px)}
-.half p{margin:0;max-width:21em;min-height:2.7em;text-wrap:balance}
+/* Écrans face à face : bas blanc, haut noir et retourné. */
+.half{--f:var(--ink);--b:var(--paper);flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.8vh,16px);padding:18px 20px 14px;text-align:center;color:var(--f);background:var(--b)}
+.half.p1{--f:var(--paper);--b:var(--ink);transform:rotate(180deg)}
+.half h2{font-size:clamp(30px,5vh,42px);letter-spacing:-.02em}
+.half p{margin:0;max-width:20em;min-height:2.7em;text-wrap:balance}
 .half .tally{min-height:0}
-.levels{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);border-radius:18px;padding:5px;width:min(100%,290px)}
-.levels button{background:none;color:#fff;border-radius:14px;min-height:48px;font-size:18px}
-.levels button[aria-pressed=true]{background:#fff;color:var(--ink)}
-.big[aria-pressed=true]{background:#fff;transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-.duo>.round{z-index:1;left:12px;top:calc(50% - 22px)}
-.score{font:400 clamp(64px,14vh,120px)/.9 "Lilita One",Nunito,sans-serif}
-.half.won .score{color:var(--yellow)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.actions .big{flex-basis:100%}
-.actions button:not(.big),.panel button:not(.big){background:var(--ink);color:#fff;border-radius:16px;min-height:48px;padding:0 20px}
-.veil{background:#1d1740cc;align-items:center;justify-content:center}
-.panel{background:var(--cream);border-radius:26px;padding:26px;display:grid;gap:14px;width:min(82%,300px);text-align:center}
-.panel h2{font-size:38px}
+.levels{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--f);border-radius:17px;padding:4px;width:min(100%,290px)}
+.levels button{background:none;font-size:18px;border-radius:10px}
+.levels button[aria-pressed=true]{background:var(--f);color:var(--b)}
+.big{background:var(--accent);color:var(--ink);font-size:24px;min-height:58px;padding:0 34px}
+.big[aria-pressed=true]{background:var(--f);color:var(--b)}
+button:active{opacity:.75}
+.round{position:absolute;width:48px;height:48px;border-radius:50%;background:var(--accent);padding:11px}
+.round svg{display:block;fill:var(--ink)}
+#pause{left:4px;top:calc(50% - 16px);width:32px;height:32px;min-height:0;padding:7px;z-index:1}
+#pause::after{content:"";position:absolute;inset:-6px}
+.duo>.round{z-index:1;left:12px;top:calc(50% - 24px)}
+.score{font-size:clamp(76px,15vh,130px);line-height:.9;letter-spacing:-.04em}
+.half.won .score{color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:min(100%,280px)}
+.actions button{flex:1}
+.actions .big{flex:1 0 100%}
+.actions button:not(.big){background:var(--f);color:var(--b)}
+.veil{background:#111c;align-items:center;justify-content:center}
+.panel{background:var(--paper);border-radius:26px;padding:26px;display:grid;gap:12px;width:min(82%,300px);text-align:center}
+.panel h2{font-size:36px;margin-bottom:4px}
+.panel button:not(.big){background:var(--ink);color:var(--paper)}
+.panel #sound{background:none;color:var(--ink)}
