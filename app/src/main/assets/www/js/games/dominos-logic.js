@@ -37,6 +37,17 @@ export class Table {
     this.turn = 1 - p;
     return true;
   }
+  /** Choix du téléphone : { tile, side }. Facile : au hasard. Sinon, il se débarrasse des gros dominos ; difficile : il garde aussi de quoi rejouer. */
+  pick(level, rnd = Math.random) {
+    const hand = this.hands[this.turn], l = this.chain[0]?.a, r = this.chain.at(-1)?.b;
+    const list = hand.flatMap(tile => this.sides(tile).map(side => {
+      const at = side === 'left' ? l : r, next = tile.a === at ? tile.b : tile.a, ends = [next, side === 'left' ? r : l];
+      const follow = hand.filter(q => q !== tile && ends.some(n => q.a === n || q.b === n)).length;
+      const value = level === 'easy' ? 0 : tile.a + tile.b + (level === 'hard' ? follow * 4 + (tile.a === tile.b ? 3 : 0) : 0);
+      return { tile, side, value: value + rnd() };
+    }));
+    return list.sort((x, y) => y.value - x.value)[0];
+  }
   /** undefined en cours, null pour une égalité, sinon le gagnant. */
   winner() {
     const p = this.hands.findIndex(h => !h.length);

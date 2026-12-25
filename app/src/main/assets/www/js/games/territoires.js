@@ -44,7 +44,7 @@ export default {
         for (const p of [0, 1]) mark(g, p ? X0 + (COLS - 0.5) * CELL : X0 + CELL / 2, p ? y0 + CELL / 2 : y0 + (rows - 0.5) * CELL, 1, G.hue(s, p), COLORS.board);
         if (m.phase !== 'play') return;
         const ok = G.moves(s);
-        for (const p of [0, 1]) m.side(p, () => {
+        for (const p of m.seats) m.side(p, () => {
           const mine = s.turn === p && G.winner(s) === undefined;
           for (let k = 0; k < HUES; k++) {
             const x = btnX(k), can = ok.includes(k);

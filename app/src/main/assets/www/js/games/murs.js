@@ -35,6 +35,8 @@ export default {
 
     return boardGame(m, {
       G, half: SIZE / 2 + 6, hints: 5, undos: 3, depth: 2,
+      // Par erreur, il avance de travers plus souvent qu'il ne gaspille un mur.
+      casual: s => (Math.random() < 0.75 ? G.steps(s).map(to => ({ to })) : G.moves(s)),
       init: (_, turn) => G.initial(turn, walls),
       info(s, p) {
         if (ghost && p === s.turn) return ghost.ok ? 'Touche encore' : 'Mur impossible';

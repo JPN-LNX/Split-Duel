@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#f6f7fa">
 <title>Split Duel</title>
-<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : trente et un jeux, dont ping-pong, air hockey, sumo, tanks, serpents, labyrinthe avec souris et chats, casse-briques, dames et morpion. Chaque joueur choisit son niveau, adulte ou enfant. Le style est blanc et doux : des cases blanches en léger relief avec une icône colorée par jeu, un joueur violet et un joueur vert. Une version Nuit bleu foncé suit le réglage sombre du téléphone, avec un bouton pour changer.">
+<meta name="claude:search" content="Split Duel, des mini-jeux pour deux joueurs face à face sur le même téléphone : trente et un jeux, dont ping-pong, air hockey, sumo, tanks, serpents, labyrinthe avec souris et chats, casse-briques, dames et morpion. Chaque joueur choisit son niveau, adulte ou enfant. Le style est blanc et doux : des cases blanches en léger relief avec une icône colorée par jeu, un joueur violet et un joueur vert. Une version Nuit bleu foncé suit le réglage sombre du téléphone, avec un bouton pour changer. On peut aussi jouer seul contre le téléphone, faire un tournoi de cinq jeux, choisir prénoms, avatars et couleurs, garder l'historique des duels, et jouer en anglais.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,20 +13,37 @@
   <canvas id="game" hidden></canvas>
   <button id="pause" class="round" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
 
-  <main id="menu" class="screen">
-    <nav id="games" aria-label="Choisir un jeu"></nav>
-    <button id="mode" class="round mode"><svg viewBox="0 0 24 24"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/><path class="sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1.500h2v3.500h-2zM11 19h2v3.500h-2zM1.500 11H5v2H1.500zM19 11h3.500v2H19zM4 5.400 5.400 4l2.500 2.500-1.400 1.400zM16.100 17.500l1.400-1.400L20 18.600 18.600 20zM4 18.600l2.500-2.500 1.400 1.400L5.400 20zM16.100 6.500 18.600 4 20 5.400l-2.500 2.500z"/></svg></button>
-  </main>
+  <div id="home" class="screen">
+    <main id="menu" class="view">
+      <div id="filters">
+        <div class="row">
+          <div id="solo" class="seg" role="group"><button data-solo="0" data-t="À deux"></button><button data-solo="1" data-t="Seul"></button></div>
+          <button id="mode" class="round mode"><svg viewBox="0 0 24 24"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><path class="sun" d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1.5h2v3.5h-2zM11 19h2v3.5h-2zM1.5 11H5v2H1.5zM19 11h3.5v2H19zM4 5.4 5.4 4l2.5 2.5-1.4 1.4zM16.1 17.5l1.4-1.4L20 18.6 18.6 20zM4 18.6l2.5-2.5 1.4 1.4L5.4 20zM16.1 6.5 18.6 4 20 5.4l-2.5 2.5z"/></svg></button>
+        </div>
+        <div id="cats" class="chips" role="group"></div>
+      </div>
+      <nav id="games"></nav>
+    </main>
+    <section id="cup" class="view page" hidden></section>
+    <section id="duels" class="view page" hidden></section>
+    <section id="settings" class="view page" hidden></section>
+    <nav id="tabs">
+      <button data-tab="menu"><svg viewBox="0 0 24 24"><path d="M5 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 3h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2zM15 13h4a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/></svg><span data-t="Jeux"></span></button>
+      <button data-tab="cup"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zM5 7v1a3 3 0 0 0 2 2.8V7zM19 7h-2v3.8A3 3 0 0 0 19 8z"/></svg><span data-t="Tournoi"></span></button>
+      <button data-tab="duels"><svg viewBox="0 0 24 24"><path d="M4 11h4v10H4zM10 4h4v17h-4zM16 14h4v7h-4z"/></svg><span data-t="Duels"></span></button>
+      <button data-tab="settings"><svg viewBox="0 0 24 24"><path d="M8 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM1 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5zM16.5 6a3.3 3.3 0 1 1 0 6.6 3.3 3.3 0 0 1-1.3-.3A6 6 0 0 0 15.2 6.3 3.3 3.3 0 0 1 16.5 6zM17 20c0-2.2-.7-4-1.9-5.4 4.4-.8 7.9 1.2 7.9 5.4z"/></svg><span data-t="Réglages"></span></button>
+    </nav>
+  </div>
 
   <section id="setup" class="screen duo" hidden></section>
   <section id="result" class="screen duo" hidden></section>
 
   <section id="paused" class="screen veil" hidden>
     <div class="panel">
-      <h2>Pause</h2>
-      <button id="resume" class="big">Reprendre</button>
-      <button id="restart">Recommencer</button>
-      <button id="quit">Menu</button>
+      <h2 data-t="Pause"></h2>
+      <button id="resume" class="big" data-t="Reprendre"></button>
+      <button id="restart" data-t="Recommencer"></button>
+      <button id="quit" data-t="Menu"></button>
       <button id="night"></button>
       <button id="sound"></button>
     </div>

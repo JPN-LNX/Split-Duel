@@ -16,6 +16,12 @@
 2. L'ajouter à la liste de `js/games/index.js`. Le menu, le choix du niveau, le décompte,
    le score, la pause et la revanche sont gérés par `engine.js` et `main.js`.
 
+3. Le ranger dans une catégorie au bas de `js/games/index.js` (sans cela, il va dans Action).
+4. Ajouter son nom, ses règles et son aide en anglais dans `js/lang-en.js`, avec les textes affichés pendant la partie.
+   Les textes passent par `m.text()` et `m.win()`, qui les traduisent ; `#` y remplace un nombre. Un test vérifie les règles.
+5. Pour jouer seul, ajouter le jeu à `SOLO` dans `js/games/index.js`. Un jeu fait avec `boardGame()` n'a rien d'autre à
+   prévoir ; sinon, jouer pour le joueur 1 quand `m.bot` vaut `easy`, `medium` ou `hard`, et n'écrire qu'aux joueurs de `m.seats`.
+
 L'écran fait 400 unités de large et `m.h` de haut (640 à 900). Le joueur 0 est en bas, le joueur 1 en haut.
 
 Style « Neige » (`theme.js`) : fond blanc, joueur 0 violet et joueur 1 vert (`COLORS.fg[p]`), plateaux blancs

@@ -24,7 +24,15 @@ const MODES = {
     tiles: [['#ab97fa', '#ff8a6b'], ['#45cf9d', '#ff8a6b'], ['#ff8db0', '#f5b43c'], ['#6db5f7', '#ff8a6b']],
   },
 };
+/** Couleurs que chaque joueur peut prendre : [Neige, Nuit]. Le corail n'y est pas : il est commun aux deux. */
+export const HUES = {
+  violet: ['#5a43b0', '#ab97fa'], vert: ['#128a63', '#45cf9d'], bleu: ['#1f6fc2', '#62aef7'],
+  rose: ['#c93a72', '#ff86b0'], ocre: ['#a26a00', '#f2b84a'], ardoise: ['#3f4458', '#dfe4f7'],
+};
 /** Couleurs du moment. L'objet change sur place : ne pas en garder de copie. */
 export const COLORS = { ...MODES.neige };
 export const FONT = 'Fredoka, system-ui, sans-serif';
-export const useNight = night => { Object.assign(COLORS, MODES[night ? 'nuit' : 'neige']); };
+/** Passe en Neige ou en Nuit, avec les couleurs choisies par les deux joueurs. */
+export function useNight(night, hues = ['violet', 'vert']) {
+  Object.assign(COLORS, MODES[night ? 'nuit' : 'neige'], { fg: hues.map(h => HUES[h][night ? 1 : 0]) });
+}

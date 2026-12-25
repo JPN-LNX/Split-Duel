@@ -2,6 +2,7 @@
 // Un jeu ne s'occupe que de ses règles (voir docs/AJOUTER_UN_JEU.md).
 
 import { COLORS, FONT } from './theme.js';
+import { t } from './lang.js';
 
 export const W = 400;
 export { COLORS, FONT };
@@ -22,9 +23,11 @@ export function seeded(seed) {
 }
 
 export class Match {
-  /** @param {{canvas:HTMLCanvasElement, game:object, levels:string[], audio:object, onEnd:Function}} o */
-  constructor({ canvas, game, levels, audio, onEnd }) {
-    Object.assign(this, { canvas, def: game, levels, audio, onEnd });
+  /** @param {{canvas:HTMLCanvasElement, game:object, levels:string[], audio:object, bot?:string, onEnd:Function}} o
+   *  bot : niveau du téléphone (easy, medium, hard), qui joue alors à la place du joueur 1. */
+  constructor({ canvas, game, levels, audio, bot = null, onEnd }) {
+    Object.assign(this, { canvas, def: game, levels, audio, bot, onEnd });
+    this.seats = bot ? [0] : [0, 1]; // joueurs à qui l'on écrit
     this.g = canvas.getContext('2d');
     this.scores = [0, 0];
     this.round = 0;
@@ -195,7 +198,7 @@ export class Match {
     g.textAlign = align;
     g.textBaseline = 'middle';
     g.fillStyle = color;
-    g.fillText(s, x, y);
+    g.fillText(t(s), x, y);
   }
 
   field() {
@@ -221,13 +224,17 @@ export class Match {
       g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill();
     }
     g.globalAlpha = 1;
-    for (const p of [0, 1]) this.side(p, () => {
-      this.text(String(this.scores[p]), p ? 22 : W - 22, this.def.scoreY ?? 24, 32, (this.def.scoreInverted ? COLORS.bg : COLORS.fg)[p]);
+    const scoreY = this.def.scoreY ?? 24, scoreInk = this.def.scoreInverted ? COLORS.bg : COLORS.fg;
+    // Seul contre le téléphone, tout s'écrit dans le même sens.
+    if (this.bot) this.text(String(this.scores[1]), W - 22, this.h / 2 - scoreY, 32, scoreInk[1]);
+    for (const p of this.seats) this.side(p, () => {
+      this.text(String(this.scores[p]), p ? 22 : W - 22, scoreY, 32, scoreInk[p]);
       if (this.phase === 'countdown') {
         const s = this.timer > 0 ? String(Math.ceil(this.timer)) : '';
         this.label(p, this.round && this.timer <= 1 ? 'Prêt ?' : s, 90);
       } else if (this.phase === 'banner') {
         if (this.winner === null || this.winner === p) this.label(p, this.bannerText, 54);
+        else if (this.bot) this.label(p, 'Perdu !', 54);
       }
     });
     g.restore();
@@ -235,6 +242,7 @@ export class Match {
 
   label(p, s, size) {
     const g = this.g, y = this.h / 4;
+    s = t(s);
     g.font = `800 ${size}px ${FONT}`;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = COLORS.bg[p];

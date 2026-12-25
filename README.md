@@ -3,6 +3,10 @@
 Des mini-jeux pour deux joueurs face à face sur le même téléphone Android, sans connexion.
 Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 
+On peut aussi jouer seul contre le téléphone (10 jeux de plateau et de réflexion, trois niveaux), enchaîner
+un tournoi de cinq jeux, choisir prénoms, avatars et couleurs, et suivre l'historique des duels. L'application
+existe en français et en anglais ; elle suit la langue du téléphone. Tout reste sur le téléphone.
+
 | Jeu | But | Aide au niveau Enfant |
 | --- | --- | --- |
 | Ping-pong | 5 points | Grande raquette, balle plus lente vers l'enfant |

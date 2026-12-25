@@ -1,6 +1,6 @@
 // Déroulement commun aux jeux de plateau : tours, indices, coups à reprendre et fin de partie.
 import { W, COLORS, rounded } from '../engine.js';
-import { best } from './search.js';
+import { best, phoneMove } from './search.js';
 
 const BW = 130, BH = 50;
 
@@ -9,6 +9,7 @@ const BW = 130, BH = 50;
  * o.half : demi-hauteur du plateau    o.pick(état, point, ui) : coup choisi, ou null
  * o.draw(g, état, ui) : le plateau    o.info(état, p) : petit texte à côté du tour
  * o.pause : secondes pour regarder la position finale (1 par défaut)
+ * o.casual(état) : coups que le téléphone peut jouer par erreur (tous par défaut)
  * o.hints, o.undos, o.depth : aides du niveau Enfant
  */
 export function boardGame(m, o) {
@@ -16,7 +17,7 @@ export function boardGame(m, o) {
   const btnX = i => W / 2 + (i ? 8 : -8 - BW);
   // En duel inégal, l'enfant commence ; ensuite on alterne.
   const first = m.isChild(1) && !m.isChild(0) ? 1 : 0;
-  let s, past, aids, endT, ui, rest = 0;
+  let s, past, aids, endT, ui, rest = 0, think = 0;
 
   function aid(i) {
     const p = s.turn, a = aids[p];
@@ -34,16 +35,26 @@ export function boardGame(m, o) {
     }
   }
 
+  function play(mv) {
+    past.push(s);
+    s = G.play(s, mv);
+    rest = 0.2; // un double appui ne joue pas à la place de l'autre
+    think = 0;
+    ui = { hint: null, selected: null, last: mv };
+    m.sfx('drop'); m.buzz(15);
+    if (G.winner(s) !== undefined) { endT = o.pause ?? 1; m.sfx('clear'); }
+  }
+
   return {
     get state() { return s; }, // lu par les tests
     start(round) {
       s = o.init(round, (first + round) % 2);
-      past = []; endT = rest = 0;
+      past = []; endT = rest = think = 0;
       aids = [0, 1].map(() => ({ hints: o.hints, undos: o.undos }));
       ui = { hint: null, selected: null, last: null };
     },
     down(_, pt) {
-      if (endT || rest > 0) return;
+      if (endT || rest > 0 || (m.bot && s.turn === 1)) return;
       if (m.isChild(s.turn)) {
         const q = m.toSide(s.turn, pt);
         const i = [0, 1].find(n => q.x >= btnX(n) && q.x <= btnX(n) + BW && q.y >= y && q.y <= y + BH);
@@ -51,15 +62,12 @@ export function boardGame(m, o) {
       }
       const mv = o.pick(s, pt, ui);
       if (mv === null || mv === undefined) return;
-      past.push(s);
-      s = G.play(s, mv);
-      rest = 0.2; // un double appui ne joue pas à la place de l'autre
-      ui = { hint: null, selected: null, last: mv };
-      m.sfx('drop'); m.buzz(15);
-      if (G.winner(s) !== undefined) { endT = o.pause ?? 1; m.sfx('clear'); }
+      play(mv);
     },
     update(dt) {
       rest -= dt;
+      // Le téléphone laisse le temps de voir son coup précédent et le tien.
+      if (m.bot && !endT && s.turn === 1 && (think += dt) > 0.7) play(phoneMove(G, s, m.bot, o.depth, { casual: o.casual }));
       if (endT && (endT -= dt) <= 0) {
         endT = 0.01;
         const w = G.winner(s);
@@ -69,9 +77,9 @@ export function boardGame(m, o) {
     },
     draw(g) {
       o.draw(g, s, ui);
-      for (const p of [0, 1]) m.side(p, () => {
+      for (const p of m.seats) m.side(p, () => {
         const mine = p === s.turn && !endT, info = o.info?.(s, p) ?? '';
-        if (m.phase === 'play') m.text((mine ? 'À toi !' : endT ? '' : 'Patiente…') + (info && `  ${info}`), W / 2, o.half + 34, mine ? 30 : 22, mine ? COLORS.fg[p] : COLORS.grey);
+        if (m.phase === 'play') m.text((mine ? 'À toi !' : endT ? '' : m.bot ? 'Je réfléchis…' : 'Patiente…') + (info && `  ${info}`), W / 2, o.half + 34, mine ? 30 : 22, mine ? COLORS.fg[p] : COLORS.grey);
         if (!m.isChild(p)) return;
         const a = aids[p];
         [[`Indice ×${a.hints}`, a.hints > 0 && ui.hint === null], [`Reprendre ×${a.undos}`, a.undos > 0 && past.some(q => q.turn === p)]].forEach(([t, ok], i) => {

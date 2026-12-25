@@ -18,13 +18,13 @@ const SHAPES = {
 const paths = {};
 const path = d => (paths[d] ??= new Path2D(d));
 
-/** Une pièce, tournée vers son joueur. */
-function piece(g, q, x, y, size = 0.38) {
+/** Une pièce, tournée vers son joueur, sauf contre le téléphone. */
+function piece(g, q, x, y, flip, size = 0.38) {
   const p = owner(q), [body, touch] = SHAPES[type(q)];
   const put = (dy, a, b) => {
     g.save();
     g.translate(x, y + dy); g.scale(size, size);
-    if (p) g.rotate(Math.PI);
+    if (p && flip) g.rotate(Math.PI);
     g.fillStyle = a; g.fill(path(body)); g.fill(path(BASE));
     if (touch) { g.fillStyle = b; g.fill(path(touch)); }
     g.restore();
@@ -82,7 +82,7 @@ export default {
         }
         const targets = new Set(G.moves(s).filter(q => q.from === ui.selected).map(q => q.to));
         for (const i of targets) if (s.b[i]) rounded(g, ...corner(i).map(v => v + 1), CELL - 2, CELL - 2, 10, COLORS.hint);
-        s.b.forEach((q, i) => { if (q) piece(g, q, ...xy(i)); });
+        s.b.forEach((q, i) => { if (q) piece(g, q, ...xy(i), !m.bot); });
         for (const i of targets) if (!s.b[i]) disc(g, ...xy(i), 7, COLORS.accent);
         for (const p of [0, 1]) if (m.isChild(p)) for (const i of G.danger(s, p)) {
           const [x, y] = xy(i), d = p ? -1 : 1;
@@ -97,7 +97,7 @@ export default {
         const list = choices(s, ui), [x, y] = corner(Math.min(...list.map(q => q.i)));
         rounded(g, x - 5, y - 5, CELL + 10, CELL * 4 + 10, 12, COLORS.accent);
         rounded(g, x - 2, y - 2, CELL + 4, CELL * 4 + 4, 10, COLORS.board);
-        for (const { mv, i } of list) piece(g, mv.promo + 8 * s.turn, ...xy(i));
+        for (const { mv, i } of list) piece(g, mv.promo + 8 * s.turn, ...xy(i), !m.bot);
       },
     });
   },

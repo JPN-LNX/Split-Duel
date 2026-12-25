@@ -1,4 +1,5 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
+import { SLIPS } from './search.js';
 import { COLS, ROWS, emptyBoard, canPlay, isFull, lineFrom, bestMove } from './align-logic.js';
 
 const CELL = 44, R = 18, HINTS = 3, UNDOS = 2;
@@ -15,7 +16,7 @@ export default {
     const btnX = i => W / 2 + (i ? 8 : -8 - BTN.w);
     // En duel inégal, l'enfant commence ; ensuite on alterne.
     const first = m.isChild(1) && !m.isChild(0) ? 1 : 0;
-    let board, turn, history, fall, line, hint, aids, endT;
+    let board, turn, history, fall, line, hint, aids, endT, think;
 
     const at = (c, r) => [x0 + (c + 0.5) * CELL, y0 + (ROWS - r - 0.5) * CELL];
 
@@ -29,12 +30,12 @@ export default {
 
     return {
       start(round) {
-        board = emptyBoard(); history = []; fall = line = hint = null; endT = 0;
+        board = emptyBoard(); history = []; fall = line = hint = null; endT = think = 0;
         turn = (first + round) % 2;
         aids = [0, 1].map(() => ({ hints: HINTS, undos: UNDOS }));
       },
       down(_, pt) {
-        if (fall || line || endT) return;
+        if (fall || line || endT || (m.bot && turn === 1)) return;
         // Seul le joueur dont c'est le tour peut utiliser ses aides.
         if (m.isChild(turn)) {
           const q = m.toSide(turn, pt);
@@ -52,6 +53,11 @@ export default {
         drop(Math.floor((pt.x - x0) / CELL));
       },
       update(dt) {
+        if (m.bot && turn === 1 && !fall && !line && !endT && (think += dt) > 0.6) {
+          think = 0;
+          const free = Array.from({ length: COLS }, (_, c) => c).filter(c => canPlay(board, c));
+          drop(Math.random() < SLIPS[m.bot] ? free[Math.floor(Math.random() * free.length)] : bestMove(board, turn, { easy: 1, medium: 3, hard: 6 }[m.bot]));
+        }
         if (fall) {
           fall.v += 2600 * dt; fall.y += fall.v * dt;
           if (fall.y >= at(fall.c, fall.r)[1]) {
@@ -75,9 +81,9 @@ export default {
         }
         if (fall) disc(g, at(fall.c, 0)[0], fall.y, R, COLORS.fg[turn]);
         if (line) for (const [c, r] of line) disc(g, ...at(c, r), R * 0.45, COLORS.accent);
-        for (const p of [0, 1]) m.side(p, () => {
+        for (const p of m.seats) m.side(p, () => {
           const mine = p === turn && !line;
-          if (m.phase === 'play') m.text(mine ? 'À toi !' : 'Patiente…', W / 2, bh / 2 + 34, mine ? 32 : 22, mine ? COLORS.fg[p] : COLORS.grey);
+          if (m.phase === 'play') m.text(mine ? 'À toi !' : m.bot ? 'Je réfléchis…' : 'Patiente…', W / 2, bh / 2 + 34, mine ? 32 : 22, mine ? COLORS.fg[p] : COLORS.grey);
           if (!m.isChild(p)) return;
           const a = aids[p];
           [[`Indice ×${a.hints}`, a.hints > 0 && hint === null], [`Reprendre ×${a.undos}`, a.undos > 0 && history.length >= 2]].forEach(([s, ok], i) => {

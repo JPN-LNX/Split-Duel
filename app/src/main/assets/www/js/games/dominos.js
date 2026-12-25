@@ -32,7 +32,7 @@ export default {
     const H = m.h / 2, top = H - ZONE, band = top - 21, tall = 2 * (band - 21);
     const first = m.isChild(1) && !m.isChild(0) ? 1 : 0;
     const counts = [0, 1].map(p => (m.isChild(p) ? FEW : HAND));
-    let s, fingers, place, passT, endT;
+    let s, fingers, place, passT, endT, think;
 
     /** Places des dominos en main, dans le repère du joueur. */
     function slots(n) {
@@ -75,7 +75,7 @@ export default {
       get state() { return s; }, // lu par les tests
       start(round) {
         s = new Table(Math.random, (first + round) % 2, counts);
-        fingers = new Map(); endT = 0;
+        fingers = new Map(); endT = think = 0;
         relay();
       },
       down(p, pt) {
@@ -102,6 +102,14 @@ export default {
           return;
         }
         if (s.winner() !== undefined) { endT = 2.2; m.sfx('clear'); return; }
+        if (m.bot && s.turn === 1 && !s.mustPass() && (think += dt) > 0.9) {
+          think = 0;
+          if (s.mustDraw()) { s.draw(); m.sfx('drop'); return; }
+          const { tile: t, side } = s.pick(m.bot);
+          s.play(t, side); relay();
+          m.sfx('drop'); m.buzz(15);
+          return;
+        }
         if (s.mustPass() && (passT -= dt) <= 0) { s.pass(); passT = 1.4; m.sfx('bump'); }
       },
       draw(g) {
@@ -116,10 +124,10 @@ export default {
         for (const p of [0, 1]) m.side(p, () => {
           const mine = p === s.turn && !over, hand = s.hands[p];
           // Dès qu'un domino est pris, le reste de la main se cache de nouveau.
-          const seen = over || (m.phase === 'play' && f?.p !== p && [...fingers.values()].some(q => q.p === p));
-          if (m.phase !== 'countdown') {
+          const seen = over || (m.bot && !p) || (m.phase === 'play' && f?.p !== p && [...fingers.values()].some(q => q.p === p));
+          if (m.phase !== 'countdown' && m.seats.includes(p)) {
             const need = mine && s.mustDraw();
-            const say = over ? `${points(hand)} point${points(hand) > 1 ? 's' : ''} en main` : !mine ? 'Patiente…' : s.mustPass() ? 'Tu passes' : need ? 'Rien à poser' : 'À toi !';
+            const say = over ? `${points(hand)} point${points(hand) > 1 ? 's' : ''} en main` : !mine ? (m.bot ? 'Je réfléchis…' : 'Patiente…') : s.mustPass() ? 'Tu passes' : need ? 'Rien à poser' : 'À toi !';
             m.text(say, need ? 122 : W / 2, band, mine ? 25 : 20, mine ? COLORS.fg[p] : COLORS.grey);
             if (need) {
               rounded(g, W - LEFT - BW, band - BH / 2, BW, BH, 12, COLORS.fg[p]);

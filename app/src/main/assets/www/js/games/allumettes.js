@@ -37,7 +37,7 @@ export default {
           g.restore();
         }
         if (m.phase !== 'play') return;
-        for (const p of [0, 1]) m.side(p, () => {
+        for (const p of m.seats) m.side(p, () => {
           const mine = s.turn === p && s.n > 0;
           for (const n of [1, 2, 3]) {
             const hint = mine && ui.hint === n, x = btnX(n) + BW / 2;
