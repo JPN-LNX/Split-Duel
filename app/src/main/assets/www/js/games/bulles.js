@@ -1,4 +1,5 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
+import { mark } from './marks.js';
 import { COLS, R, ROW, Sheet } from './bulles-logic.js';
 
 const X = (W - COLS * 2 * R) / 2, TOP = 8, FLY = 950, COST = 8;
@@ -6,12 +7,7 @@ const X = (W - COLS * 2 * R) / 2, TOP = 8, FLY = 950, COST = 8;
 /** Bulle avec un signe par couleur, pour les distinguer sans les couleurs. */
 function bubble(g, x, y, r, k) {
   disc(g, x, y, r, COLORS.tones[k]);
-  const c = COLORS.bg[0], u = r / R;
-  if (k === 0) disc(g, x, y, 5 * u, c);
-  if (k === 1) rounded(g, x - 7 * u, y - 2 * u, 14 * u, 4 * u, 2 * u, c);
-  if (k === 2) { rounded(g, x - 6 * u, y - 2 * u, 12 * u, 4 * u, 2 * u, c); rounded(g, x - 2 * u, y - 6 * u, 4 * u, 12 * u, 2 * u, c); }
-  if (k === 3) { g.strokeStyle = c; g.lineWidth = 3 * u; g.beginPath(); g.arc(x, y, 6 * u, 0, 7); g.stroke(); }
-  if (k === 4) { disc(g, x - 5 * u, y, 2.6 * u, c); disc(g, x + 5 * u, y, 2.6 * u, c); }
+  mark(g, x, y, r / R, k, COLORS.bg[0]);
 }
 
 export default {

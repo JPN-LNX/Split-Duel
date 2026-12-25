@@ -24,14 +24,17 @@ Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 | Bulles | 2 manches | 4 couleurs au lieu de 5, visée plus longue, deux fois moins de bulles reçues |
 | Flipper | 5 points | Longues battes, bille plus lente, un filet par point |
 | Chevaliers volants | 5 points | Tombe moins vite, gagne le choc à hauteur égale |
+| Tir à la corde | 3 manches | Chaque appui tire presque deux fois plus fort |
 | Morpion | 3 manches | 2 indices, 1 coup à reprendre |
 | Points et carrés | 1 partie | 3 carrés d'avance, indices, coups à reprendre |
 | Dames | 1 partie | 3 pions de moins pour l'adulte, indices, coups à reprendre |
 | Échecs | 1 partie | L'adulte joue sans sa dame, pièces en danger signalées, indices, coups à reprendre |
 | Reversi | 1 partie | 2 coins offerts, indices, coups à reprendre |
 | Murs | 2 manches | 3 murs de plus, chemin montré, indices, coups à reprendre |
+| Bataille de territoires | 2 manches | Territoire de départ plus grand, indices, coups à reprendre |
 | Allumettes | 3 manches | Nombre de départ favorable, indices, coups à reprendre |
 | Dominos | 2 manches | 4 dominos au départ au lieu de 7, dominos jouables marqués |
+| Pierre, feuille, ciseaux | 2 manches | 6 cœurs au lieu de 4, un bouclier dès le départ |
 | Calcul rapide | 2 manches de 8 réponses | Petites additions et soustractions |
 
 ## Technique
