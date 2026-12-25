@@ -129,7 +129,7 @@ button:active{opacity:.75}
 .alone .round{top:12px}
 /* Petits téléphones : les règles de trois lignes doivent tenir dans une moitié d'écran. */
 .half>*{flex:none}
-@media(max-height:870px){
+@media(max-height:905px){
   .half{padding:12px 16px 10px;gap:7px}
   .half h2{font-size:28px}
   .half p{font-size:14.5px;line-height:1.25;max-width:23em;min-height:2.5em}
