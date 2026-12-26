@@ -10,7 +10,7 @@ export default {
     const finger = [null, null];
     let s, done;
     return {
-      get state() { return s; }, // lu par les tests
+      get state() { return s; }, // lu par le téléphone (bots.js) et les tests
       start() { s = new Wall(W, m.h, [m.isChild(0), m.isChild(1)], Math.random); done = false; },
       down(p, pt) { finger[p] = pt.id; s.move(p, pt.x); },
       move(p, pt) { if (finger[p] === pt.id) s.move(p, pt.x); },

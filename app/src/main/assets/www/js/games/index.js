@@ -41,6 +41,3 @@ export const GAMES = [
 const BOARD = ['align', 'dames', 'echecs', 'reversi', 'murs', 'dominos'];
 const MIND = ['blocks', 'morpion', 'carres', 'territoires', 'allumettes', 'chifoumi', 'calcul'];
 export const category = g => (BOARD.includes(g.id) ? 'plateau' : MIND.includes(g.id) ? 'reflexion' : 'action');
-/** Jeux où le téléphone sait jouer à la place du deuxième joueur. */
-const SOLO = ['align', 'morpion', 'carres', 'dames', 'echecs', 'reversi', 'murs', 'territoires', 'allumettes', 'dominos'];
-export const canSolo = g => SOLO.includes(g.id);

@@ -45,7 +45,7 @@ export default {
       e.due += (hit.length - 3 + (o.sheet.grid.length ? 0 : COST)) * (m.isChild(e.p) ? 0.5 : 1);
     }
     return {
-      get state() { return { s, gun, x: X, top: TOP }; }, // lu par les tests
+      get state() { return { s, gun, x: X, top: TOP }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         over = false;
         s = [0, 1].map(p => {

@@ -38,6 +38,7 @@ export default {
     }
 
     return {
+      get state() { return { run, course, height }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         course = makeCourse((Math.random() * 2 ** 31) | 0, height);
         run = [0, 1].map(p => makeRunner(m.isChild(p) ? 3 : 1, m.isChild(p) ? 0.76 : 1));

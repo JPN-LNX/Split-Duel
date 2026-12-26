@@ -55,6 +55,7 @@ export default {
     }
 
     return {
+      get state() { return { mallets, puck, reach: mr }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         mallets = [0, 1].map(p => ({ x: cx, y: p ? 110 : h - 110, vx: 0, vy: 0, goal: null }));
         puck = { x: cx, y: h / 2 + (serve === null ? 0 : serve ? -70 : 70), vx: 0, vy: 0 };

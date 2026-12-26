@@ -66,6 +66,8 @@ export default {
     const block = (g, p, x, y, s, c) => rounded(g, x + 1, y + 1, s - 2, s - 2, s * 0.14, tint(p, c));
 
     return {
+      // Lu par le téléphone (bots.js) et les tests ; pad : centre d'un bouton, dans le repère du joueur.
+      get state() { return { boards, pad: act => { const b = PADS.find(o => o.act === act); return { x: b.x + sw / 2, y: b.y + bhBtn / 2 }; } }; },
       start() {
         const seed = (Math.random() * 2 ** 31) | 0;
         boards = [new Board(seed), new Board(seed)];

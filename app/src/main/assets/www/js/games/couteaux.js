@@ -1,7 +1,7 @@
 import { W, COLORS, disc, rounded } from '../engine.js';
 
 const R = 78, FLY = 1700, LEN = 58;
-const gapOf = (a, b) => Math.abs(((a - b + Math.PI * 3) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI);
+export const gapOf = (a, b) => Math.abs(((a - b + Math.PI * 3) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI);
 
 const knifeIcon = (f, a) => `<g transform="rotate(${a})"><path d="M-5-34V-44H5V-34L0-22z" fill="${f}"/><rect x="-6" y="-60" width="12" height="18" rx="4" fill="${f}"/></g>`;
 
@@ -39,6 +39,7 @@ export default {
     }
 
     return {
+      get state() { return { angle, spin, stuck, ready: [0, 1].map(p => fly[p] === null && cool[p] <= 0), flight: (reach - R + 14) / FLY }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         angle = 0; spin = 1.7; turnT = 2; stuck = []; lost = []; fly = [null, null]; cool = [0, 0];
         left = [0, 1].map(p => (m.isChild(p) ? 6 : 8));

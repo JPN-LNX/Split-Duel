@@ -17,10 +17,11 @@
    le score, la pause et la revanche sont gérés par `engine.js` et `main.js`.
 
 3. Le ranger dans une catégorie au bas de `js/games/index.js` (sans cela, il va dans Action).
-4. Ajouter son nom, ses règles et son aide en anglais dans `js/lang-en.js`, avec les textes affichés pendant la partie.
+4. Ajouter son nom, ses règles et son aide dans chaque `js/lang-*.js`, avec les textes affichés pendant la partie.
    Les textes passent par `m.text()` et `m.win()`, qui les traduisent ; `#` y remplace un nombre. Un test vérifie les règles.
-5. Pour jouer seul, ajouter le jeu à `SOLO` dans `js/games/index.js`. Un jeu fait avec `boardGame()` n'a rien d'autre à
-   prévoir ; sinon, jouer pour le joueur 1 quand `m.bot` vaut `easy`, `medium` ou `hard`, et n'écrire qu'aux joueurs de `m.seats`.
+5. Pour jouer seul contre le téléphone : un jeu fait avec `boardGame()` n'a rien d'autre à prévoir. Un jeu d'action
+   expose `state`, et son robot s'ajoute dans `js/bots.js`. Sinon, jouer pour le joueur 1 quand `m.bot` vaut `easy`,
+   `medium` ou `hard`. N'écrire qu'aux joueurs de `m.seats`.
 
 L'écran fait 400 unités de large et `m.h` de haut (640 à 900). Le joueur 0 est en bas, le joueur 1 en haut.
 

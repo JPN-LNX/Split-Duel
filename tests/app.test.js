@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../app/src/main/assets/www/js/engine.js';
-import { GAMES, canSolo, category } from '../app/src/main/assets/www/js/games/index.js';
+import { GAMES, category } from '../app/src/main/assets/www/js/games/index.js';
 import { SLIPS, phoneMove } from '../app/src/main/assets/www/js/games/search.js';
 import { HUES } from '../app/src/main/assets/www/js/theme.js';
-import { EN, EN_GAMES } from '../app/src/main/assets/www/js/lang-en.js';
-import { about, setLanguage, t } from '../app/src/main/assets/www/js/lang.js';
+import { GAME_WORDS, WORDS, about, setLanguage, t } from '../app/src/main/assets/www/js/lang.js';
 import { repair, SAFE } from '../app/src/main/assets/www/js/profile.js';
 import { PHONE, erase, ident, others, record, versus } from '../app/src/main/assets/www/js/duels.js';
 import { LENGTH, cupOver, cupScore, cupWinner, drawCup, swapGame } from '../app/src/main/assets/www/js/cup.js';
@@ -69,27 +68,33 @@ test('couleurs : lisibles, et les paires conseillées restent distinctes pour le
   }
 });
 
-test('langues : chaque jeu est traduit, avec les mêmes nombres', () => {
+test('langues : chaque texte et chaque jeu est traduit partout, avec les mêmes nombres', () => {
   const digits = s => (s.match(/\d+/g) ?? []).sort().join();
-  for (const g of GAMES) {
-    assert.equal(EN_GAMES[g.id]?.length, 3, g.id);
-    assert.equal(digits(EN_GAMES[g.id][1]), digits(g.rules), g.rules);
-    assert.equal(digits(EN_GAMES[g.id][2]), digits(g.childHelp), g.childHelp);
+  assert.deepEqual(Object.keys(WORDS), ['en', 'es', 'zh', 'hi', 'ar']);
+  for (const [l, words] of Object.entries(WORDS)) {
+    assert.deepEqual(Object.keys(words), Object.keys(WORDS.en), l);
+    for (const [fr, said] of Object.entries(words)) assert.ok(said && fr.split('#').length === said.split('#').length, `${l} ${fr}`);
+    assert.deepEqual(Object.keys(GAME_WORDS[l]).sort(), GAMES.map(g => g.id).sort(), l);
+    for (const g of GAMES) {
+      const said = GAME_WORDS[l][g.id];
+      assert.ok(said.length === 3 && said.every(Boolean), `${l} ${g.id}`);
+      assert.equal(digits(said[1]), digits(g.rules), `${l} ${said[1]}`);
+      assert.equal(digits(said[2]), digits(g.childHelp), `${l} ${said[2]}`);
+    }
   }
-  for (const [fr, en] of Object.entries(EN)) assert.equal(fr.split('#').length, en.split('#').length, fr);
   setLanguage('en');
   assert.equal(t('À toi !  3 murs'), 'Your turn!  3 walls');
   assert.equal(t('3 + 4'), '3 + 4');
-  assert.equal(about(GAMES[0]).rules, EN_GAMES[GAMES[0].id][1]);
+  assert.equal(about(GAMES[0]).rules, GAME_WORDS.en[GAMES[0].id][1]);
   setLanguage('fr');
   assert.equal(t('À toi !'), 'À toi !');
 });
 
-test('catégories : chacune a des jeux, et tous les jeux de plateau se jouent seul', () => {
+test('catégories : chacune a des jeux, et aucune n’est presque vide', () => {
   const n = {};
   for (const g of GAMES) n[category(g)] = (n[category(g)] ?? 0) + 1;
   assert.deepEqual(Object.keys(n).sort(), ['action', 'plateau', 'reflexion']);
-  assert.ok(GAMES.filter(g => category(g) === 'plateau').every(canSolo));
+  assert.ok(Object.values(n).every(v => v >= 5));
 });
 
 const RULES = {

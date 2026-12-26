@@ -1,5 +1,5 @@
 // Anglais. # remplace un nombre (voir lang.js).
-export const EN = {
+export const UI = {
   // Menu et réglages
   'À deux': 'Two players', 'Seul': 'Solo', 'Tous': 'All', 'Action': 'Action', 'Plateau': 'Board', 'Réflexion': 'Brain',
   'Jeux': 'Games', 'Tournoi': 'Cup', 'Duels': 'Duels', 'Réglages': 'Settings',
@@ -40,10 +40,15 @@ export const EN = {
   'Tape vite !': 'Tap fast!',
   'Choisis !': 'Choose!', 'C’est choisi': 'Chosen', 'Double !': 'Double!', 'Bien joué !': 'Well played!', 'Bloqué !': 'Blocked!',
   '−# cœur': '−# heart', '−# cœurs': '−# hearts', 'Bouclier': 'Shield', 'Bouclier !': 'Shield!', 'Soin +#': 'Heal +#', 'Double': 'Double',
+  // Visite de bienvenue
+  'Un téléphone, deux joueurs': 'One phone, two players', 'Pose-le à plat entre vous. Chacun joue dans sa moitié.': 'Lay it flat between you. Each player has one half.',
+  'À chacun son niveau': 'A level for each of you', 'Adulte ou Enfant : l’aide va à l’enfant, et la partie reste serrée. Personne avec toi ? Joue contre le téléphone.': 'Adult or Child: the child gets help, and the game stays close. Nobody with you? Play against the phone.',
+  'Partie après partie': 'Game after game', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'Play # games in a row in a cup. Your duels are kept. Names and colours are in Settings.',
+  'Suivant': 'Next', 'Passer': 'Skip', 'C’est parti !': 'Let’s go!', 'Revoir la visite': 'Show the welcome tour', 'Bienvenue': 'Welcome',
 };
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
-export const EN_GAMES = {
+export const GAMES = {
   pong: ['Ping-pong', 'Slide your finger to hit the ball back. First to 5 points.', 'Child: a big paddle, and the ball comes in slower.'],
   hockey: ['Air hockey', 'Push the puck into the other goal. First to 5 goals.', 'Child: a big mallet, and a smaller goal to defend.'],
   sumo: ['Sumo', 'Slide to move, tap quickly to charge. Push the other one out of the ring!', 'Child: your sumo is heavier, so harder to push.'],

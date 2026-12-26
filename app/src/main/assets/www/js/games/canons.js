@@ -26,6 +26,7 @@ export default {
       m.sfx('bump'); m.buzz(25);
     }
     return {
+      get state() { return { x, y, load, power: (full * 1.15) / PULL, at: (p, t) => W / 2 + Math.sin(phase[p] + rate[p] * t) * 130, flight: FLIGHT }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         phase = [Math.random() * 6, Math.random() * 6]; rate = [0, 1].map(() => 0.5 + Math.random() * 0.35);
         x = phase.map(a => W / 2 + Math.sin(a) * 130);

@@ -47,7 +47,7 @@ export default {
     }
 
     return {
-      get state() { return { fight: s, picks, shown, clock }; }, // lu par les tests
+      get state() { return { fight: s, picks, shown, clock, sign: k => ({ x: btnX(k) + BW / 2, y: signY + BH / 2 }), power: k => ({ x: btnX(k) + BW / 2, y: powerY + PH / 2 }) }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         s = new Fight([0, 1].map(p => m.isChild(p)));
         picks = [null, null]; shown = null; clock = THINK; endT = 0; beep = 0;

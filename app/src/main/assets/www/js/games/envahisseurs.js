@@ -37,7 +37,7 @@ export default {
       for (const f of o.foes) if (!f.dive) f.y = Math.max(50, f.y - 46);
     }
     return {
-      get state() { return s; }, // lu par les tests
+      get state() { return s; }, // lu par le téléphone (bots.js) et les tests
       start() {
         time = 0; over = false;
         s = [0, 1].map(p => ({ p, x: W / 2, finger: null, foes: [], shots: [], bolts: [], load: 0.4, lives: m.isChild(p) ? 4 : 3, safe: 0, kills: 0, late: [] }));

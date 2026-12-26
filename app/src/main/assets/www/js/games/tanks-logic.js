@@ -14,16 +14,17 @@ export function makeMaze(rows, rnd, density = 0.36) {
   }
 }
 
-export function reachable({ rows, right, below }) {
+/** Cases voisines sans mur entre elles. */
+export function exits({ rows, right, below }, i) {
+  const r = Math.floor(i / COLS), c = i % COLS;
+  return [
+    c < COLS - 1 && !right[r][c] && i + 1, c > 0 && !right[r][c - 1] && i - 1,
+    r < rows - 1 && !below[r][c] && i + COLS, r > 0 && !below[r - 1][c] && i - COLS,
+  ].filter(j => j !== false);
+}
+export function reachable(maze) {
   const seen = new Set([0]), todo = [0];
-  while (todo.length) {
-    const i = todo.pop(), r = Math.floor(i / COLS), c = i % COLS;
-    const go = [
-      c < COLS - 1 && !right[r][c] && i + 1, c > 0 && !right[r][c - 1] && i - 1,
-      r < rows - 1 && !below[r][c] && i + COLS, r > 0 && !below[r - 1][c] && i - COLS,
-    ];
-    for (const j of go) if (j !== false && !seen.has(j)) { seen.add(j); todo.push(j); }
-  }
+  while (todo.length) for (const j of exits(maze, todo.pop())) if (!seen.has(j)) { seen.add(j); todo.push(j); }
   return seen.size;
 }
 

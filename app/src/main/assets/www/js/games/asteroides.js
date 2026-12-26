@@ -38,7 +38,7 @@ export default {
       m.burst(o.x, o.y, COLORS.fg[p], 18); m.sfx('hurt'); m.buzz(70);
     }
     return {
-      get state() { return { ships, rocks, shots }; }, // lu par les tests
+      get state() { return { ships, rocks, shots }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         rocks = []; shots = []; sticks = [null, null]; time = 0; spawn = 6; over = false;
         ships = [0, 1].map(p => ({ x: W / 2, y: m.h * (p ? 0.25 : 0.75), vx: 0, vy: 0, a: p ? Math.PI / 2 : -Math.PI / 2, cool: 0, safe: 1.5, push: false, lives: m.isChild(p) ? 4 : 3 }));

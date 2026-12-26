@@ -15,6 +15,7 @@ export default {
     const stay = p => (m.isChild(p) ? 1.6 : Math.max(0.6, 0.95 - time * 0.006));
 
     return {
+      get state() { return { s, at }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         const seed = (Math.random() * 2 ** 31) | 0;
         time = 0;

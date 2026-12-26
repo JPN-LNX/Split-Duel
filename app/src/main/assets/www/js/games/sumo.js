@@ -26,6 +26,7 @@ export default {
 
     return {
       get fighters() { return s; }, // lu par les tests
+      get state() { return { s, cx, cy, ring }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         ring = 155; time = 0; fallen = null; sticks = [null, null];
         s = [0, 1].map(p => ({ x: cx, y: cy + (p ? -85 : 85), vx: 0, vy: 0, cool: 0, look: p ? Math.PI / 2 : -Math.PI / 2, size: 1 }));

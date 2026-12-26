@@ -27,7 +27,7 @@ export default {
     }
 
     return {
-      get state() { return { pos, time }; }, // lu par les tests
+      get state() { return { pos, time }; }, // lu par le téléphone (bots.js) et les tests
       start() { pos = v = time = 0; last = [-1, -1]; kick = [0, 0]; endT = 0; winner = null; },
       down(p) {
         // Une main posée à plat ne compte pas pour cinq appuis.

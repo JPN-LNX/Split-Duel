@@ -22,10 +22,12 @@ export function seeded(seed) {
   };
 }
 
+const ARABIC = /[\u0600-\u06ff]/; // les calculs et les scores restent de gauche à droite
+
 export class Match {
-  /** @param {{canvas:HTMLCanvasElement, game:object, levels:string[], audio:object, bot?:string, onEnd:Function}} o
+  /** @param {{canvas:HTMLCanvasElement, game:object, levels:string[], audio:object, bot?:string, pilot?:Function, onEnd:Function}} o
    *  bot : niveau du téléphone (easy, medium, hard), qui joue alors à la place du joueur 1. */
-  constructor({ canvas, game, levels, audio, bot = null, onEnd }) {
+  constructor({ canvas, game, levels, audio, bot = null, pilot = null, onEnd }) {
     Object.assign(this, { canvas, def: game, levels, audio, bot, onEnd });
     this.seats = bot ? [0] : [0, 1]; // joueurs à qui l'on écrit
     this.g = canvas.getContext('2d');
@@ -39,6 +41,7 @@ export class Match {
     this.h = clamp((W * this.cssH) / this.cssW, 640, 900);
     this.measure();
     this.game = game.create(this);
+    this.pilot = pilot?.(this, this.game) ?? null; // le téléphone aux jeux d'action (bots.js)
     this.beginRound(3);
 
     this.listeners = [
@@ -86,7 +89,7 @@ export class Match {
     e.preventDefault();
     try { this.canvas.setPointerCapture(e.pointerId); } catch { /* doigt déjà levé */ }
     const pt = this.point2d(e);
-    pt.player = pt.y > this.h / 2 ? 0 : 1;
+    pt.player = this.bot || pt.y > this.h / 2 ? 0 : 1; // seul, tout l'écran est à toi
     this.pointers.set(pt.id, pt);
     if (this.phase === 'play' && !this.paused) this.game.down?.(pt.player, pt);
   }
@@ -114,6 +117,7 @@ export class Match {
 
   // --- Manches
   beginRound(seconds) {
+    this.pilot?.reset();
     this.game.start(this.round);
     this.phase = 'countdown';
     this.timer = seconds;
@@ -135,7 +139,7 @@ export class Match {
   }
 
   sfx(name) { this.audio.play(name); }
-  buzz(ms) { this.audio.buzz(ms); }
+  buzz(ms) { if (!this.quiet) this.audio.buzz(ms); }
 
   burst(x, y, color, n = 14, speed = 220) {
     for (let i = 0; i < n; i++) {
@@ -147,7 +151,12 @@ export class Match {
   step(dt) {
     for (const q of this.particles) { q.x += q.vx * dt; q.y += q.vy * dt; q.t -= dt; }
     this.particles = this.particles.filter(q => q.t > 0);
-    if (this.phase === 'play') return this.game.update(dt);
+    if (this.phase === 'play') {
+      this.quiet = true; // les gestes du téléphone ne font pas vibrer
+      this.pilot?.step(dt);
+      this.quiet = false;
+      return this.phase === 'play' && this.game.update(dt);
+    }
     this.timer -= dt;
     if (this.phase === 'countdown') {
       const n = Math.ceil(this.timer);
@@ -185,7 +194,9 @@ export class Match {
     g.save();
     g.translate(p ? W : 0, this.h / 2);
     if (p) g.rotate(Math.PI);
+    this.facing = p;
     fn(g);
+    this.facing = 0;
     g.restore();
   }
   toSide(p, pt) {
@@ -198,7 +209,14 @@ export class Match {
     g.textAlign = align;
     g.textBaseline = 'middle';
     g.fillStyle = color;
-    g.fillText(t(s), x, y);
+    s = t(s);
+    g.direction = ARABIC.test(s) ? 'rtl' : 'ltr';
+    if (align === 'center') this.squeeze(s, size, 2 * Math.min(x, W - x) - 4);
+    // Le côté du téléphone s'écrit à l'endroit : personne n'est assis en face.
+    if (this.bot && this.facing === 1) {
+      if (align !== 'center') g.textAlign = align === 'left' ? 'right' : 'left';
+      g.save(); g.translate(x, y); g.rotate(Math.PI); g.fillText(s, 0, 0); g.restore();
+    } else g.fillText(s, x, y);
   }
 
   field() {
@@ -240,10 +258,19 @@ export class Match {
     g.restore();
   }
 
+  /** Rétrécit un texte trop long pour la place : les langues n'ont pas toutes la même longueur. */
+  squeeze(s, size, room) {
+    if (s.length < 4) return;
+    const wide = this.g.measureText(s).width;
+    if (wide > room) this.g.font = `800 ${(size * room) / wide}px ${FONT}`;
+  }
+
   label(p, s, size) {
     const g = this.g, y = this.h / 4;
     s = t(s);
+    g.direction = ARABIC.test(s) ? 'rtl' : 'ltr';
     g.font = `800 ${size}px ${FONT}`;
+    this.squeeze(s, size, W - 24);
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.lineJoin = 'round'; g.lineWidth = 16; g.strokeStyle = COLORS.bg[p];
     g.strokeText(s, W / 2, y);

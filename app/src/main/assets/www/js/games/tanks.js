@@ -11,7 +11,7 @@ export default {
   icon: (f, b, a) => `<rect x="-52" y="14" width="80" height="28" rx="14" fill="${f}"/><circle cx="-37" cy="28" r="6" fill="${b}"/><circle cx="-12" cy="28" r="6" fill="${b}"/><circle cx="13" cy="28" r="6" fill="${b}"/><path d="M-46 9L-38-6H16L23 9z" fill="${f}"/><path d="M-28-11a16 16 0 0 1 32 0z" fill="${f}"/><rect x="-6" y="-24" width="40" height="9" rx="3" fill="${f}" transform="rotate(-12 -6 -20)"/><circle cx="50" cy="-34" r="8" fill="${a}"/>`,
   create(m) {
     const top = 12, ah = m.h - 24, rows = Math.round(ah / 84);
-    let maze, tanks, shots, sticks, time;
+    let grid, maze, tanks, shots, sticks, time;
     const blocked = (x, y, r) => maze.some(k => touches(k, x, y, r));
 
     function fire(p) {
@@ -31,8 +31,10 @@ export default {
 
     return {
       get tanks() { return tanks; }, // lu par les tests
+      get state() { return { tanks, shots, grid, rows, blocked, cell: i => ({ x: X + ((i % COLS) + 0.5) * AW / COLS, y: top + (Math.floor(i / COLS) + 0.5) * ah / rows }), near: o => Math.min(rows - 1, Math.max(0, Math.floor((o.y - top) / ah * rows))) * COLS + Math.min(COLS - 1, Math.max(0, Math.floor((o.x - X) / AW * COLS))) }; }, // lu par le téléphone (bots.js) et les tests
       start() {
-        maze = walls(makeMaze(rows, Math.random), X, top, AW, ah, WALL);
+        grid = makeMaze(rows, Math.random);
+        maze = walls(grid, X, top, AW, ah, WALL);
         const cw = AW / COLS, ch = ah / rows, c = Math.random() < 0.5 ? 0.5 : COLS - 0.5;
         tanks = [0, 1].map(p => ({
           x: X + (p ? COLS - c : c) * cw, y: top + (p ? 0.5 : rows - 0.5) * ch,

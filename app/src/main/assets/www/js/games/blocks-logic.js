@@ -14,7 +14,7 @@ const SHAPES = [
 ];
 
 const cellsOf = rows => rows.flatMap((s, y) => [...s].flatMap((c, x) => (c === '1' ? [[x, y]] : [])));
-const turn = cells => {
+export const turn = cells => {
   const h = Math.max(...cells.map(c => c[1]));
   return cells.map(([x, y]) => [h - y, x]);
 };

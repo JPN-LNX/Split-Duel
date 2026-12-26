@@ -34,6 +34,14 @@ export class Sheet {
     }
     return todo;
   }
+  /** Taille du groupe qu'une bulle de cette couleur formerait en (c, r). */
+  wouldPop(c, r, color) {
+    const row = this.grid[r], old = row?.[c];
+    (this.grid[r] ??= [])[c] = color;
+    const n = this.group(c, r, true).length;
+    if (row) row[c] = old ?? -1; else this.grid.length = r;
+    return n;
+  }
   /** Case libre la plus proche du point, contre une autre bulle ou le haut. */
   slot(x, y) {
     let best = null, dist = Infinity;

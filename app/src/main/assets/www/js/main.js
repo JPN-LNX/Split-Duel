@@ -2,9 +2,10 @@ import { Match } from './engine.js';
 import { audio } from './audio.js';
 import { onTap } from './tap.js';
 import { COLORS, FONT, HUES, useNight } from './theme.js';
-import { GAMES, canSolo, category } from './games/index.js';
+import { GAMES, category } from './games/index.js';
+import { hasBot, pilot } from './bots.js';
 import { store } from './store.js';
-import { about, language, setLanguage, t } from './lang.js';
+import { LANGS, about, language, rtl, setLanguage, t } from './lang.js';
 import { AVATARS, SAFE, face, players, savePlayers } from './profile.js';
 import { PHONE, erase, ident, others, record, versus } from './duels.js';
 import { cupOver, cupScore, cupWinner, drawCup, swapGame } from './cup.js';
@@ -34,7 +35,7 @@ const seats = (alone = solo) => [ident(players[0].name, 0), alone ? PHONE : iden
 const faceOf = (p, alone = solo) => face(p && alone ? 'robot' : players[p].face, 'currentColor', COLORS.board);
 
 // --- Écrans
-const TABS = ['menu', 'cup', 'duels', 'settings'], SCREENS = ['home', 'setup', 'result', 'paused'];
+const TABS = ['menu', 'cup', 'duels', 'settings'], SCREENS = ['home', 'setup', 'result', 'paused', 'welcome'];
 let tab = 'menu';
 function show(id) {
   for (const s of SCREENS) $(s).hidden = s !== id;
@@ -60,14 +61,12 @@ const leave = () => open(inCup ? 'cup' : 'menu');
 const icon = (g, [ink, spot]) => `<svg class="icon" viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(ink, COLORS.board, spot)}</svg>`;
 const STAR = '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2-5.6-3.1L6.4 20l1.2-6.2L3 9.5l6.3-.8z"/></svg>';
 const CATS = [['tous', 'Tous'], ['action', 'Action'], ['plateau', 'Plateau'], ['reflexion', 'Réflexion']];
-const shown = () => GAMES.filter(g => (!solo || canSolo(g)) && (filter === 'tous' || category(g) === filter));
+const shown = () => GAMES.filter(g => (filter === 'tous' || category(g) === filter));
 
 function drawMenu() {
   const list = shown(), fav = g => favourites.includes(g.id);
-  if (solo && !list.length) { filter = 'tous'; return drawMenu(); }
   for (const b of $('solo').children) b.setAttribute('aria-pressed', solo === (b.dataset.solo === '1'));
-  $('cats').innerHTML = CATS.filter(([id]) => id === 'tous' || !solo || GAMES.some(g => canSolo(g) && category(g) === id))
-    .map(([id, label]) => `<button data-cat="${id}" ${pressed(id === filter)}>${t(label)}</button>`).join('');
+  $('cats').innerHTML = CATS.map(([id, label]) => `<button data-cat="${id}" ${pressed(id === filter)}>${t(label)}</button>`).join('');
   // Favoris d'abord. Deux cases voisines n'ont jamais la même couleur.
   $('games').innerHTML = [...list.filter(fav), ...list.filter(g => !fav(g))].map((g, i) => {
     const tile = COLORS.tiles[i % COLORS.tiles.length], on = fav(g);
@@ -93,8 +92,8 @@ onTap($('menu'), b => {
 
 // --- Tournoi
 const saveCup = () => store.set('tournoi', cup);
-const pool = () => GAMES.filter(g => !solo || canSolo(g)).map(g => g.id);
-function newCup() { cup = drawCup(pool(), solo); saveCup(); }
+const pool = GAMES.map(g => g.id);
+function newCup() { cup = drawCup(pool, solo); saveCup(); }
 function versusCard([a, b], alone) {
   const who = seats(alone).map(q => esc(nameOf(q)));
   return `<div class="versus"><div class="f0">${faceOf(0, alone)}${who[0]}</div><strong><span class="f0">${a}</span> – <span class="f1">${b}</span></strong><div class="f1">${faceOf(1, alone)}${who[1]}</div></div>`;
@@ -119,8 +118,7 @@ function drawCupPage() {
 onTap($('cup'), b => {
   audio.play('tick');
   if (b.dataset.swap) {
-    const from = GAMES.filter(g => !cup.solo || canSolo(g)).map(g => g.id);
-    if (swapGame(cup, +b.dataset.swap, from)) { saveCup(); drawCupPage(); }
+    if (swapGame(cup, +b.dataset.swap, pool)) { saveCup(); drawCupPage(); }
   }
   if (b.dataset.cup === 'new') { newCup(); drawCupPage(); $('cup').scrollTop = 0; }
   if (b.dataset.cup === 'go') {
@@ -169,10 +167,13 @@ function drawSettings() {
     <div class="card"><p>${t('Paires faciles à distinguer, même daltonien')}</p><div class="pairs">${SAFE.map(([a, b], i) =>
       `<button data-safe="${i}" ${pressed(players[0].hue === a && players[1].hue === b)} style="--c:${hue(a)};--d:${hue(b)}" aria-label="${t(a)}, ${t(b)}"></button>`).join('')}</div></div>
     <div class="card">
-      ${seg('Langue', 'lang', [['fr', 'Français', language() === 'fr'], ['en', 'English', language() === 'en']])}
+      <p>${t('Langue')}</p><div class="langs" role="group" aria-label="${t('Langue')}">${Object.entries(LANGS).map(([v, s]) => `<button data-lang="${v}" lang="${v}" ${pressed(v === language())}>${s}</button>`).join('')}</div>
+    </div>
+    <div class="card">
       ${seg('Affichage', 'night', [['0', t('Neige'), !night], ['1', t('Nuit'), night]])}
       ${seg('Son', 'sound', [['1', t('Activé'), !audio.muted], ['0', t('Coupé'), audio.muted]])}
-    </div>`;
+    </div>
+    <button class="quiet" data-tour>${t('Revoir la visite')}</button>`;
 }
 $('settings').addEventListener('input', e => {
   const p = e.target.closest('.card').dataset.p;
@@ -183,7 +184,8 @@ $('settings').addEventListener('input', e => {
 $('settings').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 onTap($('settings'), b => {
   document.activeElement?.blur();
-  const d = b.dataset, q = players[b.closest('.card').dataset.p];
+  const d = b.dataset, q = players[b.closest('.card')?.dataset.p];
+  if ('tour' in d) { audio.play('tick'); return tour(0); }
   if (b.disabled) return;
   if (d.face) q.face = d.face;
   if (d.hue) q.hue = d.hue;
@@ -194,6 +196,37 @@ onTap($('settings'), b => {
   if (d.night && night !== (d.night === '1')) switchMode();
   paint();
   audio.play('tick');
+});
+
+// --- Visite de bienvenue : trois écrans au premier lancement
+const STEPS = [
+  ['Un téléphone, deux joueurs', 'Pose-le à plat entre vous. Chacun joue dans sa moitié.'],
+  ['À chacun son niveau', 'Adulte ou Enfant : l’aide va à l’enfant, et la partie reste serrée. Personne avec toi ? Joue contre le téléphone.'],
+  ['Partie après partie', 'Enchaîne 5 jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.'],
+];
+/** Avatar posé dans un dessin de la visite, retourné pour le joueur d'en face. */
+const guest = (p, x, y, size, flip = false) => `<g color="var(--f${p})" transform="translate(${x} ${y})${flip ? ' rotate(180)' : ''}">${face(players[p].face, 'currentColor', COLORS.board).replace('<svg', `<svg x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}"`)}</g>`;
+const PICTURES = [
+  () => `<rect x="62" y="50" width="96" height="160" rx="16" fill="var(--f0)"/><path d="M62 130V66a16 16 0 0 1 16-16h64a16 16 0 0 1 16 16v64z" fill="var(--f1)"/><path d="M72 130H148" stroke="var(--card)" stroke-width="4" stroke-dasharray="7 7"/><circle cx="110" cy="130" r="11" fill="var(--accent)"/><rect x="90" y="70" width="40" height="10" rx="5" fill="var(--card)"/><rect x="90" y="180" width="40" height="10" rx="5" fill="var(--card)"/>${guest(1, 110, 24, 44, true)}${guest(0, 110, 236, 44)}`,
+  () => `${guest(0, 58, 72, 78)}${guest(1, 162, 88, 54)}${[[58, '--f0', 1], [162, '--f1', 3]].map(([x, c, n]) => `<rect x="${x - 40}" y="128" width="80" height="34" rx="17" fill="var(--card)" stroke="var(${c})" stroke-width="4"/>${[0, 1, 2].map(i => `<circle cx="${x - 20 + i * 20}" cy="145" r="6" fill="${i < n ? `var(${c})` : 'var(--line)'}"/>`).join('')}`).join('')}<path d="M40 214H180" stroke="var(--line)" stroke-width="9" stroke-linecap="round"/><path d="M110 214l-13 26h26z" fill="var(--accent)"/><circle cx="58" cy="200" r="13" fill="var(--f0)"/><circle cx="162" cy="200" r="13" fill="var(--f1)"/>`,
+  () => `<path d="M70 40H150V96a40 40 0 0 1-80 0z" fill="var(--accent)"/><path d="M70 54H44v14a26 26 0 0 0 28 26M150 54h26v14a26 26 0 0 1-28 26" fill="none" stroke="var(--accent)" stroke-width="9"/><path d="M103 130h14v22h-14zM82 152h56v14H82z" fill="var(--accent)"/><path d="M110 58l6.500 13 14.500 2-10.500 10 2.500 14.500-13-7-13 7 2.500-14.500-10.500-10 14.500-2z" fill="var(--card)"/>${[0, 1, 0, 0, 1].map((p, i) => `<circle cx="${38 + i * 36}" cy="206" r="13" fill="var(--f${p})"/>`).join('')}<path d="M51 206H169" stroke="var(--line)" stroke-width="5" stroke-dasharray="10 26"/>`,
+];
+let step = 0;
+function tour(n) {
+  step = n;
+  const last = n === STEPS.length - 1;
+  $('welcome').setAttribute('aria-label', t('Bienvenue'));
+  $('welcome').innerHTML = `<svg viewBox="0 0 220 262" aria-hidden="true">${PICTURES[n]()}</svg>
+    <h2>${t(STEPS[n][0])}</h2><p>${t(STEPS[n][1])}</p>
+    <div class="dots" aria-hidden="true">${STEPS.map((_, i) => `<i ${i === n ? 'class="on"' : ''}></i>`).join('')}</div>
+    <div class="stack"><button class="big" data-next>${t(last ? 'C’est parti !' : 'Suivant')}</button><button data-skip ${last ? 'style="visibility:hidden"' : ''}>${t('Passer')}</button></div>`;
+  show('welcome');
+}
+onTap($('welcome'), b => {
+  audio.play('tick');
+  if ('next' in b.dataset && step < STEPS.length - 1) return tour(step + 1);
+  store.set('visite', true);
+  open('menu');
 });
 
 // --- Préparation d'une partie
@@ -257,7 +290,10 @@ function play() {
   stop();
   show(null);
   $('game').hidden = false;
-  match = new Match({ canvas: $('game'), game, levels: solo ? [levels[0], 'adult'] : [...levels], bot: solo ? phoneLevel : null, audio, onEnd: finish });
+  match = new Match({
+    canvas: $('game'), game, levels: solo ? [levels[0], 'adult'] : [...levels], bot: solo ? phoneLevel : null, audio, onEnd: finish,
+    pilot: solo && hasBot(game.id) ? (m, g) => pilot(m, g, game.id, phoneLevel) : null,
+  });
   show(null);
 }
 
@@ -327,6 +363,7 @@ function paint() {
   labels();
   // Le champ d'un prénom en cours de frappe ne doit pas être recréé.
   if (document.activeElement?.tagName !== 'INPUT') DRAW[tab]();
+  if (!$('welcome').hidden) tour(step);
 }
 /** Change à la main. Revenir au réglage du téléphone, c'est de nouveau le suivre. */
 function switchMode() {
@@ -336,7 +373,8 @@ function switchMode() {
 }
 /** Textes fixes de la page. */
 function labels() {
-  root.lang = language();
+  root.lang = language() === 'zh' ? 'zh-Hans' : language();
+  root.dir = rtl() ? 'rtl' : 'ltr';
   for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
   const other = t(night ? 'Passer en Neige' : 'Passer en Nuit');
   $('mode').setAttribute('aria-label', other);
@@ -359,12 +397,23 @@ onTap($('paused'), b => {
   if (b.id === 'sound') setSound(!audio.muted);
 });
 onTap($('pause').parentElement, b => { if (b.id === 'pause') pause(); });
-/** Écran très petit ou tenu couché : les textes rétrécissent au lieu de déborder. */
+/** Place chaque écran : tout rétrécit sur un écran très petit, et grandit sur une tablette. */
 function fit() {
-  const { clientWidth: w, clientHeight: h } = $('app'), k = Math.min(1, w / 360, h / 640);
-  for (const id of SCREENS) {
-    Object.assign($(id).style, k < 1 ? { width: `${w / k}px`, height: `${h / k}px`, transform: `scale(${k})` } : { width: '', height: '', transform: '' });
-  }
+  const { clientWidth: w, clientHeight: h } = $('app');
+  const put = (id, x, y, sw, sh, k) => Object.assign($(id).style, { left: `${x}px`, top: `${y}px`, width: `${sw / k}px`, height: `${sh / k}px`, transform: k === 1 ? '' : `scale(${k})` });
+  const zoom = (sw, sh, big) => Math.min(1, sw / 360, sh / 640) * Math.max(1, Math.min(sw / big[0], sh / big[1]));
+  // Le jeu et les écrans face à face gardent les proportions d'un téléphone tenu droit.
+  const sw = Math.min(w, h * 0.625), sh = Math.min(h, w * 2.25), x = (w - sw) / 2, y = (h - sh) / 2, k = zoom(sw, sh, [420, 906]);
+  put('game', x, y, sw, sh, 1);
+  for (const id of ['setup', 'result']) { put(id, x, y, sw, sh, k); $(id).style.setProperty('--v', `${sh / k / 100}px`); }
+  for (const id of ['paused', 'welcome']) put(id, 0, 0, w, h, k);
+  $('app').classList.toggle('compact', sh / k < 906 - 0.5);
+  const s = Math.max(1, Math.min(sw / 400, sh / 640));
+  Object.assign($('pause').style, { left: `${x + 4}px`, top: `${h / 2 - 16}px`, transform: `scale(${s})` });
+  // L'accueil prend toute la place : plus de colonnes sur un écran large.
+  const m = Math.min(1, w / 360, h / 480) * Math.max(1, Math.min(1.4, Math.min(w, h) / 600));
+  put('home', 0, 0, w, h, m);
+  $('menu').style.setProperty('--row', `${Math.max(150, Math.min(230, (h / m) * 0.25))}px`);
 }
 addEventListener('resize', fit);
 fit();
@@ -374,6 +423,7 @@ addEventListener('pointerup', () => audio.unlock(), true);
 
 /** Bouton Retour d'Android : renvoie true si l'appli l'a utilisé, false pour quitter. */
 window.splitDuelBack = () => {
+  if (!$('welcome').hidden) { store.set('visite', true); open('menu'); return true; }
   if (!$('home').hidden) {
     if (tab === 'menu') return false;
     open('menu');
@@ -383,3 +433,4 @@ window.splitDuelBack = () => {
 window.splitDuelPause = pause;
 
 open('menu');
+if (store.get('visite', false) !== true) tour(0);

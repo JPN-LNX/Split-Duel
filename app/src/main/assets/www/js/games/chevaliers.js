@@ -34,7 +34,7 @@ export default {
 
     const gap = (a, b) => ((b.x - a.x + W * 1.5) % W) - W / 2; // l'arène se referme sur les côtés
     return {
-      get state() { return { s, floor, lava }; }, // lu par les tests
+      get state() { return { s, floor, lava }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         time = 0; lava = floor + 8; over = false;
         s = [0, 1].map(p => ({ x: p ? 300 : 100, y: floor - RY, vx: 0, vy: 0, dir: p ? -1 : 1, wing: 0, out: false }));

@@ -13,6 +13,7 @@ export default {
     let arena, clock, time, touch, over;
     return {
       get arena() { return arena; }, // lu par les tests
+      get state() { return arena; }, // lu par le téléphone (bots.js) et les tests
       start() {
         arena = new Arena(COLS, rows, [m.isChild(0), m.isChild(1)]);
         clock = time = 0; touch = [null, null]; over = false;

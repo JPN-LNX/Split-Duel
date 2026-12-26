@@ -84,7 +84,7 @@ export default {
       }
     }
     return {
-      get state() { return { grid, men, bombs, fire, gifts, reach, step, near, cols: COLS, rows }; }, // lu par les tests
+      get state() { return { grid, men, bombs, fire, gifts, reach, step, near, cols: COLS, rows }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         const a = (rows - 1) * COLS, corner = [a, n - 1 - a];
         const calm = new Set(corner.flatMap(c => [c, ...DIRS.map((_, d) => step(c, d)), ...DIRS.map((_, d) => step(c, d, 2))]));

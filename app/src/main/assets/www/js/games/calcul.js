@@ -17,6 +17,7 @@ export default {
     const next = q => { q.q = question(m.isChild(q.p), Math.random); q.wrong = -1; };
     return {
       get players() { return s; }, // lu par les tests
+      get state() { return { s, spot: i => ({ x: box(i).x + bw / 2, y: box(i).y + bh / 2 }) }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         s = [0, 1].map(p => ({ p, n: 0, wait: 0, rest: 0 }));
         s.forEach(next);

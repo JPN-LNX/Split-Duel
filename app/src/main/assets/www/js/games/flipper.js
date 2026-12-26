@@ -67,7 +67,7 @@ export default {
       Object.assign(ball, p ? { x: W - b.x, y: mid - b.y } : { x: b.x, y: mid + b.y }, { vx: (p ? -b.vx : b.vx) * c, vy: (p ? -b.vy : b.vy) * c });
     }
     return {
-      get state() { return { ball, bats, line, mid, len }; }, // lu par les tests
+      get state() { return { ball, bats, line, mid, len }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         held = [new Map(), new Map()]; nets = [m.isChild(0), m.isChild(1)]; wait = 0.5; time = 0; glow = BUMPS.map(() => 0);
         bats = [0, 1].map(() => [{ a: REST, spin: 0 }, { a: REST, spin: 0 }]);

@@ -14,6 +14,7 @@ export default {
     const finger = [null, null];
     const follow = (p, pt) => { x[p] = clamp(pt.x, half[p], W - half[p]); };
     return {
+      get state() { return { x, ball }; }, // lu par le téléphone (bots.js) et les tests
       start() {
         x = [W / 2, W / 2];
         speed = 330; wait = 0.4;

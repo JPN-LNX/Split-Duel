@@ -40,7 +40,7 @@ export default {
     const xy = (c, r) => [X + (c + 0.5) * CELL, y0 + (r + 0.5) * CELL];
     let s, touch, pops, done;
     return {
-      get state() { return s; }, // lu par les tests
+      get state() { return s; }, // lu par le téléphone (bots.js) et les tests
       start() {
         s = new Pantry(rows, [m.isChild(0), m.isChild(1)], Math.random);
         touch = [null, null]; pops = []; done = false;
