@@ -49,7 +49,7 @@ export const UI = {
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
 export const GAMES = {
-  pong: ['Ping-pong', 'Slide your finger to hit the ball back. First to 5 points.', 'Child: a big paddle, and the ball comes in slower.'],
+  pong: ['Ping-pong', 'Slide your finger on your mat to hit the ball back. First to 5 points.', 'Child: a big paddle, and the ball comes in slower.'],
   hockey: ['Air hockey', 'Push the puck into the other goal. First to 5 goals.', 'Child: a big mallet, and a smaller goal to defend.'],
   sumo: ['Sumo', 'Slide to move, tap quickly to charge. Push the other one out of the ring!', 'Child: your sumo is heavier, so harder to push.'],
   align: ['Four in a row', 'Tap a column to drop a piece. Line up four pieces. First to 2 rounds.', 'Child: 3 hints and 2 undos per round.'],
@@ -61,10 +61,10 @@ export const GAMES = {
   tanks: ['Tank battle', 'Slide to drive, tap to shoot. Shots bounce, even back at you! First to 3 rounds.', 'Child: your tank survives the first hit, and your own shots don’t hurt you.'],
   serpents: ['Snakes', 'Slide to turn. Don’t touch the walls or the snakes, and block the other one. First to 3 rounds.', 'Child: your snake can pass through its own body.'],
   souris: ['Hungry mice', 'Slide to turn. Eat more than the other one and run from the cats. Cheese scares them! First to 2 rounds.', 'Child: the cats chase you less, and you lose nothing if they catch you.'],
-  briques: ['Brick breaker', 'Slide your paddle. 1 point per brick, 3 if the other one misses a ball. When the wall is gone, the best score wins.', 'Child: a big paddle, slower balls, and a 5 point head start.'],
+  briques: ['Brick breaker', 'Slide your finger on your mat to move your paddle. 1 point per brick, 3 if the other one misses a ball. When the wall is gone, the best score wins.', 'Child: a big paddle, slower balls, and a 5 point head start.'],
   asteroides: ['Asteroids', 'Slide to fly, tap to shoot. Hit the other one and avoid the rocks. First to 3 rounds.', 'Child: your ship survives 4 hits instead of 3, and stays protected longer after a rock.'],
   bombes: ['Bombs', 'Slide to walk, tap to drop a bomb. Break the crates and trap the other one. First to 3 rounds.', 'Child: your bombs don’t hurt you, and you survive one blast.'],
-  envahisseurs: ['Invaders', 'Slide your cannon, it fires by itself. Every 3 invaders you hit send one to the other player. First to 2 rounds.', 'Child: you have 4 lives instead of 3, and your invaders move and fire slower.'],
+  envahisseurs: ['Invaders', 'Slide your finger on your mat to move your cannon. It fires by itself. Every 3 invaders you hit send one to the other player. First to 2 rounds.', 'Child: you have 4 lives instead of 3, and your invaders move and fire slower.'],
   bulles: ['Bubbles', 'Aim with your finger and release to shoot. Group 3 of a kind. Big hits push the other one down. First to 2 rounds.', 'Child: 4 colours instead of 5, a longer aim line, and you receive half as many bubbles.'],
   flipper: ['Pinball', 'Tap left or right to lift your flippers. Send the ball past the other one’s. First to 5 points.', 'Child: long flippers, a slower ball, and a net that saves it once per point.'],
   chevaliers: ['Flying knights', 'Tap left or right to flap. Touch the other one while you are higher. First to 5 points.', 'Child: you fall slower, and you also win hits at equal height.'],

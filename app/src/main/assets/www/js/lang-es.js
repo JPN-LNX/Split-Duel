@@ -49,7 +49,7 @@ export const UI = {
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
 export const GAMES = {
-  pong: ['Ping-pong', 'Desliza el dedo para devolver la pelota. Gana quien llegue a 5 puntos.', 'Infantil: raqueta grande, y la pelota te llega más despacio.'],
+  pong: ['Ping-pong', 'Desliza el dedo por tu alfombrilla para devolver la pelota. Gana quien llegue a 5 puntos.', 'Infantil: raqueta grande, y la pelota te llega más despacio.'],
   hockey: ['Hockey de aire', 'Empuja el disco a la portería contraria. Gana quien llegue a 5 goles.', 'Infantil: mazo grande, y una portería más pequeña que defender.'],
   sumo: ['Sumo', 'Desliza para moverte, toca rápido para embestir. ¡Saca al otro del círculo!', 'Infantil: tu luchador pesa más, así que cuesta más empujarlo.'],
   align: ['Cuatro en línea', 'Toca una columna para soltar una ficha. Alinea cuatro fichas. Gana quien llegue a 2 rondas.', 'Infantil: 3 pistas y 2 deshacer por ronda.'],
@@ -61,10 +61,10 @@ export const GAMES = {
   tanks: ['Batalla de tanques', 'Desliza para conducir, toca para disparar. ¡Los disparos rebotan, también contra ti! Gana quien llegue a 3 rondas.', 'Infantil: tu tanque aguanta el primer impacto, y tus disparos no te hacen daño.'],
   serpents: ['Serpientes', 'Desliza para girar. No toques las paredes ni las serpientes, y bloquea al otro. Gana quien llegue a 3 rondas.', 'Infantil: tu serpiente puede atravesar su propio cuerpo.'],
   souris: ['Ratones tragones', 'Desliza para girar. Come más que el otro y huye de los gatos. ¡El queso los asusta! Gana quien llegue a 2 rondas.', 'Infantil: los gatos te persiguen menos, y no pierdes nada si te atrapan.'],
-  briques: ['Rompeladrillos', 'Desliza tu raqueta. 1 punto por ladrillo, 3 si el otro falla una bola. Cuando cae el muro, gana la mejor puntuación.', 'Infantil: raqueta grande, bolas más lentas, y 5 puntos de ventaja.'],
+  briques: ['Rompeladrillos', 'Desliza el dedo por tu alfombrilla. 1 punto por ladrillo, 3 si el otro falla una bola. Al caer el muro, gana quien tenga más.', 'Infantil: raqueta grande, bolas más lentas, y 5 puntos de ventaja.'],
   asteroides: ['Asteroides', 'Desliza para volar, toca para disparar. Dale al otro y evita las rocas. Gana quien llegue a 3 rondas.', 'Infantil: tu nave aguanta 4 impactos en vez de 3, y queda protegida más tiempo tras una roca.'],
   bombes: ['Bombas', 'Desliza para andar, toca para poner una bomba. Rompe las cajas y atrapa al otro. Gana quien llegue a 3 rondas.', 'Infantil: tus bombas no te hacen daño, y sobrevives a una explosión.'],
-  envahisseurs: ['Invasores', 'Desliza tu cañón, dispara solo. Cada 3 invasores abatidos mandan uno al otro. Gana quien llegue a 2 rondas.', 'Infantil: tienes 4 vidas en vez de 3, y tus invasores avanzan y disparan más despacio.'],
+  envahisseurs: ['Invasores', 'Desliza el dedo por tu alfombrilla para mover el cañón. Dispara solo. Cada 3 invasores abatidos mandan uno al otro. Gana quien llegue a 2 rondas.', 'Infantil: tienes 4 vidas en vez de 3, y tus invasores avanzan y disparan más despacio.'],
   bulles: ['Burbujas', 'Apunta con el dedo y suelta para lanzar. Junta 3 iguales. Los golpes grandes hacen bajar las del otro. Gana quien llegue a 2 rondas.', 'Infantil: 4 colores en vez de 5, una guía más larga, y recibes la mitad de burbujas.'],
   flipper: ['Pinball', 'Toca a la izquierda o a la derecha para subir tus palas. Manda la bola detrás de las del otro. Gana quien llegue a 5 puntos.', 'Infantil: palas largas, una bola más lenta, y una red que la salva una vez por punto.'],
   chevaliers: ['Caballeros voladores', 'Toca a la izquierda o a la derecha para aletear. Toca al otro estando más alto. Gana quien llegue a 5 puntos.', 'Infantil: caes más despacio, y también ganas el choque a la misma altura.'],

@@ -279,6 +279,22 @@ export class Match {
   }
 }
 
+/** Hauteur du tapis du joueur p : la bande, à son bord de l'écran, où il glisse le doigt sans cacher sa raquette. 0 pour le téléphone. */
+export const matOf = (m, p) => (m.seats?.includes(p) === false ? 0 : clamp(m.h * 0.105, 64, 92));
+/** Dessine le tapis, avec un repère sous la raquette. x : dans le repère du joueur. */
+export function drawMat(g, m, p, x) {
+  const size = matOf(m, p);
+  if (size) m.side(p, () => {
+    const y = m.h / 2 - size, mid = y + size / 2 - 3;
+    rounded(g, 8, y, W - 16, size - 8, 20, COLORS.board2);
+    rounded(g, 12, y + 4, W - 24, size - 16, 16, COLORS.board);
+    for (let k = 0; k < 13; k++) { g.fillStyle = COLORS.board2; g.beginPath(); g.arc(38 + k * 27, mid, 3, 0, 7); g.fill(); }
+    g.globalAlpha = 0.28; g.fillStyle = COLORS.fg[p];
+    g.beginPath(); g.arc(clamp(x, 34, W - 34), mid, 20, 0, 7); g.fill();
+    g.globalAlpha = 1;
+  });
+}
+
 /** Forme légèrement en relief : deux ombres décalées, bien moins coûteuses qu'un flou. */
 function raised(g, shape, size, color) {
   if (size >= 9) {

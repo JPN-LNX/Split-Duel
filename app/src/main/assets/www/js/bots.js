@@ -17,13 +17,13 @@ const LEVELS = ['easy', 'medium', 'hard'];
  */
 const BOTS = {
   pong: [1 / 60, c => {
-    const { x, ball } = c.state, { mem, p } = c, coming = p ? ball.dy < 0 : ball.dy > 0;
+    const { x, ball, py } = c.state, { mem, p } = c, coming = p ? ball.dy < 0 : ball.dy > 0;
     if (mem.dir !== ball.dy) { mem.dir = ball.dy; mem.off = c.miss(c.pick(72, 54, 40)); }
     let to = W / 2;
     if (coming) {
       to = ball.x;
       if (c.level === 2) { // il prévoit les rebonds sur les bords
-        const far = Math.abs((p ? 74 : c.m.h - 74) - ball.y);
+        const far = Math.abs(py[p] - ball.y);
         to = Math.abs(((ball.x + (ball.dx / Math.abs(ball.dy)) * far) % (2 * W) + 2 * W) % (2 * W));
         if (to > W) to = 2 * W - to;
       }
@@ -219,7 +219,7 @@ const BOTS = {
     c.hold(W / 2, y); c.hold(W / 2 + i * 30, y + j * 30);
   }],
   envahisseurs: [0.1, c => {
-    const { p, m, rnd } = c, o = c.state[p], base = m.h / 2 - 34;
+    const { p, rnd } = c, o = c.state[p], { base } = o;
     const f = [...o.foes].sort((a, b) => b.y + (b.dive ? 70 : 0) - a.y - (a.dive ? 70 : 0))[0], step = c.pick(14, 24, 36);
     // Il vise là où l'envahisseur sera quand le tir arrivera.
     const speed = f && c.mem.f === f && Math.abs(f.x - c.mem.x) < 14 ? (f.x - c.mem.x) / 0.1 : 0;

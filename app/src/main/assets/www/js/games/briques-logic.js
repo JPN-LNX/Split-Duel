@@ -1,13 +1,13 @@
 // Casse-briques à deux : un mur au milieu, une raquette de chaque côté. Sans affichage.
 import { clamp } from '../engine.js';
 
-export const COLS = 8, ROWS = 6, R = 8, EDGE = 78, PADDLE = 14, FALL = 150;
+export const COLS = 8, ROWS = 6, R = 8, EDGE = 78, GAP = 32, PADDLE = 14, FALL = 150;
 const START = 320, MAX = 560, LIMIT = 80, AGAIN = 0.9, WIDE = 10, MISS = 3, AHEAD = 5;
 
 export class Wall {
-  /** child[p] : grande raquette, balles plus lentes vers lui, et des points d'avance. */
-  constructor(w, h, child, rnd, { x = 40, bw = 40, bh = 20 } = {}) {
-    Object.assign(this, { w, h, child, rnd, x, bw, bh, time: 0 });
+  /** child[p] : grande raquette, balles plus lentes vers lui, et des points d'avance. mats[p] : hauteur de son tapis. */
+  constructor(w, h, child, rnd, { x = 40, bw = 40, bh = 20, mats = [0, 0] } = {}) {
+    Object.assign(this, { w, h, child, rnd, x, bw, bh, mats, time: 0 });
     this.top = h / 2 - (ROWS * bh) / 2;
     this.bricks = Array(COLS * ROWS).fill(1); // 1 simple, 2 avec bonus, 0 cassée
     // Bonus placés à l'identique pour les deux joueurs.
@@ -20,7 +20,7 @@ export class Wall {
     this.gifts = [];
   }
   half(p) { return (this.child[p] ? 62 : 40) * (this.pads[p].wide > 0 ? 1.45 : 1); }
-  padY(p) { return p ? EDGE : this.h - EDGE; }
+  padY(p) { const e = this.mats[p] ? this.mats[p] + GAP : EDGE; return p ? e : this.h - e; }
   move(p, x) { this.pads[p].x = clamp(x, this.half(p), this.w - this.half(p)); }
   rect(i) { return { x: this.x + (i % COLS) * this.bw, y: this.top + Math.floor(i / COLS) * this.bh }; }
 
@@ -40,7 +40,7 @@ export class Wall {
         if (k.kind === 'wide') this.pads[k.p].wide = WIDE;
         else this.balls.push({ p: k.p, on: k.p, wait: 0.2, extra: true });
       }
-      if (k.y < -20 || k.y > this.h + 20) k.gone = true;
+      if (k.y < this.mats[1] - 20 || k.y > this.h - this.mats[0] + 20) k.gone = true;
     }
     this.gifts = this.gifts.filter(k => !k.gone);
     return out;
@@ -69,7 +69,7 @@ export class Wall {
       Object.assign(b, { p: to, y: line, dx: Math.sin(a), dy: Math.cos(a) * (to ? 1 : -1), speed: Math.min(MAX, b.speed * 1.035) });
       out.push({ type: 'pad', p: to, x: b.x, y: b.y });
     }
-    if (b.y < -R || b.y > this.h + R) {
+    if (b.y < this.mats[1] - R || b.y > this.h - this.mats[0] + R) {
       this.pads[1 - to].n += MISS;
       out.push({ type: 'lost', p: to });
       if (b.extra) b.gone = true; else Object.assign(b, { on: to, p: to, wait: AGAIN });
