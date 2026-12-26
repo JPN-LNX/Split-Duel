@@ -45,6 +45,17 @@ export const UI = {
   'À chacun son niveau': 'لكل لاعب مستواه', 'Adulte ou Enfant : l’aide va à l’enfant, et la partie reste serrée. Personne avec toi ? Joue contre le téléphone.': 'كبار أو أطفال: المساعدة للأطفال، والمنافسة تبقى متقاربة. وحدك؟ العب ضد الهاتف.',
   'Partie après partie': 'مباراة بعد مباراة', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'العب بطولة من ألعاب متتالية عددها #. تُحفظ نزالاتك، والأسماء والألوان في الإعدادات.',
   'Suivant': 'التالي', 'Passer': 'تخطٍّ', 'C’est parti !': 'هيا نلعب!', 'Revoir la visite': 'مشاهدة الجولة من جديد', 'Bienvenue': 'مرحبًا',
+  // Voyage en briques
+  'Prairie': 'المرج', 'Océan': 'المحيط', 'Désert': 'الصحراء', 'Forêt': 'الغابة',
+  'Banquise': 'الجليد', 'Ville': 'المدينة', 'Volcan': 'البركان', 'Espace': 'الفضاء',
+  'Niveau #': 'المستوى #', 'Niveau réussi !': 'اكتمل المستوى!', 'Plus de balles !': 'نفدت الكرات!', 'Niveau suivant': 'المستوى التالي',
+  'Rejouer': 'العب مجددًا', 'Nouveau record !': 'رقم قياسي جديد!', 'Record : #': 'الرقم القياسي: #', 'Lève le doigt pour lancer': 'ارفع إصبعك للإطلاق',
+  'Briques et bonus': 'الطوب والمكافآت', 'Épaisse : # ou # coups.': 'سميكة: # أو # ضربات.', 'Acier : incassable.': 'فولاذ: لا تنكسر.', 'Bombe : casse tout autour.': 'قنبلة: تكسر كل ما حولها.',
+  'Verre : la balle la traverse.': 'زجاج: تعبره الكرة.', 'Mobile : elle va et vient.': 'متحركة: تذهب وتعود.', 'Fantôme : presque invisible avant le premier coup.': 'شبح: شبه خفية حتى الضربة الأولى.', 'Cadeau : un bonus à coup sûr.': 'هدية: مكافأة مضمونة.',
+  'Clé : elle ouvre les cadenas.': 'مفتاح: يفتح الأقفال.', 'Cadenas : fermé sans la clé.': 'قفل: مغلق بلا مفتاح.', 'Jumelle : elle libère une balle.': 'توأم: تطلق كرة.', 'Repousse : elle revient, inutile de la finir.': 'متجددة: تعود، ولا داعي لإنهائها.',
+  'Grande raquette': 'مضرب كبير', 'Plusieurs balles': 'كرات عدة', 'Balle lente': 'كرة بطيئة', 'Balle de feu': 'كرة نارية',
+  'Raquette collante': 'مضرب لاصق', 'Laser': 'ليزر', 'Filet': 'شبكة', 'Vie en plus': 'حياة إضافية',
+  'Piège : petite raquette': 'فخ: مضرب صغير', 'Piège : balle rapide': 'فخ: كرة سريعة',
 };
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
@@ -80,4 +91,5 @@ export const GAMES = {
   dominos: ['الدومينو', 'أبقِ إصبعك على قطعك لتراها، وأخفها بيدك الأخرى. اسحب القطعة التي تلعبها إلى الطاولة. الفائز أول من يكسب جولتين (2).', 'أطفال: تبدأ بـ 4 قطع بدل 7، والقطع الممكن لعبها معلّمة.'],
   chifoumi: ['حجر ورقة مقص', 'المس إشارتك وأنت تخفيها بيدك. الفوز بإشارة يفتح القوة التي تحتها. الفائز أول من يكسب جولتين (2).', 'أطفال: 6 قلوب بدل 4، ودرع من البداية.'],
   calcul: ['حساب سريع', 'المس الإجابة الصحيحة. 8 إجابات صحيحة تكسب الجولة. الفائز أول من يكسب جولتين (2).', 'أطفال: جمع وطرح بسيطان، وتوقف أقصر بعد الخطأ.'],
+  voyage: ['رحلة الطوب', 'حرّك إصبعك على لوحتك، وارفعه لإطلاق الكرة. اكسر كل الطوب والتقط المكافآت.', 'أطفال: مضرب كبير، وكرة أبطأ، و5 أرواح بدل 3، وبلا مكافآت مفخخة.'],
 };

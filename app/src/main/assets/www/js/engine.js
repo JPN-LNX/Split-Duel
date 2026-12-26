@@ -25,11 +25,12 @@ export function seeded(seed) {
 const ARABIC = /[\u0600-\u06ff]/; // les calculs et les scores restent de gauche à droite
 
 export class Match {
-  /** @param {{canvas:HTMLCanvasElement, game:object, levels:string[], audio:object, bot?:string, pilot?:Function, onEnd:Function}} o
+  /** stage : numéro du niveau, pour un jeu en solo (def.alone).
+   *  @param {{canvas:HTMLCanvasElement, game:object, levels:string[], audio:object, bot?:string, pilot?:Function, onEnd:Function}} o
    *  bot : niveau du téléphone (easy, medium, hard), qui joue alors à la place du joueur 1. */
-  constructor({ canvas, game, levels, audio, bot = null, pilot = null, onEnd }) {
-    Object.assign(this, { canvas, def: game, levels, audio, bot, onEnd });
-    this.seats = bot ? [0] : [0, 1]; // joueurs à qui l'on écrit
+  constructor({ canvas, game, levels, audio, bot = null, pilot = null, stage = 0, onEnd }) {
+    Object.assign(this, { canvas, def: game, levels, audio, bot, onEnd, stage });
+    this.seats = bot || game.alone ? [0] : [0, 1]; // joueurs à qui l'on écrit
     this.g = canvas.getContext('2d');
     this.scores = [0, 0];
     this.round = 0;
@@ -42,7 +43,7 @@ export class Match {
     this.measure();
     this.game = game.create(this);
     this.pilot = pilot?.(this, this.game) ?? null; // le téléphone aux jeux d'action (bots.js)
-    this.beginRound(3);
+    this.beginRound(game.alone ? 1 : 3);
 
     this.listeners = [
       ['pointerdown', e => this.onDown(e)],
@@ -89,7 +90,7 @@ export class Match {
     e.preventDefault();
     try { this.canvas.setPointerCapture(e.pointerId); } catch { /* doigt déjà levé */ }
     const pt = this.point2d(e);
-    pt.player = this.bot || pt.y > this.h / 2 ? 0 : 1; // seul, tout l'écran est à toi
+    pt.player = this.bot || this.def.alone || pt.y > this.h / 2 ? 0 : 1; // seul, tout l'écran est à toi
     this.pointers.set(pt.id, pt);
     if (this.phase === 'play' && !this.paused) this.game.down?.(pt.player, pt);
   }
@@ -130,7 +131,7 @@ export class Match {
     this.phase = 'banner';
     this.timer = BANNER;
     this.winner = p;
-    this.bannerText = p === null ? 'Égalité !' : text;
+    this.bannerText = p === null && !this.def.alone ? 'Égalité !' : text;
     if (p !== null) {
       this.scores[p]++;
       this.sfx('point');
@@ -166,7 +167,10 @@ export class Match {
         if (this.def.holdOnStart) for (const pt of this.pointers.values()) this.game.down?.(pt.player, pt);
       }
     } else if (this.phase === 'banner' && this.timer <= 0) {
-      if (Math.max(...this.scores) >= this.def.target) {
+      if (this.def.alone) {
+        this.phase = 'over';
+        this.onEnd(this.winner, this.report);
+      } else if (Math.max(...this.scores) >= this.def.target) {
         this.phase = 'over';
         this.onEnd(this.scores[0] > this.scores[1] ? 0 : 1, [...this.scores]);
       } else {
@@ -234,7 +238,7 @@ export class Match {
     g.setTransform(scale * dpr, 0, 0, scale * dpr, this.ox * dpr, this.oy * dpr);
     g.save();
     g.beginPath(); g.rect(0, 0, W, this.h); g.clip();
-    this.field();
+    if (!this.def.alone) this.field(); // un jeu en solo peint son propre décor
     this.game.draw(g);
     for (const q of this.particles) {
       g.globalAlpha = q.t * 2;
@@ -246,7 +250,7 @@ export class Match {
     // Seul contre le téléphone, tout s'écrit dans le même sens.
     if (this.bot) this.text(String(this.scores[1]), W - 22, this.h / 2 - scoreY, 32, scoreInk[1]);
     for (const p of this.seats) this.side(p, () => {
-      this.text(String(this.scores[p]), p ? 22 : W - 22, scoreY, 32, scoreInk[p]);
+      if (!this.def.alone) this.text(String(this.scores[p]), p ? 22 : W - 22, scoreY, 32, scoreInk[p]);
       if (this.phase === 'countdown') {
         const s = this.timer > 0 ? String(Math.ceil(this.timer)) : '';
         this.label(p, this.round && this.timer <= 1 ? 'Prêt ?' : s, 90);

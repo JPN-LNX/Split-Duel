@@ -45,6 +45,17 @@ export const UI = {
   'À chacun son niveau': 'सबका अपना स्तर', 'Adulte ou Enfant : l’aide va à l’enfant, et la partie reste serrée. Personne avec toi ? Joue contre le téléphone.': 'बड़े या बच्चे: मदद बच्चों को मिलती है, और मुक़ाबला बराबर का रहता है। अकेले हो? फ़ोन के साथ खेलो।',
   'Partie après partie': 'एक के बाद एक मुक़ाबला', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'टूर्नामेंट में लगातार # गेम खेलो। तुम्हारे मुक़ाबले याद रहते हैं। नाम और रंग सेटिंग में बदलो।',
   'Suivant': 'आगे', 'Passer': 'छोड़ो', 'C’est parti !': 'चलो खेलें!', 'Revoir la visite': 'परिचय फिर से देखो', 'Bienvenue': 'स्वागत है',
+  // Voyage en briques
+  'Prairie': 'घास का मैदान', 'Océan': 'समुद्र', 'Désert': 'रेगिस्तान', 'Forêt': 'जंगल',
+  'Banquise': 'बर्फ़ीला मैदान', 'Ville': 'शहर', 'Volcan': 'ज्वालामुखी', 'Espace': 'अंतरिक्ष',
+  'Niveau #': 'लेवल #', 'Niveau réussi !': 'लेवल पूरा!', 'Plus de balles !': 'गेंदें ख़त्म!', 'Niveau suivant': 'अगला लेवल',
+  'Rejouer': 'फिर से खेलो', 'Nouveau record !': 'नया रिकॉर्ड!', 'Record : #': 'रिकॉर्ड: #', 'Lève le doigt pour lancer': 'छोड़ने के लिए उँगली उठाओ',
+  'Briques et bonus': 'ईंटें और बोनस', 'Épaisse : # ou # coups.': 'मोटी: # या # वार।', 'Acier : incassable.': 'स्टील: नहीं टूटती।', 'Bombe : casse tout autour.': 'बम: आसपास सब तोड़ता है।',
+  'Verre : la balle la traverse.': 'काँच: गेंद पार निकल जाती है।', 'Mobile : elle va et vient.': 'चलती ईंट: इधर-उधर जाती है।', 'Fantôme : presque invisible avant le premier coup.': 'भूत: पहले वार तक लगभग अदृश्य।', 'Cadeau : un bonus à coup sûr.': 'तोहफ़ा: हमेशा एक बोनस।',
+  'Clé : elle ouvre les cadenas.': 'चाबी: ताले खोलती है।', 'Cadenas : fermé sans la clé.': 'ताला: चाबी के बिना बंद।', 'Jumelle : elle libère une balle.': 'जुड़वाँ: एक गेंद छोड़ती है।', 'Repousse : elle revient, inutile de la finir.': 'फिर उगने वाली: लौट आती है, इसे ख़त्म करना ज़रूरी नहीं।',
+  'Grande raquette': 'बड़ा रैकेट', 'Plusieurs balles': 'कई गेंदें', 'Balle lente': 'धीमी गेंद', 'Balle de feu': 'आग की गेंद',
+  'Raquette collante': 'चिपचिपा रैकेट', 'Laser': 'लेज़र', 'Filet': 'जाल', 'Vie en plus': 'एक और जान',
+  'Piège : petite raquette': 'जाल: छोटा रैकेट', 'Piège : balle rapide': 'जाल: तेज़ गेंद',
 };
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
@@ -80,4 +91,5 @@ export const GAMES = {
   dominos: ['डोमिनो', 'देखने के लिए अपने डोमिनो पर उँगली रखो, और दूसरे हाथ से छिपाओ। जो खेलना है उसे मेज़ पर सरकाओ। पहले 2 राउंड वाला जीतेगा।', 'बच्चे: 4 डोमिनो से शुरू, 7 से नहीं, और जो चल सकते हैं वे दिखते हैं।'],
   chifoumi: ['पत्थर, काग़ज़, कैंची', 'हाथ से छिपाकर अपना निशान छुओ। किसी निशान से जीतने पर उसके नीचे की शक्ति खुलती है। पहले 2 राउंड वाला जीतेगा।', 'बच्चे: 6 दिल, 4 नहीं, और शुरू से एक ढाल।'],
   calcul: ['झटपट गणित', 'सही जवाब छुओ। 8 सही जवाब से राउंड जीतो। पहले 2 राउंड वाला जीतेगा।', 'बच्चे: छोटे जोड़ और घटाव, और ग़लती के बाद छोटा विराम।'],
+  voyage: ['ईंटों का सफ़र', 'अपनी पट्टी पर उँगली सरकाओ, और गेंद छोड़ने के लिए उठाओ। सारी ईंटें तोड़ो और बोनस पकड़ो।', 'बच्चे: बड़ा रैकेट, धीमी गेंद, 5 जानें, 3 नहीं, और कोई जाल वाला बोनस नहीं।'],
 };

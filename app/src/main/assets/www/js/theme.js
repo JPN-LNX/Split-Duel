@@ -30,9 +30,9 @@ export const HUES = {
   rose: ['#c93a72', '#ff86b0'], ocre: ['#a26a00', '#f2b84a'], ardoise: ['#3f4458', '#dfe4f7'],
 };
 /** Couleurs du moment. L'objet change sur place : ne pas en garder de copie. */
-export const COLORS = { ...MODES.neige };
+export const COLORS = { ...MODES.neige, night: false };
 export const FONT = 'Fredoka, system-ui, sans-serif';
 /** Passe en Neige ou en Nuit, avec les couleurs choisies par les deux joueurs. */
 export function useNight(night, hues = ['violet', 'vert']) {
-  Object.assign(COLORS, MODES[night ? 'nuit' : 'neige'], { fg: hues.map(h => HUES[h][night ? 1 : 0]) });
+  Object.assign(COLORS, MODES[night ? 'nuit' : 'neige'], { night: !!night, fg: hues.map(h => HUES[h][night ? 1 : 0]) });
 }

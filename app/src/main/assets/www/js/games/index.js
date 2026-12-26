@@ -30,12 +30,16 @@ import allumettes from './allumettes.js';
 import dominos from './dominos.js';
 import chifoumi from './chifoumi.js';
 import calcul from './calcul.js';
+import voyage from './voyage.js';
 
 export const GAMES = [
   pong, hockey, sumo, align, race, blocks, taupes, couteaux,
-  canons, tanks, serpents, souris, briques,
+  canons, tanks, serpents, souris, briques, voyage,
   asteroides, bombes, envahisseurs, bulles, flipper, chevaliers, corde, morpion, carres, dames, echecs, reversi, murs, territoires, allumettes, dominos, chifoumi, calcul,
 ];
+
+/** Jeux à deux, ou seul contre le téléphone : ceux du tournoi et des duels. */
+export const DUELS = GAMES.filter(g => !g.alone);
 
 /** Catégories du menu. Ce qui n'est ni plateau ni réflexion est de l'action. */
 const BOARD = ['align', 'dames', 'echecs', 'reversi', 'murs', 'dominos'];

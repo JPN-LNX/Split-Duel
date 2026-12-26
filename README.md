@@ -3,6 +3,7 @@
 Des mini-jeux pour deux joueurs face à face sur le même téléphone Android, sans connexion.
 Chaque joueur choisit son niveau, **Adulte** ou **Enfant**, avant la partie.
 
+« Voyage en briques » se joue seul : 64 niveaux dans 8 mondes (plans dans `js/games/voyage-maps.js`).
 On peut aussi jouer seul contre le téléphone (tous les jeux, trois niveaux), enchaîner
 un tournoi de cinq jeux, choisir prénoms, avatars et couleurs, et suivre l'historique des duels. L'application
 existe en français, anglais, espagnol, chinois simplifié, hindi et arabe ; elle suit la langue du téléphone.

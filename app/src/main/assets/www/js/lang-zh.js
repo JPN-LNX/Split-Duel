@@ -45,6 +45,17 @@ export const UI = {
   'À chacun son niveau': '各选各的难度', 'Adulte ou Enfant : l’aide va à l’enfant, et la partie reste serrée. Personne avec toi ? Joue contre le téléphone.': '成人或儿童：儿童会得到帮助，比赛依然势均力敌。只有一个人？和手机对战吧。',
   'Partie après partie': '一局接一局', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': '在锦标赛里连玩 # 个游戏。对决记录会保存。名字和颜色可在设置中修改。',
   'Suivant': '下一步', 'Passer': '跳过', 'C’est parti !': '开始玩！', 'Revoir la visite': '再看一次介绍', 'Bienvenue': '欢迎',
+  // Voyage en briques
+  'Prairie': '草原', 'Océan': '海洋', 'Désert': '沙漠', 'Forêt': '森林',
+  'Banquise': '冰原', 'Ville': '城市', 'Volcan': '火山', 'Espace': '太空',
+  'Niveau #': '第 # 关', 'Niveau réussi !': '过关！', 'Plus de balles !': '球用完了！', 'Niveau suivant': '下一关',
+  'Rejouer': '再玩一次', 'Nouveau record !': '新纪录！', 'Record : #': '纪录：#', 'Lève le doigt pour lancer': '松开手指发球',
+  'Briques et bonus': '砖块和奖励', 'Épaisse : # ou # coups.': '厚砖：要打 # 或 # 次。', 'Acier : incassable.': '钢砖：打不碎。', 'Bombe : casse tout autour.': '炸弹：炸碎周围的砖。',
+  'Verre : la balle la traverse.': '玻璃：球会穿过去。', 'Mobile : elle va et vient.': '移动砖：来回移动。', 'Fantôme : presque invisible avant le premier coup.': '幽灵砖：第一次击中前几乎看不见。', 'Cadeau : un bonus à coup sûr.': '礼物：一定有奖励。',
+  'Clé : elle ouvre les cadenas.': '钥匙：打开挂锁。', 'Cadenas : fermé sans la clé.': '挂锁：没有钥匙打不开。', 'Jumelle : elle libère une balle.': '双胞胎：放出一个球。', 'Repousse : elle revient, inutile de la finir.': '再生砖：会长回来，不必打完。',
+  'Grande raquette': '大球拍', 'Plusieurs balles': '多个球', 'Balle lente': '慢速球', 'Balle de feu': '火球',
+  'Raquette collante': '粘性球拍', 'Laser': '激光', 'Filet': '防护网', 'Vie en plus': '多一条命',
+  'Piège : petite raquette': '陷阱：小球拍', 'Piège : balle rapide': '陷阱：快速球',
 };
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
@@ -80,4 +91,5 @@ export const GAMES = {
   dominos: ['多米诺骨牌', '手指按住你的骨牌查看，用另一只手遮住。把要出的牌滑到桌上。先赢 2 局者胜。', '儿童：开局 4 张牌而不是 7 张，能出的牌会被标出。'],
   chifoumi: ['石头剪刀布', '用手遮住，点你的手势。用某个手势获胜会解锁它下方的能力。先赢 2 局者胜。', '儿童：6 颗心而不是 4 颗，开局就有护盾。'],
   calcul: ['快速心算', '点正确答案。先答对 8 题赢一局。先赢 2 局者胜。', '儿童：简单的加减法，答错后停顿更短。'],
+  voyage: ['砖块之旅', '在你的滑垫上滑动手指，松开即可发球。打碎所有砖块，接住奖励。', '儿童：球拍更大，球更慢，有 5 条命而不是 3 条，而且没有陷阱。'],
 };

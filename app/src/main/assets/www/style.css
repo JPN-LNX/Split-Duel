@@ -101,7 +101,7 @@ button:focus-visible{outline:4px solid var(--accent);outline-offset:-4px}
 .half .tally{min-height:0}
 .levels{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--line);background:var(--card);border-radius:17px;padding:4px;width:min(100%,290px)}
 .levels button{background:none;font-size:18px;border-radius:10px}
-.levels button[aria-pressed=true]{background:var(--f);color:var(--on);box-shadow:var(--lift)}
+.levels button[aria-pressed=true]{background:var(--f,var(--f0));color:var(--on);box-shadow:var(--lift)}
 .big{background:var(--f,var(--f0));color:var(--on);box-shadow:var(--lift);font-size:24px;min-height:58px;padding:0 34px}
 .big[aria-pressed=true]{background:var(--line);color:var(--f);box-shadow:none}
 button:active{opacity:.75}
@@ -140,6 +140,32 @@ button:active{opacity:.75}
 .compact .half .big{min-height:48px;font-size:21px}
 .compact .tag{top:3px;font-size:14px}
 .compact .tag .face{width:25px}
+/* Voyage en briques : la page des niveaux. */
+#voyage{display:block}
+#voyage>*+*{margin-top:14px}
+#voyage .levels{width:min(100%,340px)}
+details.card{display:block}
+.sign{margin-top:12px}
+.still{position:static;flex:none}
+.world{padding:0 0 12px;overflow:hidden}
+.scene{position:relative;aspect-ratio:400/145;overflow:hidden}
+.scene canvas{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.page .scene h3{position:absolute;inset-inline-start:14px;top:9px;font-size:24px;text-shadow:0 1px 5px rgba(0,0,0,.28)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px}
+.stages button{background:var(--line);padding:5px 0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;line-height:1.1}
+.stages b{font-size:20px}
+.stages button:disabled{opacity:.38;cursor:default}
+.stars{display:inline-flex;gap:1px}
+.stars svg,.total svg{width:15px;fill:color-mix(in srgb,var(--soft) 34%,transparent)}
+.stars .got,.total svg{fill:var(--accent)}
+.half .stars svg{width:52px}
+.page .total{display:flex;align-items:center;gap:6px;font-size:20px;color:var(--f0)}
+.total svg{width:24px}
+details summary{cursor:pointer;font-size:18px;min-height:32px;touch-action:pan-y}
+.sign{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.sign canvas{position:static;justify-self:center}
+.sign [data-brick]{width:42px}.sign [data-gift]{width:36px}
+.game small{font-size:13px;line-height:1;color:var(--soft);margin-top:calc(var(--row)*-.05)}
 /* Visite de bienvenue. */
 #welcome{background:var(--paper);align-items:center;justify-content:center;gap:16px;padding:16px 24px;text-align:center}
 #welcome svg{width:min(260px,70%);display:block}
@@ -152,4 +178,4 @@ button:active{opacity:.75}
 .dots .on{width:28px;background:var(--accent)}
 /* Écritures liées ou hautes : pas de lettres resserrées, et des lignes plus espacées. */
 :lang(ar) h2,:lang(hi) h2{letter-spacing:0;line-height:1.25}
-[dir=rtl] .duo>.round svg{transform:scaleX(-1)}
+[dir=rtl] .duo>.round svg,[dir=rtl] .still svg{transform:scaleX(-1)}

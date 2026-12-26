@@ -45,6 +45,17 @@ export const UI = {
   'À chacun son niveau': 'A cada uno su nivel', 'Adulte ou Enfant : l’aide va à l’enfant, et la partie reste serrée. Personne avec toi ? Joue contre le téléphone.': 'Adulto o Infantil: la ayuda es para quien juega en Infantil, y la partida sigue igualada. ¿No hay nadie más? Juega contra el teléfono.',
   'Partie après partie': 'Partida tras partida', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'Juega # juegos seguidos en un torneo. Tus duelos se guardan. Los nombres y colores están en Ajustes.',
   'Suivant': 'Siguiente', 'Passer': 'Saltar', 'C’est parti !': '¡A jugar!', 'Revoir la visite': 'Ver la visita otra vez', 'Bienvenue': 'Bienvenida',
+  // Voyage en briques
+  'Prairie': 'Pradera', 'Océan': 'Océano', 'Désert': 'Desierto', 'Forêt': 'Bosque',
+  'Banquise': 'Banquisa', 'Ville': 'Ciudad', 'Volcan': 'Volcán', 'Espace': 'Espacio',
+  'Niveau #': 'Nivel #', 'Niveau réussi !': '¡Nivel superado!', 'Plus de balles !': '¡Sin bolas!', 'Niveau suivant': 'Siguiente nivel',
+  'Rejouer': 'Repetir', 'Nouveau record !': '¡Nuevo récord!', 'Record : #': 'Récord: #', 'Lève le doigt pour lancer': 'Suelta para lanzar',
+  'Briques et bonus': 'Ladrillos y bonus', 'Épaisse : # ou # coups.': 'Grueso: # o # golpes.', 'Acier : incassable.': 'Acero: irrompible.', 'Bombe : casse tout autour.': 'Bomba: rompe todo alrededor.',
+  'Verre : la balle la traverse.': 'Cristal: la bola lo atraviesa.', 'Mobile : elle va et vient.': 'Móvil: va y viene.', 'Fantôme : presque invisible avant le premier coup.': 'Fantasma: casi invisible hasta el primer golpe.', 'Cadeau : un bonus à coup sûr.': 'Regalo: siempre un bonus.',
+  'Clé : elle ouvre les cadenas.': 'Llave: abre los candados.', 'Cadenas : fermé sans la clé.': 'Candado: cerrado sin la llave.', 'Jumelle : elle libère une balle.': 'Gemelo: libera una bola.', 'Repousse : elle revient, inutile de la finir.': 'Renace: vuelve, no hace falta acabarlo.',
+  'Grande raquette': 'Raqueta grande', 'Plusieurs balles': 'Varias bolas', 'Balle lente': 'Bola lenta', 'Balle de feu': 'Bola de fuego',
+  'Raquette collante': 'Raqueta pegajosa', 'Laser': 'Láser', 'Filet': 'Red', 'Vie en plus': 'Vida extra',
+  'Piège : petite raquette': 'Trampa: raqueta pequeña', 'Piège : balle rapide': 'Trampa: bola rápida',
 };
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
@@ -80,4 +91,5 @@ export const GAMES = {
   dominos: ['Dominó', 'Deja un dedo sobre tus fichas para verlas, y tápalas con la otra mano. Desliza la que juegas a la mesa. Gana quien llegue a 2 rondas.', 'Infantil: empiezas con 4 fichas en vez de 7, y las que puedes jugar están marcadas.'],
   chifoumi: ['Piedra, papel o tijera', 'Toca tu signo tapándolo con la mano. Ganar con un signo desbloquea el poder de debajo. Gana quien llegue a 2 rondas.', 'Infantil: 6 corazones en vez de 4, y un escudo desde el principio.'],
   calcul: ['Cálculo rápido', 'Toca la respuesta correcta. 8 aciertos ganan la ronda. Gana quien llegue a 2 rondas.', 'Infantil: sumas y restas pequeñas, y una pausa más corta tras un error.'],
+  voyage: ['Viaje de ladrillos', 'Desliza el dedo por tu alfombrilla, y levántalo para lanzar la bola. Rompe todos los ladrillos y atrapa los bonus.', 'Infantil: raqueta grande, bola más lenta, 5 vidas en vez de 3, y ningún bonus trampa.'],
 };

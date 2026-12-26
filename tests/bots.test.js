@@ -35,7 +35,7 @@ function bout(id, levels, rounds, h = 760) {
 }
 
 test('seul : le téléphone sait jouer à tous les jeux', () => {
-  for (const g of GAMES) assert.notEqual(hasBot(g.id), BOARDS.includes(g.id), g.id);
+  for (const g of GAMES.filter(q => !q.alone)) assert.notEqual(hasBot(g.id), BOARDS.includes(g.id), g.id);
 });
 const ONLY = globalThis.process.env.JEU;
 for (const { id } of GAMES.filter(g => hasBot(g.id) && (!ONLY || ONLY.split(',').includes(g.id)))) test(`seul, ${id} : le niveau change la force du téléphone`, t => {

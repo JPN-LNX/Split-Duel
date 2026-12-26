@@ -2,12 +2,13 @@ import { Match } from './engine.js';
 import { audio } from './audio.js';
 import { onTap } from './tap.js';
 import { COLORS, FONT, HUES, useNight } from './theme.js';
-import { GAMES, category } from './games/index.js';
+import { DUELS, GAMES, category } from './games/index.js';
 import { hasBot, pilot } from './bots.js';
 import { store } from './store.js';
 import { LANGS, about, language, rtl, setLanguage, t } from './lang.js';
 import { AVATARS, SAFE, face, players, savePlayers } from './profile.js';
 import { PHONE, erase, ident, others, record, versus } from './duels.js';
+import { hasNext, paintVoyage, recordOf, saveLevel, stageName, starRow, voyagePage } from './page-voyage.js';
 import { cupOver, cupScore, cupWinner, drawCup, swapGame } from './cup.js';
 
 const $ = id => document.getElementById(id);
@@ -35,7 +36,7 @@ const seats = (alone = solo) => [ident(players[0].name, 0), alone ? PHONE : iden
 const faceOf = (p, alone = solo) => face(p && alone ? 'robot' : players[p].face, 'currentColor', COLORS.board);
 
 // --- Écrans
-const TABS = ['menu', 'cup', 'duels', 'settings'], SCREENS = ['home', 'setup', 'result', 'paused', 'welcome'];
+const TABS = ['menu', 'cup', 'duels', 'settings'], SCREENS = ['home', 'setup', 'result', 'paused', 'welcome', 'voyage'];
 let tab = 'menu';
 function show(id) {
   for (const s of SCREENS) $(s).hidden = s !== id;
@@ -55,7 +56,7 @@ function open(name) {
   DRAW[name]();
   show('home');
 }
-const leave = () => open(inCup ? 'cup' : 'menu');
+const leave = () => (game?.alone ? openVoyage() : open(inCup ? 'cup' : 'menu'));
 
 // --- Page des jeux
 const icon = (g, [ink, spot]) => `<svg class="icon" viewBox="-68 -62 136 124" aria-hidden="true">${g.icon(ink, COLORS.board, spot)}</svg>`;
@@ -70,7 +71,7 @@ function drawMenu() {
   // Favoris d'abord. Deux cases voisines n'ont jamais la même couleur.
   $('games').innerHTML = [...list.filter(fav), ...list.filter(g => !fav(g))].map((g, i) => {
     const tile = COLORS.tiles[i % COLORS.tiles.length], on = fav(g);
-    return `<div class="game"><button data-id="${g.id}" style="--k:${tile[0]}">${icon(g, tile)}<b>${about(g).name}</b></button>
+    return `<div class="game"><button data-id="${g.id}" style="--k:${tile[0]}">${icon(g, tile)}<b>${about(g).name}</b>${g.alone && !solo ? `<small>${t('Seul')}</small>` : ''}</button>
       <button class="star" data-star="${g.id}" ${pressed(on)} aria-label="${t(on ? 'Retirer des favoris' : 'Ajouter aux favoris')}">${STAR}</button></div>`;
   }).join('');
 }
@@ -92,7 +93,7 @@ onTap($('menu'), b => {
 
 // --- Tournoi
 const saveCup = () => store.set('tournoi', cup);
-const pool = GAMES.map(g => g.id);
+const pool = DUELS.map(g => g.id);
 function newCup() { cup = drawCup(pool, solo); saveCup(); }
 function versusCard([a, b], alone) {
   const who = seats(alone).map(q => esc(nameOf(q)));
@@ -237,6 +238,7 @@ const tag = p => `<div class="tag"><span>${esc(nameOf(seats()[p]))}</span>${face
 function setup(g = game) {
   stop();
   game = g;
+  if (g.alone) return openVoyage(0);
   ready = [false, false];
   const { name, rules } = about(game), level = () => `<div class="levels" role="group" aria-label="${t('Niveau')}"><button data-level="adult">${t('Adulte')}</button><button data-level="child">${t('Enfant')}</button></div>`;
   $('setup').classList.toggle('alone', solo);
@@ -285,20 +287,63 @@ onTap($('setup'), b => {
   if (ready[0] && (solo || ready[1])) play(); else drawSetup();
 });
 
+// --- Voyage en briques : la page des niveaux
+let stage = 0;
+/** at : position de défilement ; sans elle, la page s'ouvre sur le monde du dernier niveau joué. */
+function openVoyage(at = null) {
+  stop();
+  const { name, rules, childHelp } = about(game), kid = levels[0] === 'child';
+  $('voyage').innerHTML = voyagePage({
+    head: `<div class="row"><button class="round still" data-act="menu" aria-label="${t('Retour')}">${BACK}</button><h2>${name}</h2></div>`, rules,
+    level: `<div class="levels" role="group" aria-label="${t('Niveau')}"><button data-level="adult" ${pressed(!kid)}>${t('Adulte')}</button><button data-level="child" ${pressed(kid)}>${t('Enfant')}</button></div>
+      <p>${kid ? childHelp : t('Règles normales, sans aide.')}</p>`,
+  });
+  show('voyage');
+  paintVoyage($('voyage'));
+  if (at !== null) $('voyage').scrollTop = at;
+  else $('voyage').querySelector(`[data-stage="${stage}"]`).closest('.world').scrollIntoView({ block: 'center' });
+}
+onTap($('voyage'), b => {
+  audio.play('tick');
+  if (b.dataset.act === 'menu') return open('menu');
+  if (b.dataset.level) { levels[0] = b.dataset.level; store.set('levels', levels); return openVoyage($('voyage').scrollTop); }
+  if (!b.disabled) { stage = +b.dataset.stage; play(); }
+});
+function finishVoyage(report) {
+  const { won, stars, points } = report, record = won && saveLevel(stage, report), next = won && hasNext(stage);
+  audio.play(won ? 'win' : 'hurt');
+  $('result').classList.add('alone');
+  $('result').innerHTML = `<div class="half p0">${tag(0)}
+      <h3>${stageName(stage)}</h3>
+      <h2>${t(won ? 'Niveau réussi !' : 'Plus de balles !')}</h2>
+      ${won ? starRow(stars) : ''}
+      <div class="score">${points}</div>
+      <p class="tally">${record ? t('Nouveau record !') : recordOf(stage) ? t(`Record : ${recordOf(stage)}`) : ''}</p>
+      <div class="actions">${next ? `<button class="big" data-act="next">${t('Niveau suivant')}</button><button data-act="again">${t('Rejouer')}</button>`
+        : `<button class="big" data-act="again">${t('Rejouer')}</button>`}<button data-act="menu">${t('Niveaux')}</button></div>
+    </div>`;
+  stop();
+  show('result');
+  resultAt = performance.now();
+}
+
 // --- Partie, pause et résultat
 function play() {
   stop();
   show(null);
   $('game').hidden = false;
+  fit(); // le bouton pause change de place selon le jeu
+  const bot = solo && !game.alone ? phoneLevel : null;
   match = new Match({
-    canvas: $('game'), game, levels: solo ? [levels[0], 'adult'] : [...levels], bot: solo ? phoneLevel : null, audio, onEnd: finish,
-    pilot: solo && hasBot(game.id) ? (m, g) => pilot(m, g, game.id, phoneLevel) : null,
+    canvas: $('game'), game, levels: solo || game.alone ? [levels[0], 'adult'] : [...levels], bot, stage, audio, onEnd: finish,
+    pilot: bot && hasBot(game.id) ? (m, g) => pilot(m, g, game.id, bot) : null,
   });
   show(null);
 }
 
 let resultAt = 0;
 function finish(winner, scores) {
+  if (game.alone) return finishVoyage(scores);
   record(book, seats(), game.id, winner);
   store.set('duels', book);
   if (inCup) { cup.won.push(winner); saveCup(); }
@@ -323,6 +368,7 @@ onTap($('result'), b => {
   // Les derniers appuis de la partie ne doivent pas valider un bouton.
   if (performance.now() - resultAt < 800) return;
   const act = b.dataset.act;
+  if (act === 'next') { stage++; play(); }
   if (act === 'again') play();
   if (act === 'setup') setup();
   if (act === 'menu' || act === 'cup') leave();
@@ -364,6 +410,7 @@ function paint() {
   // Le champ d'un prénom en cours de frappe ne doit pas être recréé.
   if (document.activeElement?.tagName !== 'INPUT') DRAW[tab]();
   if (!$('welcome').hidden) tour(step);
+  if (!$('voyage').hidden) openVoyage($('voyage').scrollTop);
 }
 /** Change à la main. Revenir au réglage du téléphone, c'est de nouveau le suivre. */
 function switchMode() {
@@ -409,10 +456,10 @@ function fit() {
   for (const id of ['paused', 'welcome']) put(id, 0, 0, w, h, k);
   $('app').classList.toggle('compact', sh / k < 906 - 0.5);
   const s = Math.max(1, Math.min(sw / 400, sh / 640));
-  Object.assign($('pause').style, { left: `${x + 4}px`, top: `${h / 2 - 16}px`, transform: `scale(${s})` });
+  Object.assign($('pause').style, { left: `${x + 4}px`, top: `${game?.alone ? y + 25 * s - 16 : h / 2 - 16}px`, transform: `scale(${s})` });
   // L'accueil prend toute la place : plus de colonnes sur un écran large.
   const m = Math.min(1, w / 360, h / 480) * Math.max(1, Math.min(1.4, Math.min(w, h) / 600));
-  put('home', 0, 0, w, h, m);
+  for (const id of ['home', 'voyage']) put(id, 0, 0, w, h, m);
   $('menu').style.setProperty('--row', `${Math.max(150, Math.min(230, (h / m) * 0.25))}px`);
 }
 addEventListener('resize', fit);
@@ -424,6 +471,7 @@ addEventListener('pointerup', () => audio.unlock(), true);
 /** Bouton Retour d'Android : renvoie true si l'appli l'a utilisé, false pour quitter. */
 window.splitDuelBack = () => {
   if (!$('welcome').hidden) { store.set('visite', true); open('menu'); return true; }
+  if (!$('voyage').hidden) { open('menu'); return true; }
   if (!$('home').hidden) {
     if (tab === 'menu') return false;
     open('menu');

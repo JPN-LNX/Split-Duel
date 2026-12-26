@@ -22,6 +22,8 @@
 5. Pour jouer seul contre le téléphone : un jeu fait avec `boardGame()` n'a rien d'autre à prévoir. Un jeu d'action
    expose `state`, et son robot s'ajoute dans `js/bots.js`. Sinon, jouer pour le joueur 1 quand `m.bot` vaut `easy`,
    `medium` ou `hard`. N'écrire qu'aux joueurs de `m.seats`.
+6. Un jeu pour un seul joueur (`alone: true`) reçoit son niveau dans `m.stage`, peint son décor et remplit `m.report`.
+   Il est absent du tournoi et des duels. Voir `voyage.js` et sa page `js/page-voyage.js`.
 
 L'écran fait 400 unités de large et `m.h` de haut (640 à 900). Le joueur 0 est en bas, le joueur 1 en haut.
 

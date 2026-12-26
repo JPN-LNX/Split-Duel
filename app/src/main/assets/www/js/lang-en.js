@@ -45,6 +45,17 @@ export const UI = {
   'À chacun son niveau': 'A level for each of you', 'Adulte ou Enfant : l’aide va à l’enfant, et la partie reste serrée. Personne avec toi ? Joue contre le téléphone.': 'Adult or Child: the child gets help, and the game stays close. Nobody with you? Play against the phone.',
   'Partie après partie': 'Game after game', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'Play # games in a row in a cup. Your duels are kept. Names and colours are in Settings.',
   'Suivant': 'Next', 'Passer': 'Skip', 'C’est parti !': 'Let’s go!', 'Revoir la visite': 'Show the welcome tour', 'Bienvenue': 'Welcome',
+  // Voyage en briques
+  'Prairie': 'Meadow', 'Océan': 'Ocean', 'Désert': 'Desert', 'Forêt': 'Forest',
+  'Banquise': 'Ice field', 'Ville': 'City', 'Volcan': 'Volcano', 'Espace': 'Space',
+  'Niveau #': 'Level #', 'Niveau réussi !': 'Level cleared!', 'Plus de balles !': 'No balls left!', 'Niveau suivant': 'Next level',
+  'Rejouer': 'Play again', 'Nouveau record !': 'New record!', 'Record : #': 'Record: #', 'Lève le doigt pour lancer': 'Release to launch',
+  'Briques et bonus': 'Bricks and bonuses', 'Épaisse : # ou # coups.': 'Thick: # or # hits.', 'Acier : incassable.': 'Steel: unbreakable.', 'Bombe : casse tout autour.': 'Bomb: breaks everything around.',
+  'Verre : la balle la traverse.': 'Glass: the ball goes through.', 'Mobile : elle va et vient.': 'Moving: it goes back and forth.', 'Fantôme : presque invisible avant le premier coup.': 'Ghost: almost invisible until the first hit.', 'Cadeau : un bonus à coup sûr.': 'Gift: always a bonus.',
+  'Clé : elle ouvre les cadenas.': 'Key: it opens the padlocks.', 'Cadenas : fermé sans la clé.': 'Padlock: shut without the key.', 'Jumelle : elle libère une balle.': 'Twin: it sets a ball free.', 'Repousse : elle revient, inutile de la finir.': 'Regrowing: it comes back, no need to clear it.',
+  'Grande raquette': 'Big paddle', 'Plusieurs balles': 'Several balls', 'Balle lente': 'Slow ball', 'Balle de feu': 'Fire ball',
+  'Raquette collante': 'Sticky paddle', 'Laser': 'Laser', 'Filet': 'Net', 'Vie en plus': 'Extra life',
+  'Piège : petite raquette': 'Trap: small paddle', 'Piège : balle rapide': 'Trap: fast ball',
 };
 
 /** Nom, règles et aide du niveau Enfant de chaque jeu. */
@@ -80,4 +91,5 @@ export const GAMES = {
   dominos: ['Dominoes', 'Hold a finger on your dominoes to see them, and hide them with your other hand. Slide the one you play onto the board. First to 2 rounds.', 'Child: you start with 4 dominoes instead of 7, and those you can play are marked.'],
   chifoumi: ['Rock, paper, scissors', 'Tap your sign, hiding it with your hand. Winning with a sign unlocks the power below it. First to 2 rounds.', 'Child: 6 hearts instead of 4, and a shield from the start.'],
   calcul: ['Quick maths', 'Tap the right answer. First to 8 wins the round. First to 2 rounds.', 'Child: small sums and subtractions, and a shorter pause after a mistake.'],
+  voyage: ['Brick journey', 'Slide your finger on your mat, and lift it to launch the ball. Break all the bricks and catch the bonuses.', 'Child: a big paddle, a slower ball, 5 lives instead of 3, and no trap bonuses.'],
 };
