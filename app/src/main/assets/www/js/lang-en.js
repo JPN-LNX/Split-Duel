@@ -46,7 +46,7 @@ export const UI = {
   'Partie après partie': 'Game after game', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'Play # games in a row in a cup. Your duels are kept. Names and colours are in Settings.',
   'Suivant': 'Next', 'Passer': 'Skip', 'C’est parti !': 'Let’s go!', 'Revoir la visite': 'Show the welcome tour', 'Bienvenue': 'Welcome',
   // Voyage en briques
-  'Prairie': 'Meadow', 'Océan': 'Ocean', 'Désert': 'Desert', 'Forêt': 'Forest',
+  'Tous les niveaux': 'All levels', 'Prairie': 'Meadow', 'Océan': 'Ocean', 'Désert': 'Desert', 'Forêt': 'Forest',
   'Banquise': 'Ice field', 'Ville': 'City', 'Volcan': 'Volcano', 'Espace': 'Space',
   'Niveau #': 'Level #', 'Niveau réussi !': 'Level cleared!', 'Plus de balles !': 'No balls left!', 'Niveau suivant': 'Next level',
   'Rejouer': 'Play again', 'Nouveau record !': 'New record!', 'Record : #': 'Record: #', 'Lève le doigt pour lancer': 'Release to launch',

@@ -143,7 +143,9 @@ button:active{opacity:.75}
 /* Voyage en briques : la page des niveaux. */
 #voyage{display:block}
 #voyage>*+*{margin-top:14px}
+#voyage .row h2{font-size:27px}
 #voyage .levels{width:min(100%,340px)}
+details p{margin-top:10px}
 details.card{display:block}
 .sign{margin-top:12px}
 .still{position:static;flex:none}
@@ -154,7 +156,18 @@ details.card{display:block}
 .stages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px}
 .stages button{background:var(--line);padding:5px 0;display:grid;justify-items:center;align-content:center;gap:2px;min-height:56px;line-height:1.1}
 .stages b{font-size:20px}
-.stages button:disabled{opacity:.38;cursor:default}
+.stages button:disabled{background:none;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft);cursor:default}
+.stages button:disabled b{opacity:.55}
+.mark{width:15px;fill:currentColor}
+.stages :disabled .mark{opacity:.55}
+.stages .now{background:var(--accent);color:var(--dark);box-shadow:var(--lift)}
+.stages .now .got{fill:var(--dark)}
+[dir=rtl] .hero .mark{transform:scaleX(-1)}
+.hero .go{display:grid;gap:12px;justify-items:center;padding:2px 14px 4px;text-align:center}
+.hero .big{width:min(100%,340px);min-height:66px;font-size:28px;display:flex;align-items:center;justify-content:center;gap:12px}
+.hero .big .mark{width:28px}
+.row .total{margin-inline-start:auto}
+#voyage .all{margin-top:26px;font-size:24px}
 .stars{display:inline-flex;gap:1px}
 .stars svg,.total svg{width:15px;fill:color-mix(in srgb,var(--soft) 34%,transparent)}
 .stars .got,.total svg{fill:var(--accent)}

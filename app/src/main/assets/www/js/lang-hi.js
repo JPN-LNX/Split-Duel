@@ -46,7 +46,7 @@ export const UI = {
   'Partie après partie': 'एक के बाद एक मुक़ाबला', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'टूर्नामेंट में लगातार # गेम खेलो। तुम्हारे मुक़ाबले याद रहते हैं। नाम और रंग सेटिंग में बदलो।',
   'Suivant': 'आगे', 'Passer': 'छोड़ो', 'C’est parti !': 'चलो खेलें!', 'Revoir la visite': 'परिचय फिर से देखो', 'Bienvenue': 'स्वागत है',
   // Voyage en briques
-  'Prairie': 'घास का मैदान', 'Océan': 'समुद्र', 'Désert': 'रेगिस्तान', 'Forêt': 'जंगल',
+  'Tous les niveaux': 'सभी लेवल', 'Prairie': 'घास का मैदान', 'Océan': 'समुद्र', 'Désert': 'रेगिस्तान', 'Forêt': 'जंगल',
   'Banquise': 'बर्फ़ीला मैदान', 'Ville': 'शहर', 'Volcan': 'ज्वालामुखी', 'Espace': 'अंतरिक्ष',
   'Niveau #': 'लेवल #', 'Niveau réussi !': 'लेवल पूरा!', 'Plus de balles !': 'गेंदें ख़त्म!', 'Niveau suivant': 'अगला लेवल',
   'Rejouer': 'फिर से खेलो', 'Nouveau record !': 'नया रिकॉर्ड!', 'Record : #': 'रिकॉर्ड: #', 'Lève le doigt pour lancer': 'छोड़ने के लिए उँगली उठाओ',

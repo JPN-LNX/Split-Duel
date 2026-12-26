@@ -1,5 +1,5 @@
 // Voyage en briques : balles, briques et bonus d'un niveau. Sans affichage.
-import { clamp } from '../engine.js';
+import { clamp, onPaddle } from '../engine.js';
 
 export const COLS = 10, BW = 38, BH = 21, LEFT = 10, R = 7, PADDLE = 14;
 const HITS = { d: 2, t: 3, f: 2 }, FALL = 140, SHOT = 520, FUSE = 0.09, REGROW = 7, HOLD = 2.5;
@@ -49,6 +49,8 @@ export class Voyage {
     this.move(this.x);
     for (const b of this.bricks) this.live(b, dt);
     for (const b of [...this.balls]) this.fly(b, dt);
+    this.was = this.x;
+    this.glow = Math.max(0, (this.glow ?? 0) - dt);
     this.balls = this.balls.filter(b => !b.gone);
     this.fire(dt);
     this.fall(dt);
@@ -141,16 +143,16 @@ export class Voyage {
     }
     // Trop longtemps sans rien casser : elle change un peu de route, pour ne jamais tourner en rond.
     if ((b.idle += dt) > 8) { this.aim(b, Math.atan2(b.dx, b.dy) + (this.rnd() - 0.5) * 0.8); b.idle = 6; }
-    const v = this.speed * Math.min(1.45, 1 + this.time * 0.004) * (this.on.slow > 0 ? 0.7 : this.on.fast > 0 ? 1.25 : 1) * dt, was = b.y;
+    const v = this.speed * Math.min(1.45, 1 + this.time * 0.004) * (this.on.slow > 0 ? 0.7 : this.on.fast > 0 ? 1.25 : 1) * dt;
     b.x += b.dx * v;
     if (b.x < R || b.x > this.w - R) { b.x = clamp(b.x, R, this.w - R); b.dx = -b.dx; this.out.push({ type: 'wall' }); }
     this.crash(b, 'x', 'dx');
     b.y += b.dy * v;
     if (b.y < this.top - 14 + R) { b.y = this.top - 14 + R; b.dy = Math.abs(b.dy); this.out.push({ type: 'wall' }); }
     this.crash(b, 'y', 'dy');
-    const line = this.floor - PADDLE / 2 - R;
-    if (b.dy > 0 && was <= line && b.y > line && Math.abs(b.x - this.x) <= this.half + R) {
-      b.y = line; b.idle = 0; this.combo = 0;
+    if (onPaddle(b, R, { x: this.x, was: this.was, half: this.half, y: this.floor, thick: PADDLE }, 1)) {
+      b.x = clamp(b.x, R, this.w - R);
+      this.glow = 0.12; b.idle = 0; this.combo = 0;
       const off = clamp(b.x - this.x, -this.half, this.half);
       if (this.on.sticky > 0) Object.assign(b, { held: off || 0.01, wait: HOLD });
       else this.aim(b, Math.PI - (off / this.half) * 1.05);

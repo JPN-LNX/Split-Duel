@@ -1,4 +1,4 @@
-import { W, COLORS, disc, drawMat, matOf, rounded } from '../engine.js';
+import { W, COLORS, ballAt, disc, drawMat, matOf, rounded } from '../engine.js';
 import { COLS, Wall, R, PADDLE } from './briques-logic.js';
 
 export default {
@@ -50,7 +50,7 @@ export default {
           if (s.pads[p].wide > 0) rounded(g, s.pads[p].x - a * 0.4, y - 2, a * 0.8, 4, 2, COLORS.accent);
         }
         // Cœur de la balle : la couleur de celui qui marquera.
-        for (const b of s.balls) if (b.x !== undefined) { disc(g, b.x, b.y, R + 1, COLORS.accent); disc(g, b.x, b.y, 4.5, COLORS.fg[b.p]); }
+        for (const b of s.balls) if (b.x !== undefined) { ballAt(g, b.x, b.y, R, COLORS.accent); ballAt(g, b.x, b.y, 4, COLORS.fg[b.p]); }
         for (const p of [0, 1]) drawMat(g, m, p, p ? W - s.pads[p].x : s.pads[p].x);
       },
     };

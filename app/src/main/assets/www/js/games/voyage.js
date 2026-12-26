@@ -1,7 +1,9 @@
-import { W, COLORS, disc, drawMat, matOf, rounded } from '../engine.js';
+import { W, COLORS, ballAt, drawMat, matOf, rounded } from '../engine.js';
 import { BH, BW, PADDLE, R, Voyage } from './voyage-logic.js';
 import { PER_WORLD, WORLDS, mapOf, starsFor } from './voyage-maps.js';
 import { DECORS, backdrop, badge, brick, drift, heart, inkOf, stamp } from './voyage-decor.js';
+
+const bar = (g, x, y, w, h, color) => { g.fillStyle = color; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill(); };
 
 export default {
   id: 'voyage', name: 'Voyage en briques', target: 1, holdOnStart: true,
@@ -67,13 +69,14 @@ export default {
         for (const k of s.shots) rounded(g, k.x - 2, k.y - 8, 4, 15, 2, '#ff4d63');
         if (s.net) { g.strokeStyle = '#ffffff'; g.lineWidth = 3.5; g.setLineDash([8, 6]); g.beginPath(); g.moveTo(4, floor + 21); g.lineTo(W - 4, floor + 21); g.stroke(); g.setLineDash([]); }
         const a = s.half, on = s.on;
-        rounded(g, s.x - a - 2, floor - PADDLE / 2 - 2, a * 2 + 4, PADDLE + 4, 9, 'rgba(255,255,255,.85)');
-        rounded(g, s.x - a, floor - PADDLE / 2, a * 2, PADDLE, 7, on.sticky > 0 ? '#b5569f' : COLORS.fg[0]);
+        // Le bord blanc fait partie de la raquette : la balle rebondit exactement dessus.
+        rounded(g, s.x - a, floor - PADDLE / 2, a * 2, PADDLE, 7, s.glow > 0 ? '#ffe27a' : '#ffffff');
+        bar(g, s.x - a + 2, floor - PADDLE / 2 + 2, a * 2 - 4, PADDLE - 4, on.sticky > 0 ? '#b5569f' : COLORS.fg[0]);
         if (on.laser > 0) for (const x of [s.x - a + 1, s.x + a - 9]) rounded(g, x, floor - PADDLE / 2 - 7, 8, 12, 3, '#d9384f');
         // Bonus en cours : une barre qui se vide sur la raquette.
         const last = Math.max(0, ...Object.values(on));
         if (last > 0) rounded(g, s.x - (a - 8) * Math.min(1, last / 14), floor - 1.5, (a - 8) * 2 * Math.min(1, last / 14), 3, 1.5, 'rgba(255,255,255,.75)');
-        for (const b of s.balls) { disc(g, b.x, b.y, R + 1.6, on.fire > 0 ? '#ff7a2e' : 'rgba(0,0,0,.35)'); disc(g, b.x, b.y, R, on.fire > 0 ? '#ffe27a' : look.ball); }
+        for (const b of s.balls) ballAt(g, b.x, b.y, R, on.fire > 0 ? '#ff7a2e' : 'rgba(20,24,50,.6)', on.fire > 0 ? '#ffe27a' : look.ball);
         if (s.balls.some(b => b.held !== null) && m.phase === 'play') {
           rounded(g, 70, floor - 72, W - 140, 38, 19, 'rgba(20,24,50,.55)');
           m.text('Lève le doigt pour lancer', W / 2, floor - 53, 18, '#ffffff');

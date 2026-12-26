@@ -283,6 +283,21 @@ export class Match {
   }
 }
 
+/**
+ * La balle b (rayon r) touche-t-elle la raquette ? way : 1 pour une raquette en bas, -1 en haut.
+ * pad : { x, was, half, y, thick } ; was est sa place au pas d'avant. Entre deux images le doigt peut faire un grand saut :
+ * toute la zone balayée compte, et les côtés aussi. Si oui, la balle est posée contre la raquette, jamais dedans.
+ */
+export function onPaddle(b, r, { x, was = x, half, y, thick }, way) {
+  if (b.dy * way <= 0 || (b.y - y) * way >= thick / 2) return false;
+  const nx = clamp(b.x, Math.min(x, was) - half, Math.max(x, was) + half), ny = clamp(b.y, y - thick / 2, y + thick / 2);
+  if ((b.x - nx) ** 2 + (b.y - ny) ** 2 > (r + 1.5) ** 2) return false;
+  const beside = Math.abs(b.x - x) - half;
+  if ((b.y - y) * way > -thick / 2 && beside > 0) b.x = x + Math.sign(b.x - x) * (half + r);
+  else b.y = y - way * (thick / 2 + r);
+  return true;
+}
+
 /** Hauteur du tapis du joueur p : la bande, à son bord de l'écran, où il glisse le doigt sans cacher sa raquette. 0 pour le téléphone. */
 export const matOf = (m, p) => (m.seats?.includes(p) === false ? 0 : clamp(m.h * 0.105, 64, 92));
 /** Dessine le tapis, avec un repère sous la raquette. x : dans le repère du joueur. */
@@ -312,6 +327,11 @@ export function rounded(g, x, y, w, h, r, color) {
   const shape = new Path2D();
   shape.roundRect(x, y, w, h, r);
   raised(g, shape, Math.min(w, h), color);
+}
+/** Balle : sans relief, car son ombre semblerait entrer dans la raquette. */
+export function ballAt(g, x, y, r, color, core) {
+  g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  if (core) { g.fillStyle = core; g.beginPath(); g.arc(x, y, r - 1.8, 0, 7); g.fill(); }
 }
 export function disc(g, x, y, r, color) {
   const shape = new Path2D();

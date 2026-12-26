@@ -46,7 +46,7 @@ export const UI = {
   'Partie après partie': '一局接一局', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': '在锦标赛里连玩 # 个游戏。对决记录会保存。名字和颜色可在设置中修改。',
   'Suivant': '下一步', 'Passer': '跳过', 'C’est parti !': '开始玩！', 'Revoir la visite': '再看一次介绍', 'Bienvenue': '欢迎',
   // Voyage en briques
-  'Prairie': '草原', 'Océan': '海洋', 'Désert': '沙漠', 'Forêt': '森林',
+  'Tous les niveaux': '全部关卡', 'Prairie': '草原', 'Océan': '海洋', 'Désert': '沙漠', 'Forêt': '森林',
   'Banquise': '冰原', 'Ville': '城市', 'Volcan': '火山', 'Espace': '太空',
   'Niveau #': '第 # 关', 'Niveau réussi !': '过关！', 'Plus de balles !': '球用完了！', 'Niveau suivant': '下一关',
   'Rejouer': '再玩一次', 'Nouveau record !': '新纪录！', 'Record : #': '纪录：#', 'Lève le doigt pour lancer': '松开手指发球',

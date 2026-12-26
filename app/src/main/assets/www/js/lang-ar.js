@@ -46,7 +46,7 @@ export const UI = {
   'Partie après partie': 'مباراة بعد مباراة', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'العب بطولة من ألعاب متتالية عددها #. تُحفظ نزالاتك، والأسماء والألوان في الإعدادات.',
   'Suivant': 'التالي', 'Passer': 'تخطٍّ', 'C’est parti !': 'هيا نلعب!', 'Revoir la visite': 'مشاهدة الجولة من جديد', 'Bienvenue': 'مرحبًا',
   // Voyage en briques
-  'Prairie': 'المرج', 'Océan': 'المحيط', 'Désert': 'الصحراء', 'Forêt': 'الغابة',
+  'Tous les niveaux': 'كل المستويات', 'Prairie': 'المرج', 'Océan': 'المحيط', 'Désert': 'الصحراء', 'Forêt': 'الغابة',
   'Banquise': 'الجليد', 'Ville': 'المدينة', 'Volcan': 'البركان', 'Espace': 'الفضاء',
   'Niveau #': 'المستوى #', 'Niveau réussi !': 'اكتمل المستوى!', 'Plus de balles !': 'نفدت الكرات!', 'Niveau suivant': 'المستوى التالي',
   'Rejouer': 'العب مجددًا', 'Nouveau record !': 'رقم قياسي جديد!', 'Record : #': 'الرقم القياسي: #', 'Lève le doigt pour lancer': 'ارفع إصبعك للإطلاق',

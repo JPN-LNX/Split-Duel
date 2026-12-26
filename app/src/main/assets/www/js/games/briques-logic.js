@@ -1,5 +1,5 @@
 // Casse-briques à deux : un mur au milieu, une raquette de chaque côté. Sans affichage.
-import { clamp } from '../engine.js';
+import { clamp, onPaddle } from '../engine.js';
 
 export const COLS = 8, ROWS = 6, R = 8, EDGE = 78, GAP = 32, PADDLE = 14, FALL = 150;
 const START = 320, MAX = 560, LIMIT = 80, AGAIN = 0.9, WIDE = 10, MISS = 3, AHEAD = 5;
@@ -31,6 +31,7 @@ export class Wall {
     for (const p of [0, 1]) { this.pads[p].wide -= dt; this.move(p, this.pads[p].x); }
     for (const b of this.balls) this.fly(b, dt, out);
     this.balls = this.balls.filter(b => !b.gone);
+    for (const q of this.pads) q.was = q.x;
     for (const k of this.gifts) {
       const before = k.y, line = this.padY(k.p);
       k.y += (k.p ? -1 : 1) * FALL * dt;
@@ -55,18 +56,17 @@ export class Wall {
       Object.assign(b, { on: null, p, speed: START, dx: Math.sin(a), dy: Math.cos(a) * (p ? 1 : -1) });
     }
     const to = b.dy > 0 ? 0 : 1, mine = to ? b.y < this.top - R : b.y > this.h - this.top + R;
-    const v = b.speed * (mine && this.child[to] ? 0.66 : 1) * dt, before = b.y;
+    const v = b.speed * (mine && this.child[to] ? 0.66 : 1) * dt;
     b.x += b.dx * v;
     if (b.x < R || b.x > this.w - R) { b.dx = -b.dx; b.x = clamp(b.x, R, this.w - R); out.push({ type: 'wall' }); }
     this.crash(b, 'dx', out);
     b.y += b.dy * v;
     this.crash(b, 'dy', out);
 
-    const line = this.padY(to) + (to ? 1 : -1) * (PADDLE / 2 + R), pad = this.pads[to];
-    const crossed = to ? before >= line && b.y < line : before <= line && b.y > line;
-    if (crossed && Math.abs(b.x - pad.x) <= this.half(to) + R) {
+    const pad = this.pads[to];
+    if (onPaddle(b, R, { x: pad.x, was: pad.was, half: this.half(to), y: this.padY(to), thick: PADDLE }, to ? -1 : 1)) {
       const a = clamp((b.x - pad.x) / this.half(to), -1, 1) * 1.05;
-      Object.assign(b, { p: to, y: line, dx: Math.sin(a), dy: Math.cos(a) * (to ? 1 : -1), speed: Math.min(MAX, b.speed * 1.035) });
+      Object.assign(b, { p: to, dx: Math.sin(a), dy: Math.cos(a) * (to ? 1 : -1), speed: Math.min(MAX, b.speed * 1.035) });
       out.push({ type: 'pad', p: to, x: b.x, y: b.y });
     }
     if (b.y < this.mats[1] - R || b.y > this.h - this.mats[0] + R) {

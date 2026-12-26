@@ -1,4 +1,4 @@
-import { W, COLORS, clamp, rounded, disc, drawMat, matOf } from '../engine.js';
+import { W, COLORS, ballAt, clamp, rounded, drawMat, matOf, onPaddle } from '../engine.js';
 
 const R = 11, PH = 16, GAP = 34, MAX = 780;
 
@@ -11,13 +11,13 @@ export default {
     const half = [0, 1].map(p => (m.isChild(p) ? 68 : 42));
     // La raquette se tient au-dessus du tapis ; celle du téléphone, sans tapis, est plus près du bord.
     const mat = [matOf(m, 0), matOf(m, 1)], edge = mat.map(k => (k ? k + GAP : 74)), py = [m.h - edge[0], edge[1]];
-    let x, ball, speed, wait, toward = Math.random() < 0.5 ? 0 : 1;
+    let x, was, ball, speed, wait, toward = Math.random() < 0.5 ? 0 : 1;
     const finger = [null, null];
     const follow = (p, pt) => { x[p] = clamp(pt.x, half[p], W - half[p]); };
     return {
       get state() { return { x, ball, py }; }, // lu par le téléphone (bots.js) et les tests
       start() {
-        x = [W / 2, W / 2];
+        x = [W / 2, W / 2]; was = [...x];
         speed = 330; wait = 0.4;
         const a = (Math.random() - 0.5) * 0.9;
         ball = { x: W / 2, y: m.h / 2, dx: Math.sin(a), dy: Math.cos(a) * (toward ? -1 : 1) };
@@ -29,18 +29,16 @@ export default {
         if ((wait -= dt) > 0) return;
         const p = ball.dy > 0 ? 0 : 1;
         const v = speed * (m.isChild(p) ? 0.68 : 1) * dt;
-        const before = ball.y;
         ball.x += ball.dx * v; ball.y += ball.dy * v;
         if (ball.x < R || ball.x > W - R) {
           ball.x = clamp(ball.x, R, W - R);
           ball.dx = -ball.dx;
           m.sfx('wall');
         }
-        const line = py[p] + (p ? 1 : -1) * (PH / 2 + R);
-        const crossed = p ? before >= line && ball.y < line : before <= line && ball.y > line;
-        if (crossed && Math.abs(ball.x - x[p]) <= half[p] + R) {
+        const hit = onPaddle(ball, R, { x: x[p], was: was[p], half: half[p], y: py[p], thick: PH }, p ? -1 : 1);
+        was = [...x];
+        if (hit) {
           const a = clamp((ball.x - x[p]) / half[p], -1, 1) * 0.95;
-          ball.y = line;
           ball.dx = Math.sin(a);
           ball.dy = Math.cos(a) * (p ? 1 : -1);
           speed = Math.min(speed * 1.06, MAX);
@@ -51,7 +49,7 @@ export default {
       },
       draw(g) {
         for (const p of [0, 1]) rounded(g, x[p] - half[p], py[p] - PH / 2, half[p] * 2, PH, 8, COLORS.fg[p]);
-        disc(g, ball.x, ball.y, R, COLORS.accent);
+        ballAt(g, ball.x, ball.y, R, COLORS.accent);
         for (const p of [0, 1]) drawMat(g, m, p, p ? W - x[p] : x[p]); // la balle perdue passe dessous
       },
     };

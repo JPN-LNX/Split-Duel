@@ -8,7 +8,7 @@ import { store } from './store.js';
 import { LANGS, about, language, rtl, setLanguage, t } from './lang.js';
 import { AVATARS, SAFE, face, players, savePlayers } from './profile.js';
 import { PHONE, erase, ident, others, record, versus } from './duels.js';
-import { hasNext, paintVoyage, recordOf, saveLevel, stageName, starRow, voyagePage } from './page-voyage.js';
+import { hasNext, paintVoyage, played, recordOf, saveLevel, stageName, stageToPlay, starRow, voyagePage } from './page-voyage.js';
 import { cupOver, cupScore, cupWinner, drawCup, swapGame } from './cup.js';
 
 const $ = id => document.getElementById(id);
@@ -238,7 +238,7 @@ const tag = p => `<div class="tag"><span>${esc(nameOf(seats()[p]))}</span>${face
 function setup(g = game) {
   stop();
   game = g;
-  if (g.alone) return openVoyage(0);
+  if (g.alone) return openVoyage();
   ready = [false, false];
   const { name, rules } = about(game), level = () => `<div class="levels" role="group" aria-label="${t('Niveau')}"><button data-level="adult">${t('Adulte')}</button><button data-level="child">${t('Enfant')}</button></div>`;
   $('setup').classList.toggle('alone', solo);
@@ -289,26 +289,27 @@ onTap($('setup'), b => {
 
 // --- Voyage en briques : la page des niveaux
 let stage = 0;
-/** at : position de défilement ; sans elle, la page s'ouvre sur le monde du dernier niveau joué. */
-function openVoyage(at = null) {
+/** at : position de défilement. La page s'ouvre en haut, sur le niveau à jouer. */
+function openVoyage(at = 0) {
   stop();
   const { name, rules, childHelp } = about(game), kid = levels[0] === 'child';
   $('voyage').innerHTML = voyagePage({
-    head: `<div class="row"><button class="round still" data-act="menu" aria-label="${t('Retour')}">${BACK}</button><h2>${name}</h2></div>`, rules,
+    name, rules, now: stageToPlay(),
+    back: `<button class="round still" data-act="menu" aria-label="${t('Retour')}">${BACK}</button>`,
     level: `<div class="levels" role="group" aria-label="${t('Niveau')}"><button data-level="adult" ${pressed(!kid)}>${t('Adulte')}</button><button data-level="child" ${pressed(kid)}>${t('Enfant')}</button></div>
-      <p>${kid ? childHelp : t('Règles normales, sans aide.')}</p>`,
+      ${kid ? `<p>${childHelp}</p>` : ''}`,
   });
   show('voyage');
   paintVoyage($('voyage'));
-  if (at !== null) $('voyage').scrollTop = at;
-  else $('voyage').querySelector(`[data-stage="${stage}"]`).closest('.world').scrollIntoView({ block: 'center' });
+  $('voyage').scrollTop = at;
 }
 onTap($('voyage'), b => {
   audio.play('tick');
   if (b.dataset.act === 'menu') return open('menu');
   if (b.dataset.level) { levels[0] = b.dataset.level; store.set('levels', levels); return openVoyage($('voyage').scrollTop); }
-  if (!b.disabled) { stage = +b.dataset.stage; play(); }
+  if (!b.disabled) playStage(+b.dataset.stage);
 });
+function playStage(n) { stage = n; played(n); play(); }
 function finishVoyage(report) {
   const { won, stars, points } = report, record = won && saveLevel(stage, report), next = won && hasNext(stage);
   audio.play(won ? 'win' : 'hurt');
@@ -368,7 +369,7 @@ onTap($('result'), b => {
   // Les derniers appuis de la partie ne doivent pas valider un bouton.
   if (performance.now() - resultAt < 800) return;
   const act = b.dataset.act;
-  if (act === 'next') { stage++; play(); }
+  if (act === 'next') playStage(stage + 1);
   if (act === 'again') play();
   if (act === 'setup') setup();
   if (act === 'menu' || act === 'cup') leave();

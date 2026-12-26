@@ -46,7 +46,7 @@ export const UI = {
   'Partie après partie': 'Partida tras partida', 'Enchaîne # jeux en tournoi. Tes duels sont gardés. Les noms et les couleurs sont dans Réglages.': 'Juega # juegos seguidos en un torneo. Tus duelos se guardan. Los nombres y colores están en Ajustes.',
   'Suivant': 'Siguiente', 'Passer': 'Saltar', 'C’est parti !': '¡A jugar!', 'Revoir la visite': 'Ver la visita otra vez', 'Bienvenue': 'Bienvenida',
   // Voyage en briques
-  'Prairie': 'Pradera', 'Océan': 'Océano', 'Désert': 'Desierto', 'Forêt': 'Bosque',
+  'Tous les niveaux': 'Todos los niveles', 'Prairie': 'Pradera', 'Océan': 'Océano', 'Désert': 'Desierto', 'Forêt': 'Bosque',
   'Banquise': 'Banquisa', 'Ville': 'Ciudad', 'Volcan': 'Volcán', 'Espace': 'Espacio',
   'Niveau #': 'Nivel #', 'Niveau réussi !': '¡Nivel superado!', 'Plus de balles !': '¡Sin bolas!', 'Niveau suivant': 'Siguiente nivel',
   'Rejouer': 'Repetir', 'Nouveau record !': '¡Nuevo récord!', 'Record : #': 'Récord: #', 'Lève le doigt pour lancer': 'Suelta para lanzar',

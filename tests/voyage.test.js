@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { seeded } from '../app/src/main/assets/www/js/engine.js';
+import { onPaddle, seeded } from '../app/src/main/assets/www/js/engine.js';
 import { BH, Voyage } from '../app/src/main/assets/www/js/games/voyage-logic.js';
 import { LEVELS, PER_WORLD, WORLDS, isOpen, mapOf, starsFor } from '../app/src/main/assets/www/js/games/voyage-maps.js';
 
@@ -68,4 +68,22 @@ test('voyage : bonus, vies et étoiles', () => {
   v.balls = []; v.tick(DT); assert.equal(v.lives, 5); assert.equal(v.balls.length, 1);
   assert.deepEqual([0, 1, 2, 4].map(starsFor), [3, 2, 1, 1]);
   assert.ok(isOpen({}, 0) && isOpen({}, 8) && !isOpen({}, 1) && isOpen({ 0: { s: 1 } }, 1));
+});
+test('raquette : aucune balle ne la traverse, même aux bouts ou quand le doigt saute', () => {
+  const rnd = seeded(8), thick = 14;
+  for (let n = 0; n < 4000; n++) {
+    const way = n % 2 ? 1 : -1, half = 27 + rnd() * 60, a = (rnd() - 0.5) * 2.4, step = 2 + rnd() * 5;
+    const b = { x: 200 + (rnd() - 0.5) * (2 * half + 12), y: 300 - way * 60, dx: Math.sin(a), dy: Math.cos(a) * way };
+    let x = 200, was = 200, hit = false;
+    for (let i = 0; i < 80 && !hit; i++) {
+      if (i % 2 === 0) x = Math.max(half, Math.min(400 - half, x + (rnd() - 0.5) * 90)); // le doigt bouge par à-coups
+      b.x += b.dx * step; b.y += b.dy * step;
+      hit = onPaddle(b, 7, { x, was, half, y: 300, thick }, way);
+      was = x;
+      if (hit || (b.y - 300) * way < thick / 2) {
+        const nx = Math.max(x - half, Math.min(x + half, b.x)), ny = Math.max(293, Math.min(307, b.y));
+        assert.ok(Math.hypot(b.x - nx, b.y - ny) >= 6.99, 'la balle entre dans la raquette');
+      }
+    }
+  }
 });
